@@ -24,19 +24,63 @@ const bio = [
   'Для Police In Paris все эти коллаборации стали продолжением большой идеи — популяризировать хард-техно, объединяя его с артистами и звучанием других жанров.',
 ];
 
+const groupId = `${SITE_URL}/#group`;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'MusicGroup',
-  name: 'Police in Paris',
-  url: SITE_URL,
-  image: `${SITE_URL}/og.jpg`,
-  genre: ['Hard Techno', 'Techno'],
-  sameAs: SOCIALS.map((s) => s.href),
+  '@graph': [
+    {
+      '@type': 'MusicGroup',
+      '@id': groupId,
+      name: 'Police in Paris',
+      alternateName: ['Police In Paris', 'POLICE IN PARIS'],
+      description: 'Официальный сайт Police in Paris — белорусского хард-техно дуэта, первого белорусского электронного проекта на Tomorrowland. Афиша концертов, новые релизы и букинг.',
+      genre: ['Hard Techno', 'Techno'],
+      url: SITE_URL,
+      image: `${SITE_URL}/media/og-logo.png`,
+      sameAs: SOCIALS.map((s) => s.href),
+    },
+    {
+      '@type': 'MusicEvent',
+      name: 'Police in Paris + Badgrub — Москва',
+      startDate: '2027-01-02',
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: 'ДК «Альфа Кристалл»',
+        address: { '@type': 'PostalAddress', addressLocality: 'Москва', addressCountry: 'RU' },
+      },
+      performer: { '@id': groupId },
+      offers: {
+        '@type': 'Offer',
+        url: 'https://2027.discoklub.com/police-in-paris-badgrub',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+    {
+      '@type': 'MusicEvent',
+      name: 'Police in Paris — Пхукет, Banana Beach',
+      startDate: '2027-01-20',
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: 'Banana Beach Club by Sollis 2.0',
+        address: { '@type': 'PostalAddress', addressLocality: 'Пхукет', addressCountry: 'TH' },
+      },
+      performer: { '@id': groupId },
+      offers: {
+        '@type': 'Offer',
+        url: 'https://wondermaker.us/police-in-paris-banana-beach-phuket-thailand-january-2027?utm_source=pip-website',
+        availability: 'https://schema.org/InStock',
+      },
+    },
+  ],
 };
 ---
 <Base
-  title="Police In Paris"
-  description="Police in Paris — белорусский хард-техно дуэт: афиша ближайших выступлений, новые релизы, музыка и диджей-сеты."
+  title="Police in Paris — официальный сайт | Хард-техно дуэт, Tomorrowland"
+  description="Официальный сайт Police in Paris — белорусского хард-техно дуэта, первого белорусского электронного проекта на Tomorrowland. Афиша концертов, новые релизы и букинг."
   path="/"
   siteUrl={SITE_URL}
   siteName={SITE_NAME}
@@ -44,6 +88,8 @@ const jsonLd = {
   jsonLd={jsonLd}
   lang="ru"
   alternates={{ ru: 'https://policeinparis.com/', en: 'https://policeinparis.com/en/' }}
+  ogTitle="Police in Paris"
+  ogDescription="Официальный сайт белорусского хард-техно дуэта Police in Paris: афиша, релизы и букинг."
   ogImage="/media/og-logo.png"
   twitterCard="summary"
   ogImageWidth={600}

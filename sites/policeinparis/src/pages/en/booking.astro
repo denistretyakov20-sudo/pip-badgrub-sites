@@ -8,14 +8,16 @@ import { SITE_URL, SITE_NAME, METRIKA_ID, BOOKING_EMAIL, TELEGRAM_MANAGER } from
 const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking.ebaka-relay.workers.dev';
 ---
 <Base
-  title="Booking | Police in Paris"
-  description="Book Police in Paris: send an inquiry with your name, contact details, event date and event information. Management will get back to you."
+  title="Booking Police in Paris | Book the Hard Techno Duo"
+  description="Booking for Police in Paris: send an inquiry for a concert or show. Share the event date, venue and contact details, and management will get back to you."
   path="/en/booking/"
   siteUrl={SITE_URL}
   siteName={SITE_NAME}
   metrikaId={METRIKA_ID}
   lang="en"
   alternates={{ ru: 'https://policeinparis.com/booking-ru', en: 'https://policeinparis.com/en/booking/' }}
+  ogTitle="Police in Paris"
+  ogDescription="Booking for Police in Paris: send an inquiry for a concert or show."
   ogImage="/media/og-logo.png"
   twitterCard="summary"
   ogImageWidth={600}
