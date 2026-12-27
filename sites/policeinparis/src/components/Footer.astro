@@ -1,0 +1,33 @@
+---
+import SocialIcons from '../../../../shared/components/SocialIcons.astro';
+import { SOCIALS } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-white/10 bg-black">
+  <div class="container-x grid gap-10 py-12 md:grid-cols-[1.2fr_1fr_1fr] md:py-16">
+    <div>
+      <img src="/epk/logos/pip-logo-main-white.png" alt="Police in Paris" class="h-20 w-auto" width="60" height="80" loading="lazy" />
+      <p class="mt-4 max-w-xs text-sm text-neutral-400">Белорусский хард-техно дуэт. Букинг: <a class="underline" href="mailto:denis@policeinparis.com">denis@policeinparis.com</a></p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <p class="eyebrow mb-4">Разделы</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:underline" href="/#shows">Афиша</a></li>
+        <li><a class="hover:underline" href="/booking-ru">Booking</a></li>
+        <li><a class="hover:underline" href="/booking-ru#privacy">Политика обработки персональных данных</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Социальные сети">
+      <p class="eyebrow mb-4">Мы в сети</p>
+      <SocialIcons items={SOCIALS} />
+      <ul class="mt-4 grid grid-cols-2 gap-2 text-sm text-neutral-400">
+        {SOCIALS.map((s) => <li><a class="hover:underline" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col gap-2 py-5 text-xs text-neutral-500 md:flex-row">
+      <span>© {year} Police in Paris</span>
+    </div>
+  </div>
+</footer>

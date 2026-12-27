@@ -1,0 +1,71 @@
+---
+import '@site/styles/base.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;            // canonical path, e.g. "/booking-ru"
+  siteUrl: string;
+  siteName: string;
+  ogImage?: string;        // absolute or root-relative
+  noindex?: boolean;
+  metrikaId?: string;
+  theme?: 'pip' | 'badgrub';
+  jsonLd?: Record<string, unknown> | null;
+}
+const {
+  title, description, path, siteUrl, siteName,
+  ogImage = '/og.jpg', noindex = false, metrikaId, theme = 'pip', jsonLd = null,
+} = Astro.props;
+const canonical = path === '/' ? siteUrl : `${siteUrl}${path}`;
+const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+---
+<!doctype html>
+<html lang="ru" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogAbs} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogAbs} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {metrikaId && (
+      <script is:inline define:vars={{ metrikaId }}>
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+        window.mainMetrikaId = Number(metrikaId);
+        ym(Number(metrikaId), 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:false});
+      </script>
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a class="skip" href="#main">Перейти к содержимому</a>
+    {metrikaId && (
+      <noscript><div><img src={`https://mc.yandex.ru/watch/${metrikaId}`} style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    )}
+    <slot name="header" />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

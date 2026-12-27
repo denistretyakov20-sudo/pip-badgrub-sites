@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /thanks
+Disallow: /tilda/form*
+Disallow: /tilda/rec*
+Disallow: /tilda/click*
+Disallow: /tilda/scroll*
+Disallow: /tilda/popup*
+Disallow: /tilda/cart*
+Disallow: /tilda/product*
+Disallow: /tilda/event*
+
+Sitemap: https://policeinparis.com/sitemap.xml

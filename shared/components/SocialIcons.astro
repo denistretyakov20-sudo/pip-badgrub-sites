@@ -1,0 +1,17 @@
+---
+interface Social { label: string; href: string; icon: string }
+interface Props { items: Social[]; size?: 'md' | 'lg'; class?: string }
+const { items, size = 'md', class: cls = '' } = Astro.props;
+const box = size === 'lg' ? 'h-12 w-12' : 'h-10 w-10';
+const img = size === 'lg' ? 'h-7 w-7' : 'h-6 w-6';
+---
+<ul class:list={['flex flex-wrap items-center gap-3', cls]} aria-label="Социальные сети и стриминги">
+  {items.map((s) => (
+    <li>
+      <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}
+         class:list={['flex items-center justify-center rounded-full border border-white/20 bg-white/5 transition hover:border-white/60 hover:bg-white/10', box]}>
+        <img src={s.icon} alt="" width="28" height="28" class:list={[img, 'rounded-[6px] object-contain']} loading="lazy" />
+      </a>
+    </li>
+  ))}
+</ul>

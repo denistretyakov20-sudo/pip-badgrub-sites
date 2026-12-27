@@ -1,0 +1,27 @@
+{
+  "site": "badgrub",
+  "source": "Badgrub MNGMT / Календарь",
+  "generated_at": "2026-12-27T23:22:34+03:00",
+  "today": "2026-12-27",
+  "filter": {
+    "statuses": [
+      "Ок",
+      "Подтверждено"
+    ],
+    "future_only": true,
+    "exclude_closed": true,
+    "approval": "only approved by Denis"
+  },
+  "shows": [
+    {
+      "date": "2027-01-02",
+      "date_display": "02.01.2027",
+      "title": "POLICE IN PARIS + BADGRUB",
+      "city": "Москва",
+      "country": "",
+      "ticket_url": "https://2027.discoklub.com/police-in-paris-badgrub",
+      "status": "Подтверждено",
+      "venue": "ДК «Альфа Кристалл»"
+    }
+  ]
+}

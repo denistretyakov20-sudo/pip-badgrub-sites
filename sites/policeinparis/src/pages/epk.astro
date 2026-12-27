@@ -1,0 +1,129 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import Header from '../../../../shared/components/Header.astro';
+import EpkGallery from '../../../../shared/components/EpkGallery.astro';
+import Footer from '../components/Footer.astro';
+import epk from '../data/epk.json';
+import { SITE_URL, SITE_NAME, METRIKA_ID, NAV, BOOKING_EMAIL } from '../site';
+import { epkS3 } from '../../../../shared/epk-s3';
+
+const logoTitles: Record<string, string> = {
+  'pip-logo-main': 'Основной логотип',
+  'pip-logo-main-simple': 'Основной логотип (simple)',
+  'pip-logo-tower': 'Башня',
+  'pip-logo-tower-thick': 'Башня (thick)',
+  'pip-logo-handwritten': 'Рукописный логотип',
+  'pip-logo-star-box': 'Star box',
+};
+const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
+const shortBio = 'Police in Paris — белорусский хард-техно дуэт, первый белорусский электронный проект на Tomorrowland. Треки дуэта звучат в фильме A24 «Babygirl», их поддерживают I Hate Models, Maddix, Dyen и Fantasm; среди хитов — «Astro (Remix)», «Transgender», «Катюша» и «БИЗИ» с Идой Галич.';
+---
+<Base
+  title="EPK | Police in Paris"
+  description="EPK Police in Paris: пресс-фото в полном разрешении, логотипы (чёрные и белые), райдер RU/ENG и Press Kit 2026. Материалы для промоутеров и прессы."
+  path="/epk"
+  siteUrl={SITE_URL}
+  siteName={SITE_NAME}
+  metrikaId={METRIKA_ID}
+>
+  <Header slot="header" brand="Police in Paris" nav={NAV} cta={{ href: '/booking-ru', label: 'Booking' }} />
+
+  <section class="container-x py-12 md:py-20">
+    <div class="grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <p class="eyebrow mb-3">Electronic Press Kit</p>
+        <h1 class="h-section">EPK<br />Police in Paris</h1>
+        <p class="mt-6 max-w-xl text-neutral-300 md:text-lg">{shortBio}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={epkS3("police-in-paris-epk-full.zip")} download class="btn btn-primary">Скачать весь EPK (ZIP, {mb(epk.packs['police-in-paris-epk-full.zip'])} МБ)</a>
+          <a href="/booking-ru" class="btn btn-ghost">Booking</a>
+        </div>
+      </div>
+      <img src="/epk/logos/pip-logo-main-white.png" alt="Police in Paris" class="mx-auto w-48 md:w-72" width="1600" height="2133" />
+    </div>
+  </section>
+
+  <div class="border-t border-white/10">
+    <EpkGallery photos={epk.photos} brand="Police in Paris" zipHref={epkS3("police-in-paris-press-photos.zip")} />
+  </div>
+
+  <!-- LOGOS -->
+  <section id="logos" class="border-t border-white/10 bg-neutral-950">
+    <div class="container-x py-14 md:py-20">
+      <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-3">Logos</p>
+          <h2 class="h-section">Логотипы</h2>
+          <p class="mt-3 text-neutral-400">Чёрная версия — для светлого фона, белая — для тёмного. SVG (вектор) и PNG с прозрачностью.</p>
+        </div>
+        <a href={epkS3("police-in-paris-logos-black-white.zip")} download class="btn btn-ghost !min-h-11 !text-xs">Все логотипы (ZIP)</a>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {epk.logos.map((l) => (
+          <li class="card overflow-hidden">
+            <div class="grid grid-cols-2">
+              <div class="flex aspect-square items-center justify-center bg-white p-6">
+                <img src={l.black_preview} alt={`${logoTitles[l.slug] ?? l.slug} — чёрный`} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+              <div class="flex aspect-square items-center justify-center bg-black p-6">
+                <img src={l.white_preview} alt={`${logoTitles[l.slug] ?? l.slug} — белый`} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">{logoTitles[l.slug] ?? l.slug}</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                {l.formats.includes('svg') && <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-black.svg`)} download>Чёрный SVG</a>}
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-black.png`)} download>Чёрный PNG</a>
+                {l.formats.includes('svg') && <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-white.svg`)} download>Белый SVG</a>}
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-white.png`)} download>Белый PNG</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- DOCS -->
+  <section id="riders" class="border-t border-white/10">
+    <div class="container-x py-14 md:py-20">
+      <p class="eyebrow mb-3">Riders & Press Kit</p>
+      <h2 class="h-section mb-8">Райдеры и пресс-кит</h2>
+      <ul class="grid gap-5 md:grid-cols-3">
+        {epk.docs.map((d) => (
+          <li class="card flex flex-col overflow-hidden">
+            <a href={epkS3(d.file)} target="_blank" rel="noopener" class="block bg-white/5 p-6">
+              <img src={d.cover} alt={`Обложка: ${d.title}`} class="mx-auto max-h-64 w-auto rounded shadow-lg" loading="lazy" />
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-lg font-bold">{d.title}</p>
+              <p class="mt-2 flex-1 text-sm text-neutral-400">{d.desc}</p>
+              <div class="mt-4 flex gap-2">
+                <a href={epkS3(d.download)} download class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF · {mb(d.bytes)} МБ</a>
+                <a href={epkS3(d.file)} target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="border-t border-white/10 bg-neutral-950">
+    <div class="container-x grid gap-8 py-14 md:grid-cols-2 md:py-20">
+      <div>
+        <p class="eyebrow mb-3">Booking contact</p>
+        <h2 class="h-section">Контакты</h2>
+      </div>
+      <div class="space-y-3 text-neutral-300">
+        <p>Букинг и пресса: <a class="text-white underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
+        <p>Telegram менеджера: <a class="text-white underline" href="https://t.me/Denis_Tretyakov" target="_blank" rel="noopener">@Denis_Tretyakov</a></p>
+        <p>Тел.: <a class="text-white underline" href="tel:+375292697124">+375 (29) 269-71-24</a></p>
+        <a href="/booking-ru" class="btn btn-primary mt-4">Оставить заявку</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

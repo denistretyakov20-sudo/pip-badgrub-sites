@@ -1,0 +1,19 @@
+{
+  "name": "pip-badgrub-sites",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static sites policeinparis.com and badgrub.ru (Astro 7 + Tailwind 4)",
+  "type": "module",
+  "workspaces": [
+    "sites/policeinparis",
+    "sites/badgrub"
+  ],
+  "scripts": {
+    "build": "npm run build:pip && npm run build:badgrub",
+    "build:pip": "npm run build --workspace sites/policeinparis",
+    "build:badgrub": "npm run build --workspace sites/badgrub"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

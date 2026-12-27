@@ -1,0 +1,15 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, SITE_NAME, NAV } from '../site';
+---
+<Base title="Страница не найдена | Badgrub" description="Страница не найдена." path="/404" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub" noindex={true}>
+  <TopBar slot="header" />
+  <section class="container-x flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+    <p class="text-7xl font-extrabold text-neutral-400 md:text-9xl">404</p>
+    <h1 class="mt-4 text-2xl font-bold uppercase">Страница не найдена</h1>
+    <div class="mt-8 flex gap-3"><a href="/" class="btn btn-primary">На главную</a></div>
+  </section>
+  <Footer slot="footer" />
+</Base>

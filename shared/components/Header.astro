@@ -1,0 +1,30 @@
+---
+interface NavItem { href: string; label: string }
+interface Props { brand: string; logo?: string; nav: NavItem[]; cta: NavItem; home?: string }
+const { brand, logo, nav, cta, home = '/' } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="sticky top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-md">
+  <div class="container-x flex h-16 items-center justify-between gap-4 md:h-20">
+    <a href={home} class="flex items-center gap-3" aria-label={`${brand} — на главную`}>
+      {logo ? <img src={logo} alt={brand} class="h-9 w-auto md:h-11" width="80" height="44" /> : <span class="text-lg font-extrabold uppercase tracking-tight md:text-xl">{brand}</span>}
+    </a>
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Основная навигация">
+      {nav.map((n) => (
+        <a href={n.href} class:list={["text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:text-white", current === n.href ? 'text-white' : 'text-neutral-400']}>{n.label}</a>
+      ))}
+      <a href={cta.href} class="btn btn-primary !min-h-11 !px-6 !text-sm">{cta.label}</a>
+    </nav>
+    <details class="relative md:hidden">
+      <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-white/25" aria-label="Меню">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </summary>
+      <div class="absolute right-0 mt-3 w-60 rounded-2xl border border-white/15 bg-neutral-950 p-3 shadow-2xl">
+        {nav.map((n) => (
+          <a href={n.href} class="block rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-neutral-200 hover:bg-white/5">{n.label}</a>
+        ))}
+        <a href={cta.href} class="btn btn-primary mt-2 w-full !min-h-11 !text-sm">{cta.label}</a>
+      </div>
+    </details>
+  </div>
+</header>

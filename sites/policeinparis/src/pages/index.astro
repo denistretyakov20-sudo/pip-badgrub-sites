@@ -1,0 +1,126 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import Shows from '../../../../shared/components/Shows.astro';
+import Footer from '../components/Footer.astro';
+import SocialIcons from '../../../../shared/components/SocialIcons.astro';
+import ReleasesCarousel from '../../../../shared/components/ReleasesCarousel.astro';
+import releasesData from '../data/pip-releases.json';
+import showsData from '../data/pip-shows.json';
+import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../site';
+
+const today = new Date().toISOString().slice(0, 10);
+// Build-time guard: hide dates that already passed even if JSON wasn't re-synced.
+const shows = showsData.shows.filter((s) => s.date >= today);
+
+const bio = [
+  'POLICE IN PARIS — дуэт, ставший лицом белорусского техно на мировой сцене.',
+  'Первый белорусский электронный проект, выступивший на Tomorrowland, чьи треки прозвучали в голливудском кино и собрали десятки миллионов прослушиваний по всему миру.',
+  'От европейских рейвов и азиатских туров до крупнейших фестивалей планеты — Police in Paris формируют новое звучание современного хард-техно.',
+  'Их музыку поддерживают I Hate Models, Maddix, Dyen, Fantasm и другие ведущие артисты мировой сцены.',
+  'В их дискографии — коллаборации с топовыми артистами, вирусные хиты «Astro (Remix)», «Transgender» и «Катюша», а также саундтрек к фильму «Babygirl» от A24 с Николь Кидман и Антонио Бандерасом сделали дуэт одним из самых заметных электронных проектов в СНГ.',
+  'Сегодня дуэт продолжает развивать собственное звучание на пересечении хард-техно, рейв-эстетики и современной клубной электроники. В 2026 году Police in Paris представили несколько хитовых композиций с артистами самых разных жанров.',
+  'В их числе «БИЗИ» в сотрудничестве с Идой Галич, который поднялся на 15 строчку чарта «Яндекс Музыки» и собрал более 5 миллионов прослушиваний.',
+  'Также среди ярких свежих работ «Вологда» с рэпером MAYOT — неожиданное переосмысление одноименной песни легендарного ансамбля «Песняры» — и «Оп Давай Давай» с GORILLA GLU и LIL NAKU — артистами, превратившими эстетику русской деревни в узнаваемый и самобытный Russian Trap.',
+  'Для Police In Paris все эти коллаборации стали продолжением большой идеи — популяризировать хард-техно, объединяя его с артистами и звучанием других жанров.',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'Police in Paris',
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  genre: ['Hard Techno', 'Techno'],
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+<Base
+  title="Police In Paris"
+  description="Police in Paris — белорусский хард-техно дуэт: афиша ближайших выступлений, новые релизы, музыка и диджей-сеты."
+  path="/"
+  siteUrl={SITE_URL}
+  siteName={SITE_NAME}
+  metrikaId={METRIKA_ID}
+  jsonLd={jsonLd}
+>
+
+  <!-- HERO (для фанатов) -->
+  <section class="relative overflow-hidden pt-6 md:pt-10">
+    <div class="container-x grid items-center gap-8 pb-12 pt-8 md:grid-cols-[1fr_1fr] md:gap-12 md:pb-20 md:pt-14">
+      <div class="order-2 md:order-1">
+        <p class="eyebrow mb-4">Hard Techno Duo from Belarus</p>
+        <h1 class="sr-only">Police In Paris</h1>
+        <img src="/epk/logos/pip-logo-main-white.png" alt="Police in Paris" class="w-[72%] max-w-[380px] md:w-full md:max-w-[440px]" width="1600" height="2133" fetchpriority="high" />
+        <p class="mt-6 max-w-md text-base text-neutral-300 md:text-lg">Дуэт, ставший лицом белорусского техно на мировой сцене. Tomorrowland, саундтрек A24 «Babygirl», десятки миллионов прослушиваний.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/booking-ru" class="btn btn-primary">Booking</a>
+          <a href="#shows" class="btn btn-dark">Афиша</a>
+        </div>
+        <SocialIcons items={SOCIALS} size="lg" class="mt-8" />
+      </div>
+      <div class="order-1 md:order-2">
+        <div class="relative mx-auto aspect-[2/3] w-full max-w-[500px] overflow-hidden rounded-[28px] border border-white/10">
+          <picture><source srcset="/media/hero.webp" type="image/webp" /><img src="/media/hero.jpg" alt="Police in Paris — фото дуэта" width="1067" height="1600" class="h-full w-full object-cover" fetchpriority="high" /></picture>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Shows shows={shows} bookingHref="/booking-ru" showBookingLink={false} emptyText="Даты появятся очень скоро" />
+
+  <ReleasesCarousel releases={releasesData.releases} />
+
+  <!-- BIO -->
+  <section id="about" class="container-x py-16 md:py-28">
+    <div class="grid items-start gap-8 md:grid-cols-[1fr_1.6fr] md:gap-16">
+      <div>
+        <p class="eyebrow mb-3">О дуэте</p>
+        <h2 class="sr-only">Police in Paris</h2>
+        <div class="relative mt-2 aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[28px] border border-white/10">
+          <picture><source srcset="/media/about.webp" type="image/webp" /><img src="/media/about.jpg" alt="Police in Paris — фото дуэта" width="1200" height="1500" loading="lazy" class="h-full w-full object-cover object-center" /></picture>
+        </div>
+      </div>
+      <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 md:text-lg">
+        {bio.map((p, i) => <p class:list={[i === 0 ? 'text-lg font-semibold text-white md:text-xl' : '']}>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section class="container-x pb-16 md:pb-28">
+    <div class="relative overflow-hidden rounded-[28px] bg-white px-6 py-14 text-black md:px-16 md:py-24">
+      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">Booking</p>
+          <h2 class="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">Пригласить<br class="hidden md:block" /> Police in Paris</h2>
+        </div>
+        <a href="/booking-ru" class="btn min-h-14 shrink-0 self-start bg-black px-9 text-white hover:bg-neutral-800 md:self-end">Оставить заявку</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH (заглушка: актуальных позиций пока нет) -->
+  <section id="merch" class="border-t border-white/10 bg-neutral-950">
+    <div class="container-x py-16 md:py-28">
+      <p class="eyebrow mb-3">Merch</p>
+      <h2 class="h-section">Мерч</h2>
+      <p class="mt-4 max-w-xl text-neutral-400">Фирменный мерч Police in Paris скоро появится здесь.</p>
+      <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+        {['Футболка', 'Худи', 'Аксессуар'].map((name) => (
+          <li class="card flex flex-col overflow-hidden">
+            <div class="flex aspect-square items-center justify-center bg-white/[0.03]">
+              <img src="/epk/logos/pip-logo-main-white.png" alt="" width="1600" height="2133" loading="lazy" class="h-1/2 w-auto opacity-30" />
+            </div>
+            <div class="flex flex-1 flex-col p-4">
+              <p class="font-bold">{name}</p>
+              <p class="mt-1 text-xs uppercase tracking-[0.14em] text-neutral-500">Скоро</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Base>

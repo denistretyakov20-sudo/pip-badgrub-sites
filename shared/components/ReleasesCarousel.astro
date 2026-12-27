@@ -1,0 +1,173 @@
+---
+// Карусель релизов: одна горизонтальная строка, 4 карточки на десктопе, prev/next, scroll-snap.
+// На карточке: кнопка 30-сек превью (если есть preview_url) + компактные иконки Яндекс Музыки и Spotify.
+interface Release {
+  itunes_id: number; title: string; artists: string; year: string; kind: string;
+  cover_webp: string; cover_jpg: string; spotify_url?: string | null; yandex_url?: string | null; preview_url?: string | null;
+}
+interface Props { releases: Release[]; id?: string }
+const { releases, id = 'releases' } = Astro.props;
+const trackId = `${id}-track`;
+const hasPreview = releases.some((r) => r.preview_url);
+---
+<section id={id} class="border-t border-white/10" data-releases>
+  <div class="container-x py-16 md:py-24">
+    <div class="mb-8 flex items-end justify-between gap-4 md:mb-12">
+      <div>
+        <p class="eyebrow mb-3">Музыка</p>
+        <h2 class="h-section">Релизы</h2>
+      </div>
+      <div class="flex gap-3">
+        <button type="button" class="rel-nav" data-rel-prev aria-label="Предыдущие релизы" aria-controls={trackId}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <button type="button" class="rel-nav" data-rel-next aria-label="Следующие релизы" aria-controls={trackId}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+    <ul id={trackId} class="releases-track" tabindex="0" aria-label="Релизы, прокрутка вправо">
+      {releases.map((r) => (
+        <li class="card releases-card flex flex-col overflow-hidden">
+          <div class="relative">
+            <picture>
+              <source srcset={r.cover_webp} type="image/webp" />
+              <img src={r.cover_jpg} alt={`Обложка: ${r.title} — ${r.artists}`} width="600" height="600" loading="lazy" class="aspect-square w-full object-cover" />
+            </picture>
+            {r.preview_url && (
+              <button type="button" class="preview-btn" data-preview={r.preview_url} aria-pressed="false"
+                      aria-label={`Слушать 30-секундный отрывок: ${r.title}`} title="Слушать отрывок (30 сек)">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+                <span class="preview-ring" aria-hidden="true"></span>
+              </button>
+            )}
+          </div>
+          <div class="release-body flex flex-1 flex-col p-4">
+            <p class="text-base font-extrabold uppercase leading-tight md:text-lg">{r.title}</p>
+            <p class="mt-1 text-sm text-neutral-400">{r.artists}</p>
+            <p class="mt-1 text-xs uppercase tracking-[0.14em] text-neutral-500">{r.kind} · {r.year}</p>
+            <div class="release-platforms mt-4 flex items-center gap-2">
+              {r.yandex_url && (
+                <a href={r.yandex_url} target="_blank" rel="noopener" aria-label={`Яндекс Музыка: ${r.title}`} title="Яндекс Музыка"
+                   class="platform-btn"><img src="/icons/yandex.webp" alt="" width="22" height="22" class="h-[22px] w-[22px] rounded-[5px] object-contain" loading="lazy" /></a>
+              )}
+              {r.spotify_url && (
+                <a href={r.spotify_url} target="_blank" rel="noopener" aria-label={`Spotify: ${r.title}`} title="Spotify"
+                   class="platform-btn"><img src="/icons/spotify.svg" alt="" width="22" height="22" class="h-[22px] w-[22px] object-contain" loading="lazy" /></a>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    {hasPreview && <audio data-preview-audio preload="none" hidden></audio>}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-releases]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('.releases-track');
+    const prev = section.querySelector<HTMLButtonElement>('[data-rel-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-rel-next]');
+    if (track && prev && next) {
+      const step = () => {
+        const card = track.querySelector<HTMLElement>('.releases-card');
+        const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+        return card ? (card.offsetWidth + gap) * 2 : track.clientWidth * 0.8;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    // Drag-to-scroll мышью на десктопе. Тач остаётся нативным свайпом.
+    if (track) {
+      let down = false, moved = false, startX = 0, startLeft = 0, pid = -1;
+      track.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; moved = false; pid = e.pointerId;
+        startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      track.addEventListener('pointermove', (e) => {
+        if (!down || e.pointerId !== pid) return;
+        const dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 6) {
+          moved = true;
+          track.classList.add('is-dragging');
+          try { track.setPointerCapture(pid); } catch {}
+        }
+        if (moved) { e.preventDefault(); track.scrollLeft = startLeft - dx; }
+      });
+      const end = (e: PointerEvent) => {
+        if (!down || (pid !== -1 && e.pointerId !== pid)) return;
+        down = false;
+        if (moved) {
+          track.classList.remove('is-dragging');
+          // гасим click, который иначе сработает на кнопке/ссылке под курсором
+          const swallow = (ev: Event) => { ev.stopPropagation(); ev.preventDefault(); };
+          track.addEventListener('click', swallow, { capture: true, once: true });
+          setTimeout(() => track.removeEventListener('click', swallow, { capture: true } as EventListenerOptions), 0);
+          // мягкое притягивание к ближайшей карточке
+          const cards = Array.from(track.querySelectorAll<HTMLElement>('.releases-card'));
+          const base = track.getBoundingClientRect().left;
+          let best = track.scrollLeft, dist = Infinity;
+          for (const c of cards) {
+            const target = c.getBoundingClientRect().left - base + track.scrollLeft;
+            const d = Math.abs(target - track.scrollLeft);
+            if (d < dist) { dist = d; best = target; }
+          }
+          const max = track.scrollWidth - track.clientWidth;
+          track.scrollTo({ left: Math.max(0, Math.min(max, best)), behavior: 'smooth' });
+        }
+        moved = false; pid = -1;
+      };
+      track.addEventListener('pointerup', end);
+      track.addEventListener('pointercancel', end);
+      track.addEventListener('dragstart', (e) => e.preventDefault());
+    }
+
+    const audio = section.querySelector<HTMLAudioElement>('[data-preview-audio]');
+    if (!audio) return;
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-preview]'));
+    let active: HTMLButtonElement | null = null;
+    const setState = (btn: HTMLButtonElement | null, playing: boolean) => {
+      buttons.forEach((b) => {
+        const on = playing && b === btn;
+        b.classList.toggle('is-playing', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (active === btn && !audio.paused) {
+          audio.pause();
+          setState(btn, false);
+          return;
+        }
+        if (active !== btn) {
+          audio.pause();
+          audio.src = btn.dataset.preview || '';
+          active = btn;
+        }
+        setState(btn, true);
+        audio.play().catch(() => setState(btn, false));
+      });
+    });
+    audio.addEventListener('ended', () => {
+      setState(null, false);
+      audio.currentTime = 0;
+    });
+    audio.addEventListener('pause', () => {
+      if (!audio.ended) setState(null, false);
+    });
+    audio.addEventListener('play', () => setState(active, true));
+  });
+</script>

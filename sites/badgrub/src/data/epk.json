@@ -1,0 +1,128 @@
+{
+  "photos": [
+    {
+      "id": 1,
+      "source": "Основное фото.jpg",
+      "full": "/epk-downloads/press-photo/badgrub-01.jpg",
+      "thumb": "/epk/photos/badgrub-01-600.webp",
+      "thumb_jpg": "/epk/photos/badgrub-01-600.jpg",
+      "large": "/epk/photos/badgrub-01-1200.webp",
+      "large_jpg": "/epk/photos/badgrub-01-1200.jpg",
+      "width": 3276,
+      "height": 4368,
+      "orientation": "portrait",
+      "bytes": 11073649
+    },
+    {
+      "id": 2,
+      "source": "Дополнительное фото.jpg",
+      "full": "/epk-downloads/press-photo/badgrub-02.jpg",
+      "thumb": "/epk/photos/badgrub-02-600.webp",
+      "thumb_jpg": "/epk/photos/badgrub-02-600.jpg",
+      "large": "/epk/photos/badgrub-02-1200.webp",
+      "large_jpg": "/epk/photos/badgrub-02-1200.jpg",
+      "width": 3195,
+      "height": 4260,
+      "orientation": "portrait",
+      "bytes": 12451980
+    },
+    {
+      "id": 3,
+      "source": "Дополнительное фото1.jpg",
+      "full": "/epk-downloads/press-photo/badgrub-03.jpg",
+      "thumb": "/epk/photos/badgrub-03-600.webp",
+      "thumb_jpg": "/epk/photos/badgrub-03-600.jpg",
+      "large": "/epk/photos/badgrub-03-1200.webp",
+      "large_jpg": "/epk/photos/badgrub-03-1200.jpg",
+      "width": 3373,
+      "height": 4498,
+      "orientation": "portrait",
+      "bytes": 13856934
+    },
+    {
+      "id": 4,
+      "source": "Дополнительное фото2.jpg",
+      "full": "/epk-downloads/press-photo/badgrub-04.jpg",
+      "thumb": "/epk/photos/badgrub-04-600.webp",
+      "thumb_jpg": "/epk/photos/badgrub-04-600.jpg",
+      "large": "/epk/photos/badgrub-04-1200.webp",
+      "large_jpg": "/epk/photos/badgrub-04-1200.jpg",
+      "width": 3406,
+      "height": 4541,
+      "orientation": "portrait",
+      "bytes": 14633046
+    },
+    {
+      "id": 5,
+      "source": "Дополнительное фото3.jpg",
+      "full": "/epk-downloads/press-photo/badgrub-05.jpg",
+      "thumb": "/epk/photos/badgrub-05-600.webp",
+      "thumb_jpg": "/epk/photos/badgrub-05-600.jpg",
+      "large": "/epk/photos/badgrub-05-1200.webp",
+      "large_jpg": "/epk/photos/badgrub-05-1200.jpg",
+      "width": 3211,
+      "height": 4281,
+      "orientation": "portrait",
+      "bytes": 12428916
+    }
+  ],
+  "logos": [
+    {
+      "slug": "badgrub-emblem-text",
+      "title": "Эмблема с надписью BADGRUB",
+      "source": "emblem-text-src.jpeg",
+      "size": [
+        2740,
+        2726
+      ],
+      "white_preview": "/epk/logos/badgrub-emblem-text-white.webp",
+      "black_preview": "/epk/logos/badgrub-emblem-text-black.webp",
+      "white_png": "/epk-downloads/logos/white/badgrub-emblem-text-white.png",
+      "black_png": "/epk-downloads/logos/black/badgrub-emblem-text-black.png",
+      "white_bytes": 255253,
+      "black_bytes": 232778
+    },
+    {
+      "slug": "badgrub-emblem",
+      "title": "Эмблема (кабан с ножом)",
+      "source": "emblem-src.jpeg",
+      "size": [
+        2132,
+        2226
+      ],
+      "white_preview": "/epk/logos/badgrub-emblem-white.webp",
+      "black_preview": "/epk/logos/badgrub-emblem-black.webp",
+      "white_png": "/epk-downloads/logos/white/badgrub-emblem-white.png",
+      "black_png": "/epk-downloads/logos/black/badgrub-emblem-black.png",
+      "white_bytes": 137115,
+      "black_bytes": 131495
+    }
+  ],
+  "docs": [
+    {
+      "file": "/epk/docs/badgrub-rider-ru.pdf",
+      "download": "/epk-downloads/docs/badgrub-rider-ru.pdf",
+      "title": "Райдеры Badgrub (RU)",
+      "desc": "Бытовой и технический райдер. PDF, 1 страница.",
+      "bytes": 69358,
+      "cover": "/epk/docs/badgrub-rider-ru-cover.webp"
+    }
+  ],
+  "notes": [
+    "Логотипов Badgrub на Яндекс Диске нет — блок логотипов на /epk ждёт файлы."
+  ],
+  "packs": {
+    "badgrub-press-photos.zip": 64356380,
+    "badgrub-epk-full.zip": 65776404,
+    "badgrub-logos.zip": 1357274
+  },
+  "logo_video": {
+    "title": "Анимированный логотип BADGRUB (видео)",
+    "src": "/epk/logos/badgrub-wordmark-animated.mp4",
+    "download": "/epk-downloads/logos/video/badgrub-wordmark-animated.mp4",
+    "poster": "/epk/logos/badgrub-wordmark-poster.webp",
+    "bytes": 578727,
+    "width": 1584,
+    "height": 576
+  }
+}

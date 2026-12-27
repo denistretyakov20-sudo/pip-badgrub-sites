@@ -1,0 +1,82 @@
+---
+import { epkS3 } from '../epk-s3';
+interface Photo { id: number; full: string; thumb: string; thumb_jpg: string; large: string; large_jpg: string; width: number; height: number; orientation: string }
+interface Props { photos: Photo[]; brand: string; zipHref: string }
+const { photos, brand, zipHref } = Astro.props;
+const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
+---
+<section id="photos" class="container-x py-14 md:py-20" aria-labelledby="photos-title">
+  <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="eyebrow mb-3">Press photo</p>
+      <h2 id="photos-title" class="h-section">Пресс-фото</h2>
+    </div>
+    <a href={zipHref} download class="btn btn-ghost !min-h-11 !text-xs">Скачать все фото (ZIP)</a>
+  </div>
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+    {photos.map((p, i) => (
+      <li class:list={['group relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-900', p.orientation === 'landscape' ? 'col-span-2' : '']}>
+        <a href={p.large} data-full={epkS3(p.full)} data-lightbox={i} class="block" aria-label={`Открыть фото ${p.id}`}>
+          <picture>
+            <source srcset={p.thumb} type="image/webp" />
+            <img src={p.thumb_jpg} alt={`${brand} — пресс-фото ${p.id}`} width={p.orientation === 'landscape' ? 600 : 480} height={p.orientation === 'landscape' ? 400 : 600}
+                 loading={i < 4 ? 'eager' : 'lazy'} decoding="async"
+                 class:list={['w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]', p.orientation === 'landscape' ? 'aspect-[3/2]' : 'aspect-[4/5]']} />
+          </picture>
+        </a>
+        <a href={epkS3(p.full)} download class="absolute bottom-2 right-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur hover:bg-white hover:text-black" aria-label={`Скачать фото ${p.id} в полном разрешении (${p.width}×${p.height})`} title="Скачать оригинал">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<dialog id="lightbox" class="m-0 h-full max-h-none w-full max-w-none bg-black/95 p-0 text-white backdrop:bg-black/90">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between px-4 py-3 md:px-8">
+      <span id="lb-counter" class="text-sm text-neutral-400"></span>
+      <div class="flex gap-2">
+        <a id="lb-download" href="#" download class="btn btn-ghost !min-h-10 !px-4 !text-xs">Скачать оригинал</a>
+        <button type="button" id="lb-close" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/30" aria-label="Закрыть">✕</button>
+      </div>
+    </div>
+    <div class="relative flex flex-1 items-center justify-center overflow-hidden px-2 pb-4 md:px-16">
+      <button type="button" id="lb-prev" class="absolute left-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-2xl hover:bg-white/20 md:left-4" aria-label="Предыдущее фото">‹</button>
+      <img id="lb-img" src="" alt="" class="max-h-full max-w-full object-contain" />
+      <button type="button" id="lb-next" class="absolute right-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-2xl hover:bg-white/20 md:right-4" aria-label="Следующее фото">›</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+  const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+  if (dlg && links.length) {
+    const img = document.getElementById('lb-img') as HTMLImageElement;
+    const dl = document.getElementById('lb-download') as HTMLAnchorElement;
+    const counter = document.getElementById('lb-counter')!;
+    let idx = 0;
+    const show = (i: number) => {
+      idx = (i + links.length) % links.length;
+      const a = links[idx];
+      img.src = a.getAttribute('href') || '';
+      img.alt = a.querySelector('img')?.alt || '';
+      dl.href = a.dataset.full || '';
+      counter.textContent = `${idx + 1} / ${links.length}`;
+    };
+    links.forEach((a, i) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(i);
+      dlg.showModal();
+    }));
+    document.getElementById('lb-close')!.addEventListener('click', () => dlg.close());
+    document.getElementById('lb-prev')!.addEventListener('click', () => show(idx - 1));
+    document.getElementById('lb-next')!.addEventListener('click', () => show(idx + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+</script>

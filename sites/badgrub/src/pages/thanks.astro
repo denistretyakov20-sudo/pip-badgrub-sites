@@ -1,0 +1,20 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, SITE_NAME, NAV } from '../site';
+---
+<Base title="Спасибо за заявку | Badgrub" description="Спасибо за заявку на букинг Badgrub." path="/thanks" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub" noindex={true}>
+  <TopBar slot="header" />
+  <section class="container-x flex min-h-[60vh] items-center justify-center py-16">
+    <div class="card w-full max-w-xl p-8 text-center md:p-14">
+      <h1 class="text-3xl font-extrabold uppercase tracking-tight md:text-4xl">Спасибо за заявку!</h1>
+      <p class="mt-4 text-neutral-300">Мы получили вашу заявку на букинг Badgrub. Менеджмент свяжется с вами в ближайшее время.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="https://t.me/badgrubs" target="_blank" rel="noopener" class="btn btn-primary">Telegram</a>
+        <a href="/" class="btn btn-ghost">На главную</a>
+      </div>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</Base>
