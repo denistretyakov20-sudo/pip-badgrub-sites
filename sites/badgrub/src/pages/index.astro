@@ -14,8 +14,6 @@ const shows = showsData.shows.filter((s) => s.date >= today);
 const galleryPhotos = epk.photos.slice(1);
 const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Badgrub', url: SITE_URL, image: `${SITE_URL}/og.jpg`, sameAs: SOCIALS.map((s) => s.href) };
 
-// Короткое описание (2–3 предложения). Текст от Badgrub пока не передан — блок скрыт, пока массив пуст.
-const about: string[] = [];
 ---
 <Base
   title="Badgrub — официальный сайт"
@@ -59,13 +57,6 @@ const about: string[] = [];
       <div class="order-3 flex justify-center md:col-span-6 md:col-start-1 md:row-start-2 md:mt-7 md:justify-start md:self-start">
         <SocialIcons items={SOCIALS} size="lg" class="justify-center gap-3 md:justify-start" />
       </div>
-      {about.length > 0 ? (
-        <div id="about" class="order-5 mx-auto max-w-[44ch] space-y-2 text-center text-sm leading-relaxed text-neutral-300 md:col-span-6 md:col-start-1 md:mx-0 md:mt-5 md:text-left md:text-base">
-          {about.map((p) => <p>{p}</p>)}
-        </div>
-      ) : (
-        <div id="about" hidden data-bio-slot="short-bio-2-3-sentences"></div>
-      )}
     </div>
   </section>
 
@@ -80,6 +71,29 @@ const about: string[] = [];
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
           <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Позвать Badgrub на мероприятие</h2>
           <a href="/booking-ru" class="btn btn-primary shrink-0 self-start md:self-center">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ПРОЕКТЕ -->
+  <section id="about" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
+        <div class="md:col-span-4">
+          <p class="eyebrow mb-2">О проекте</p>
+          <h2 class="h-section">BADGRUB</h2>
+        </div>
+        <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 [text-wrap:pretty] md:col-span-8 md:text-base">
+          <p>
+            BADGRUB — музыкальный проект, который уже в первый год существования громко заявил о себе благодаря коллаборациям с такими артистами, как «Акула», «Инфинити», «Фактор-2» и «Бутырка». Ремикс на культовый хит «Слезы на морозе» группы «Акула» возглавил чарты VK Музыки и Яндекс Музыки, став одним из самых заметных релизов новой волны. Композиция удерживалась в чартах на протяжении четырех месяцев, а суммарное количество прослушиваний на стриминговых платформах превысило 100 миллионов.
+          </p>
+          <p>
+            В декабре 2025 года BADGRUB представили hard techno-версию песни «Катюша», которая быстро вышла за пределы локальной сцены, попала в европейские чарты, привлекла внимание немецких медиа и получила поддержку многомиллионной аудитории по всему миру.
+          </p>
+          <p>
+            В своем творчестве BADGRUB переосмысляют знакомый музыкальный материал через призму современной электронной сцены, объединяя ностальгические хиты с энергией рейв-культуры. В их сетах узнаваемые поп-мотивы встречаются с breakbeat, hard techno и другими актуальными электронными жанрами. Такой подход превращает каждое выступление в масштабное танцевальное шоу, где культурные коды нескольких поколений соединяются с мощным клубным звучанием. Музыку проекта регулярно включают в свои сеты ведущие представители hard techno-сцены, включая Holy Priest, Nicolas Julian и Fantasm, а их треки звучат на крупнейших фестивалях по всему миру.
+          </p>
         </div>
       </div>
     </div>
