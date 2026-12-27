@@ -85,34 +85,6 @@
       "bytes": 28899382
     },
     {
-      "id": 7,
-      "source": "IMG_0091.jpg",
-      "label": "new",
-      "full": "/epk-downloads/press-photo/police-in-paris-07.jpg",
-      "thumb": "/epk/photos/police-in-paris-07-600.webp",
-      "thumb_jpg": "/epk/photos/police-in-paris-07-600.jpg",
-      "large": "/epk/photos/police-in-paris-07-1200.webp",
-      "large_jpg": "/epk/photos/police-in-paris-07-1200.jpg",
-      "width": 4101,
-      "height": 6152,
-      "orientation": "portrait",
-      "bytes": 26360255
-    },
-    {
-      "id": 8,
-      "source": "IMG_0115.jpg",
-      "label": "new",
-      "full": "/epk-downloads/press-photo/police-in-paris-08.jpg",
-      "thumb": "/epk/photos/police-in-paris-08-600.webp",
-      "thumb_jpg": "/epk/photos/police-in-paris-08-600.jpg",
-      "large": "/epk/photos/police-in-paris-08-1200.webp",
-      "large_jpg": "/epk/photos/police-in-paris-08-1200.jpg",
-      "width": 4160,
-      "height": 6240,
-      "orientation": "portrait",
-      "bytes": 29107620
-    },
-    {
       "id": 9,
       "source": "IMG_0117.jpg",
       "label": "new",

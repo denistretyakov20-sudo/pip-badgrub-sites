@@ -1,11 +1,9 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
-import Header from '../../../../shared/components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE_URL, SITE_NAME, METRIKA_ID, NAV } from '../site';
+import { SITE_URL, SITE_NAME, METRIKA_ID } from '../site';
 ---
 <Base title="Страница не найдена | Police in Paris" description="Страница не найдена." path="/404" siteUrl={SITE_URL} siteName={SITE_NAME} metrikaId={METRIKA_ID} noindex={true}>
-  <Header slot="header" brand="Police in Paris" nav={NAV} cta={{ href: '/booking-ru', label: 'Booking' }} />
   <section class="container-x flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
     <p class="text-7xl font-extrabold md:text-9xl">404</p>
     <h1 class="mt-4 text-2xl font-bold uppercase">Страница не найдена</h1>

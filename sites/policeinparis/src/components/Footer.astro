@@ -1,20 +1,22 @@
 ---
 import SocialIcons from '../../../../shared/components/SocialIcons.astro';
 import { SOCIALS } from '../site';
+interface Props { hideBooking?: boolean }
+const { hideBooking = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-white/10 bg-[#050506]">
   <div class="container-x grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_1fr] md:py-12">
     <div>
       <img src="/media/pip-logo-web.webp" alt="Police in Paris" class="h-14 w-auto" width="42" height="56" loading="lazy" decoding="async" />
-      <p class="mt-3 max-w-xs text-sm text-neutral-400">Белорусский хард-техно дуэт. Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href="mailto:denis@policeinparis.com">denis@policeinparis.com</a></p>
+      <p class="mt-3 max-w-xs text-sm text-neutral-400">Белорусский хард-техно дуэт.{!hideBooking && <> Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href="mailto:denis@policeinparis.com">denis@policeinparis.com</a></>}</p>
     </div>
     <nav aria-label="Разделы сайта">
       <p class="eyebrow mb-3">Разделы</p>
       <ul class="space-y-2 text-sm text-neutral-300">
         <li><a class="hover:text-white hover:underline" href="/#shows">Афиша</a></li>
         <li><a class="hover:text-white hover:underline" href="/#releases">Релизы</a></li>
-        <li><a class="hover:text-white hover:underline" href="/booking-ru">Booking</a></li>
+        {!hideBooking && <li><a class="hover:text-white hover:underline" href="/booking-ru">Booking</a></li>}
         <li><a class="hover:text-white hover:underline" href="/booking-ru#privacy">Политика обработки персональных данных</a></li>
       </ul>
     </nav>
