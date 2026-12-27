@@ -24,23 +24,29 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
   theme="badgrub"
   jsonLd={jsonLd}
 >
-  <!-- HERO: мобайл 1) Лого -> 2) Фото -> 3) Крупные соцсети; десктоп — 2 колонки, без лишних CTA-кнопок -->
-  <section class="relative overflow-hidden">
-    <div class="container-x grid grid-cols-1 items-center gap-y-6 pb-10 pt-5 md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:py-10 lg:py-12">
+  <!-- HERO: мобайл 1) Лого и подпись -> 2) Фото -> 3) Крупные соцсети; десктоп — колонки одинаковой высоты -->
+  <section id="hero" class="relative overflow-hidden">
+    <div class="container-x grid grid-cols-1 items-stretch gap-y-6 pb-10 pt-5 md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:py-10 lg:py-12">
       <h1 class="sr-only">Badgrub</h1>
-      <div class="order-1 flex justify-center md:col-span-6 md:col-start-1 md:row-start-1 md:justify-start md:self-end">
-        <img
-          src="/media/badgrub-logo-web.webp"
-          alt="Badgrub"
-          width="640"
-          height="637"
-          fetchpriority="high"
-          class="h-[130px] w-auto sm:h-[160px] md:h-[clamp(220px,34vh,300px)]"
-        />
+      <div class="hero-copy contents md:col-span-6 md:col-start-1 md:row-start-1 md:flex md:h-full md:flex-col md:justify-between">
+        <div class="order-1 flex flex-col items-center text-center md:items-start md:text-left">
+          <img
+            src="/media/badgrub-logo-web.webp"
+            alt="Badgrub"
+            width="640"
+            height="637"
+            fetchpriority="high"
+            class="h-[130px] w-auto object-contain sm:h-[160px] md:h-[clamp(220px,34vh,300px)] md:-mt-[calc(clamp(220px,34vh,300px)*0.05)] md:-ml-[calc(clamp(220px,34vh,300px)*0.049)]"
+          />
+          <p class="mt-5 max-w-[28ch] text-lg font-semibold leading-snug tracking-tight text-neutral-200 [text-wrap:balance] sm:text-xl md:mt-7 md:max-w-[26ch] md:text-[clamp(22px,2.3vw,32px)] md:leading-[1.2]">BADGRUB — новый русский рейв, который звучит далеко за пределами России</p>
+        </div>
+        <div class="order-3 flex justify-center md:order-2 md:mt-8 md:justify-start">
+          <SocialIcons items={SOCIALS} size="lg" class="justify-center gap-3 max-[359px]:gap-2 md:justify-start" />
+        </div>
       </div>
-      <div class="order-2 md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
-        <div class="relative mx-auto aspect-[3/4] max-h-[390px] w-full max-w-[292px] overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:max-h-[min(74dvh,560px)] md:max-w-[420px]">
-          <picture>
+      <div class="hero-photo order-2 flex md:col-span-6 md:col-start-7 md:row-start-1 md:min-h-[clamp(440px,65vh,560px)]">
+        <div class="relative mx-auto aspect-[3/4] max-h-[390px] w-full max-w-[292px] overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:aspect-auto md:h-auto md:max-h-none md:max-w-[420px]">
+          <picture class="absolute inset-0 block h-full w-full">
             <source srcset="/media/hero.webp" type="image/webp" />
             <img
               src="/media/hero.jpg"
@@ -53,9 +59,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
           </picture>
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
         </div>
-      </div>
-      <div class="order-3 flex justify-center md:col-span-6 md:col-start-1 md:row-start-2 md:mt-7 md:justify-start md:self-start">
-        <SocialIcons items={SOCIALS} size="lg" class="justify-center gap-3 md:justify-start" />
       </div>
     </div>
   </section>
