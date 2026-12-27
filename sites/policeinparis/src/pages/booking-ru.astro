@@ -18,12 +18,12 @@ const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking
   metrikaId={METRIKA_ID}
 >
   <Header slot="header" brand="Police in Paris" nav={NAV} cta={{ href: '/booking-ru', label: 'Booking' }} />
-  <section class="container-x py-12 md:py-20">
-    <div class="mx-auto max-w-2xl">
-      <p class="eyebrow mb-3 text-center">Police in Paris</p>
-      <h1 class="h-section mb-8 text-center md:mb-12">Booking</h1>
+  <section class="container-x py-10 md:py-14">
+    <div class="mx-auto max-w-[640px]">
+      <p class="eyebrow mb-2 text-center">Police in Paris</p>
+      <h1 class="h-section mb-6 text-center md:mb-8">Booking</h1>
       <BookingForm endpoint={endpoint} fallbackEmail={BOOKING_EMAIL} brand="Police in Paris" />
-      <p class="mt-6 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
+      <p class="mt-5 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
     </div>
   </section>
   <div class="border-t border-white/10"><PrivacyPip /></div>

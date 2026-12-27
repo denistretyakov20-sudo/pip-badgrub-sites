@@ -1,8 +1,12 @@
 ---
-// Без верхнего меню (решение Дениса 27.12.2026): только логотип-ссылка на главную.
+// Минималистичная шапка без лишнего меню (решение Дениса 27.12.2026): логотип-ссылка на главную + кнопка Booking.
 ---
-<div class="container-x flex h-16 items-center md:h-20">
-  <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center">
-    <img src="/epk/logos/badgrub-emblem-white.png" alt="Badgrub" width="2132" height="2226" class="h-10 w-auto md:h-12" />
-  </a>
-</div>
+<header class="sticky top-0 z-40 border-b border-white/10 bg-[#060607]/85 backdrop-blur-md">
+  <div class="container-x flex h-14 items-center justify-between gap-4 md:h-16">
+    <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-85">
+      <img src="/epk/logos/badgrub-emblem-white.png" alt="" width="36" height="38" class="h-8 w-auto md:h-9" />
+      <span class="text-sm font-extrabold uppercase tracking-[0.16em] md:text-base">Badgrub</span>
+    </a>
+    <a href="/booking-ru" class="btn btn-primary !min-h-9 !px-5 !text-xs">Booking</a>
+  </div>
+</header>

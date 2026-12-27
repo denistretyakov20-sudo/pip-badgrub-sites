@@ -1,12 +1,13 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
+import Header from '../../../../shared/components/Header.astro';
 import Shows from '../../../../shared/components/Shows.astro';
 import Footer from '../components/Footer.astro';
 import SocialIcons from '../../../../shared/components/SocialIcons.astro';
 import ReleasesCarousel from '../../../../shared/components/ReleasesCarousel.astro';
 import releasesData from '../data/pip-releases.json';
 import showsData from '../data/pip-shows.json';
-import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../site';
+import { SITE_URL, SITE_NAME, METRIKA_ID, NAV, SOCIALS } from '../site';
 
 const today = new Date().toISOString().slice(0, 10);
 // Build-time guard: hide dates that already passed even if JSON wasn't re-synced.
@@ -43,25 +44,45 @@ const jsonLd = {
   metrikaId={METRIKA_ID}
   jsonLd={jsonLd}
 >
+  <Header slot="header" brand="Police in Paris" nav={NAV} cta={{ href: '/booking-ru', label: 'Booking' }} />
 
-  <!-- HERO (для фанатов) -->
-  <section class="relative overflow-hidden pt-6 md:pt-10">
-    <div class="container-x grid items-center gap-8 pb-12 pt-8 md:grid-cols-[1fr_1fr] md:gap-12 md:pb-20 md:pt-14">
-      <div class="order-2 md:order-1">
-        <p class="eyebrow mb-4">Hard Techno Duo from Belarus</p>
+  <!-- HERO: balanced editorial split, fits cleanly above the fold on 1440x900, 1280x800, and 390x844 -->
+  <section class="relative overflow-hidden">
+    <div class="container-x grid items-center gap-6 pb-10 pt-5 md:grid-cols-12 md:gap-10 md:py-10 lg:py-12">
+      <div class="order-2 md:order-1 md:col-span-6 lg:col-span-6">
+        <p class="eyebrow mb-3">Hard Techno Duo from Belarus</p>
         <h1 class="sr-only">Police In Paris</h1>
-        <img src="/epk/logos/pip-logo-main-white.png" alt="Police in Paris" class="w-[72%] max-w-[380px] md:w-full md:max-w-[440px]" width="1600" height="2133" fetchpriority="high" />
-        <p class="mt-6 max-w-md text-base text-neutral-300 md:text-lg">Дуэт, ставший лицом белорусского техно на мировой сцене. Tomorrowland, саундтрек A24 «Babygirl», десятки миллионов прослушиваний.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <img
+          src="/epk/logos/pip-logo-main-white.png"
+          alt="Police in Paris"
+          width="1600"
+          height="2133"
+          fetchpriority="high"
+          class="h-[118px] w-auto sm:h-[145px] md:h-[clamp(165px,26vh,225px)]"
+        />
+        <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-neutral-300 md:mt-5 md:text-[15px]">
+          Дуэт, ставший лицом белорусского техно на мировой сцене. Tomorrowland, саундтрек A24 «Babygirl», десятки миллионов прослушиваний.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5 md:mt-6">
           <a href="/booking-ru" class="btn btn-primary">Booking</a>
           <a href="#shows" class="btn btn-dark">Афиша</a>
         </div>
-        <SocialIcons items={SOCIALS} size="lg" class="mt-8" />
+        <SocialIcons items={SOCIALS} size="md" class="mt-5 md:mt-6" />
       </div>
-      <div class="order-1 md:order-2">
-        <div class="relative mx-auto aspect-[2/3] w-full max-w-[500px] overflow-hidden rounded-[28px] border border-white/10">
-          <picture><source srcset="/media/hero.webp" type="image/webp" /><img src="/media/hero.jpg" alt="Police in Paris — фото дуэта" width="1067" height="1600" class="h-full w-full object-cover" fetchpriority="high" /></picture>
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+      <div class="order-1 md:order-2 md:col-span-6 lg:col-span-6">
+        <div class="relative mx-auto aspect-[5/4] max-h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:aspect-[4/5] md:max-h-[min(68dvh,540px)] md:max-w-[430px]">
+          <picture>
+            <source srcset="/media/hero.webp" type="image/webp" />
+            <img
+              src="/media/hero.jpg"
+              alt="Police in Paris — фото дуэта"
+              width="1067"
+              height="1600"
+              class="h-full w-full object-cover object-[50%_24%]"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
         </div>
       </div>
     </div>
@@ -72,49 +93,61 @@ const jsonLd = {
   <ReleasesCarousel releases={releasesData.releases} />
 
   <!-- BIO -->
-  <section id="about" class="container-x py-16 md:py-28">
-    <div class="grid items-start gap-8 md:grid-cols-[1fr_1.6fr] md:gap-16">
-      <div>
-        <p class="eyebrow mb-3">О дуэте</p>
-        <h2 class="sr-only">Police in Paris</h2>
-        <div class="relative mt-2 aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-[28px] border border-white/10">
-          <picture><source srcset="/media/about.webp" type="image/webp" /><img src="/media/about.jpg" alt="Police in Paris — фото дуэта" width="1200" height="1500" loading="lazy" class="h-full w-full object-cover object-center" /></picture>
+  <section id="about" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="grid items-start gap-8 md:grid-cols-[320px_1fr] lg:grid-cols-[370px_1fr] lg:gap-14">
+        <div class="md:sticky md:top-24">
+          <p class="eyebrow mb-2">О дуэте</p>
+          <h2 class="h-section mb-5">Police in Paris</h2>
+          <div class="relative aspect-[4/5] w-full max-w-[370px] overflow-hidden rounded-2xl border border-white/10">
+            <picture>
+              <source srcset="/media/about.webp" type="image/webp" />
+              <img src="/media/about.jpg" alt="Police in Paris — фото дуэта" width="1200" height="1500" loading="lazy" class="h-full w-full object-cover object-[50%_25%]" />
+            </picture>
+          </div>
         </div>
-      </div>
-      <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 md:text-lg">
-        {bio.map((p, i) => <p class:list={[i === 0 ? 'text-lg font-semibold text-white md:text-xl' : '']}>{p}</p>)}
+        <div class="max-w-[60ch] space-y-3.5 text-[15px] leading-relaxed text-neutral-300 md:pt-8 md:text-base">
+          {bio.map((p, i) => <p class:list={[i === 0 ? 'text-base font-semibold leading-snug text-white md:text-lg' : '']}>{p}</p>)}
+        </div>
       </div>
     </div>
   </section>
 
   <!-- BOOKING CTA -->
-  <section class="container-x pb-16 md:pb-28">
-    <div class="relative overflow-hidden rounded-[28px] bg-white px-6 py-14 text-black md:px-16 md:py-24">
-      <div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500">Booking</p>
-          <h2 class="mt-4 text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">Пригласить<br class="hidden md:block" /> Police in Paris</h2>
+  <section class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0a0a0c] px-6 py-8 md:px-10 md:py-11">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div>
+            <p class="eyebrow mb-2">Booking</p>
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Забронировать выступление</h2>
+            <p class="mt-2 max-w-[46ch] text-sm text-neutral-400">Клубы, фестивали, частные и международные шоу — отвечаем оперативно.</p>
+          </div>
+          <a href="/booking-ru" class="btn btn-primary shrink-0 self-start md:self-center">Оставить заявку</a>
         </div>
-        <a href="/booking-ru" class="btn min-h-14 shrink-0 self-start bg-black px-9 text-white hover:bg-neutral-800 md:self-end">Оставить заявку</a>
       </div>
     </div>
   </section>
 
   <!-- MERCH (заглушка: актуальных позиций пока нет) -->
-  <section id="merch" class="border-t border-white/10 bg-neutral-950">
-    <div class="container-x py-16 md:py-28">
-      <p class="eyebrow mb-3">Merch</p>
-      <h2 class="h-section">Мерч</h2>
-      <p class="mt-4 max-w-xl text-neutral-400">Фирменный мерч Police in Paris скоро появится здесь.</p>
-      <ul class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+  <section id="merch" class="border-t border-white/10 bg-[#08080a]">
+    <div class="container-x py-12 md:py-16">
+      <div class="mb-6 flex flex-col gap-2 md:mb-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-2">Merch</p>
+          <h2 class="h-section">Мерч</h2>
+        </div>
+        <p class="text-sm text-neutral-400">Фирменный мерч Police in Paris скоро появится здесь.</p>
+      </div>
+      <ul class="grid grid-cols-3 gap-3 md:gap-5">
         {['Футболка', 'Худи', 'Аксессуар'].map((name) => (
           <li class="card flex flex-col overflow-hidden">
-            <div class="flex aspect-square items-center justify-center bg-white/[0.03]">
-              <img src="/epk/logos/pip-logo-main-white.png" alt="" width="1600" height="2133" loading="lazy" class="h-1/2 w-auto opacity-30" />
+            <div class="flex aspect-[4/3] items-center justify-center bg-white/[0.025]">
+              <img src="/epk/logos/pip-logo-main-white.png" alt="" width="1600" height="2133" loading="lazy" class="h-1/2 w-auto opacity-25" />
             </div>
-            <div class="flex flex-1 flex-col p-4">
-              <p class="font-bold">{name}</p>
-              <p class="mt-1 text-xs uppercase tracking-[0.14em] text-neutral-500">Скоро</p>
+            <div class="flex flex-1 flex-col p-3 md:p-4">
+              <p class="text-sm font-bold md:text-base">{name}</p>
+              <p class="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-neutral-500">Скоро</p>
             </div>
           </li>
         ))}

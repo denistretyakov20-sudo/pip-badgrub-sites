@@ -2,7 +2,7 @@
 interface Props { endpoint?: string; thanksPath?: string; fallbackEmail: string; brand: string }
 const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.props;
 ---
-<form id="booking-form" class="card grid gap-5 p-5 md:gap-6 md:p-10" novalidate
+<form id="booking-form" class="card grid gap-4 p-5 md:grid-cols-2 md:gap-5 md:p-8" novalidate
       data-endpoint={endpoint} data-thanks={thanksPath} data-brand={brand} data-email={fallbackEmail}>
   <div class="field">
     <label for="f-name">Ваше имя <span aria-hidden="true">*</span></label>
@@ -11,7 +11,7 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.pr
   </div>
   <div class="field">
     <label for="f-contact">Телеграмм/Вацап <span aria-hidden="true">*</span></label>
-    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder="Ваш контакт" required maxlength="160" />
+    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder="@username или телефон" required maxlength="160" />
     <p class="err" data-err-for="f-contact"></p>
   </div>
   <div class="field">
@@ -23,12 +23,12 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.pr
     <input class="input" id="f-date" name="Дата мероприятия" type="text" inputmode="numeric" placeholder="ДД-ММ-ГГГГ" pattern="\d{2}-\d{2}-\d{4}" required maxlength="10" />
     <p class="err" data-err-for="f-date"></p>
   </div>
-  <div class="field">
+  <div class="field md:col-span-2">
     <label for="f-social">Социальные сети мероприятия</label>
     <input class="input" id="f-social" name="Социальные сети мероприятия" type="text" inputmode="url" maxlength="300" />
     <span class="hint">Если есть</span>
   </div>
-  <div class="field">
+  <div class="field md:col-span-2">
     <label for="f-fee">Предлагаемый гонорар</label>
     <input class="input" id="f-fee" name="Предлагаемый гонорар" type="text" maxlength="120" />
     <span class="hint">Дополнительно оплачиваются: перелёт, проживание, технический и бытовой райдер.</span>
@@ -38,16 +38,18 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.pr
     <label for="f-company">Компания</label>
     <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
   </div>
-  <div class="field">
+  <div class="field md:col-span-2">
     <label class="flex cursor-pointer items-start gap-3 !font-normal" for="f-consent">
-      <input id="f-consent" name="Checkbox" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 accent-white" />
-      <span class="text-sm leading-relaxed text-neutral-300">Я даю согласие на обработку персональных данных и принимаю <a href="#privacy" class="border-b border-neutral-400 text-neutral-200" data-open-privacy>Политику обработки персональных данных</a></span>
+      <input id="f-consent" name="Checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-white" />
+      <span class="text-xs leading-relaxed text-neutral-300 md:text-sm">Я даю согласие на обработку персональных данных и принимаю <a href="#privacy" class="border-b border-neutral-400 text-neutral-100 hover:border-white" data-open-privacy>Политику обработки персональных данных</a></span>
     </label>
     <p class="err" data-err-for="f-consent"></p>
   </div>
-  <button type="submit" class="btn btn-primary w-full md:w-auto md:justify-self-center md:!px-16">BOOKING</button>
-  <p id="form-status" class="text-center text-sm text-neutral-300" role="status" aria-live="polite"></p>
-  <noscript><p class="text-center text-sm text-neutral-300">Для отправки формы включите JavaScript или напишите на <a class="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p></noscript>
+  <div class="md:col-span-2 flex flex-col items-center gap-2 pt-1">
+    <button type="submit" class="btn btn-primary w-full md:w-auto md:!px-14">BOOKING</button>
+    <p id="form-status" class="text-center text-sm text-neutral-300" role="status" aria-live="polite"></p>
+    <noscript><p class="text-center text-sm text-neutral-300">Для отправки формы включите JavaScript или напишите на <a class="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p></noscript>
+  </div>
 </form>
 
 <script>
@@ -146,3 +148,4 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.pr
     });
   }
 </script>
+

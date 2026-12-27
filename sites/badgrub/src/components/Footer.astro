@@ -2,29 +2,32 @@
 import { SOCIALS, BOOKING_EMAIL } from '../site';
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-white/10">
-  <div class="container-x grid gap-8 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
+<footer class="border-t border-white/10 bg-[#050506]">
+  <div class="container-x grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_1fr] md:py-12">
     <div>
-      <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center gap-3"><img src="/epk/logos/badgrub-emblem-white.png" alt="" width="56" height="58" class="h-14 w-auto" loading="lazy" /><span class="text-2xl font-extrabold uppercase tracking-tight">Badgrub</span></a>
-      <p class="mt-3 text-sm text-neutral-400">Букинг: <a class="underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
+      <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center gap-2.5">
+        <img src="/epk/logos/badgrub-emblem-white.png" alt="" width="44" height="46" class="h-11 w-auto" loading="lazy" />
+        <span class="text-xl font-extrabold uppercase tracking-tight">Badgrub</span>
+      </a>
+      <p class="mt-3 text-sm text-neutral-400">Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
     </div>
     <nav aria-label="Разделы сайта">
-      <p class="eyebrow mb-4">Разделы</p>
-      <ul class="space-y-2 text-sm">
-        <li><a class="hover:underline" href="/#shows">Афиша</a></li>
-        <li><a class="hover:underline" href="/booking-ru">Booking</a></li>
-        
-        <li><a class="hover:underline" href="/booking-ru#privacy">Персональные данные</a></li>
+      <p class="eyebrow mb-3">Разделы</p>
+      <ul class="space-y-2 text-sm text-neutral-300">
+        <li><a class="hover:text-white hover:underline" href="/#shows">Афиша</a></li>
+        <li><a class="hover:text-white hover:underline" href="/#releases">Релизы</a></li>
+        <li><a class="hover:text-white hover:underline" href="/booking-ru">Booking</a></li>
+        <li><a class="hover:text-white hover:underline" href="/booking-ru#privacy">Персональные данные</a></li>
       </ul>
     </nav>
     <nav aria-label="Социальные сети" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-neutral-300 md:justify-end">
       {SOCIALS.map((s, i) => (
         <>
           {i > 0 && <span aria-hidden="true" class="text-neutral-600">·</span>}
-          <a class="hover:underline" href={s.href} target="_blank" rel="noopener">{s.label}</a>
+          <a class="hover:text-white hover:underline" href={s.href} target="_blank" rel="noopener">{s.label}</a>
         </>
       ))}
     </nav>
   </div>
-  <div class="border-t border-white/10"><div class="container-x py-5 text-xs text-neutral-500">© {year} Badgrub</div></div>
+  <div class="border-t border-white/10"><div class="container-x py-4 text-xs text-neutral-500">© {year} Badgrub</div></div>
 </footer>

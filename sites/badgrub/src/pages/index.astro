@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
+import TopBar from '../components/TopBar.astro';
 import ReleasesCarousel from '../../../../shared/components/ReleasesCarousel.astro';
 import Shows from '../../../../shared/components/Shows.astro';
 import SocialIcons from '../../../../shared/components/SocialIcons.astro';
@@ -25,63 +26,85 @@ const about: string[] = [];
   theme="badgrub"
   jsonLd={jsonLd}
 >
-  <!-- HERO: логотип + пресс-фото + Booking + соцсети. Мобайл: логотип → фото → Booking → соцсети -->
+  <TopBar slot="header" />
+
+  <!-- HERO: balanced editorial split, fits cleanly above the fold on 1440x900, 1280x800, and 390x844 -->
   <section class="relative overflow-hidden">
-    <div class="container-x grid items-center gap-8 pb-14 pt-8 md:grid-cols-[1fr_1fr] md:gap-x-14 md:gap-y-0 md:pb-24 md:pt-14">
-      <h1 class="sr-only">Badgrub</h1>
-      <img src="/epk/logos/badgrub-emblem-text-white.png" alt="Badgrub" width="2740" height="2726"
-           class="order-1 mx-auto w-[70%] max-w-[300px] md:order-none md:col-start-1 md:row-start-1 md:w-full md:max-w-[400px] md:self-end" fetchpriority="high" />
-      <div class="order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-4">
-        <div class="relative mx-auto aspect-[3/4] w-full max-w-[480px] overflow-hidden rounded-[28px] border border-white/10">
+    <div class="container-x grid items-center gap-6 pb-10 pt-5 md:grid-cols-12 md:gap-10 md:py-10 lg:py-12">
+      <div class="order-2 flex flex-col items-center text-center md:order-1 md:col-span-6 md:items-start md:text-left">
+        <h1 class="sr-only">Badgrub</h1>
+        <img
+          src="/epk/logos/badgrub-emblem-text-white.png"
+          alt="Badgrub"
+          width="2740"
+          height="2726"
+          fetchpriority="high"
+          class="h-[130px] w-auto sm:h-[160px] md:h-[clamp(185px,29vh,250px)]"
+        />
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 md:mt-6 md:justify-start">
+          <a href="/booking-ru" class="btn btn-primary">Booking</a>
+          <a href="#shows" class="btn btn-dark">Афиша</a>
+        </div>
+        <SocialIcons items={SOCIALS} size="md" class="mt-5 justify-center md:mt-6 md:justify-start" />
+        {about.length > 0 ? (
+          <div id="about" class="mt-5 max-w-[44ch] space-y-2 text-sm leading-relaxed text-neutral-300 md:text-base">
+            {about.map((p) => <p>{p}</p>)}
+          </div>
+        ) : (
+          <div id="about" hidden data-bio-slot="short-bio-2-3-sentences"></div>
+        )}
+      </div>
+      <div class="order-1 md:order-2 md:col-span-6">
+        <div class="relative mx-auto aspect-[3/4] max-h-[370px] w-full max-w-[278px] overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:max-h-[min(68dvh,540px)] md:max-w-[405px]">
           <picture>
             <source srcset="/media/hero.webp" type="image/webp" />
-            <img src="/media/hero.jpg" alt="Badgrub — пресс-фото" width="1200" height="1600" class="h-full w-full object-cover" fetchpriority="high" />
+            <img
+              src="/media/hero.jpg"
+              alt="Badgrub — пресс-фото"
+              width="1200"
+              height="1600"
+              class="h-full w-full object-cover object-[50%_22%]"
+              fetchpriority="high"
+            />
           </picture>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
         </div>
       </div>
-      <div class="order-3 flex justify-center md:order-none md:col-start-1 md:row-start-2 md:mt-8">
-        <a href="/booking-ru" class="btn btn-primary">Booking</a>
-      </div>
-      <SocialIcons items={SOCIALS} size="lg" class="order-4 justify-center md:order-none md:col-start-1 md:row-start-3 md:mt-8" />
-      {about.length > 0 ? (
-        <div id="about" class="order-5 mx-auto max-w-md space-y-2 text-center text-base leading-relaxed text-neutral-300 md:order-none md:col-start-1 md:row-start-4 md:mt-6 md:text-lg">
-          {about.map((p) => <p>{p}</p>)}
-        </div>
-      ) : (
-        <div id="about" hidden data-bio-slot="short-bio-2-3-sentences"></div>
-      )}
     </div>
   </section>
-
 
   <ReleasesCarousel releases={releasesData.releases} />
 
   <Shows shows={shows} bookingHref="/booking-ru" showBookingLink={false} />
 
-  <section id="photos" class="border-y border-white/10">
-    <div class="container-x py-16 md:py-24">
-      <div class="mb-8">
+  <section id="photos" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="mb-6 md:mb-8">
+        <p class="eyebrow mb-2">Галерея</p>
         <h2 class="h-section">Фото</h2>
       </div>
-      <ul class="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4">
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-3.5">
         {epk.photos.map((p) => (
-          <li class="overflow-hidden rounded-2xl border border-white/10">
-            <picture><source srcset={p.thumb} type="image/webp" /><img src={p.thumb_jpg} alt="Badgrub — промо-фото" width="480" height="600" loading="lazy" class="aspect-[3/4] w-full object-cover" /></picture>
+          <li class="overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
+            <picture>
+              <source srcset={p.thumb} type="image/webp" />
+              <img src={p.thumb_jpg} alt="Badgrub — промо-фото" width="480" height="600" loading="lazy" class="aspect-[3/4] w-full object-cover object-top" />
+            </picture>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="container-x py-16 md:py-24">
-    <div class="rounded-[28px] border border-white/15 bg-white px-6 py-12 text-black md:px-16 md:py-20">
-      <div class="grid items-center gap-8 md:grid-cols-[1.5fr_1fr]">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-neutral-600">Booking</p>
-          <h2 class="mt-3 text-3xl font-extrabold uppercase leading-none tracking-tight md:text-6xl">Пригласить Badgrub</h2>
-        </div>
-        <div class="flex flex-col gap-3 md:items-end">
-          <a href="/booking-ru" class="btn bg-black text-white hover:bg-neutral-800">Оставить заявку</a>
+  <section class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0a0a0c] px-6 py-8 md:px-10 md:py-11">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div>
+            <p class="eyebrow mb-2">Booking</p>
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Badgrub Booking</h2>
+          </div>
+          <a href="/booking-ru" class="btn btn-primary shrink-0 self-start md:self-center">Оставить заявку</a>
         </div>
       </div>
     </div>

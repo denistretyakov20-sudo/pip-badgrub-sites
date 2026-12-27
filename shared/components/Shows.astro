@@ -5,36 +5,38 @@ const { shows, bookingHref, showBookingLink = true, emptyText } = Astro.props;
 const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return { y, m: months[m - 1], d: String(d).padStart(2, '0') }; };
 ---
-<section id="shows" class="container-x py-16 md:py-28" aria-labelledby="shows-title">
-  <div class="mb-8 flex flex-col gap-3 md:mb-12 md:flex-row md:items-end md:justify-between">
-    <div>
-      <p class="eyebrow mb-3">Афиша</p>
-      <h2 id="shows-title" class="h-section">Ближайшие выступления</h2>
+<section id="shows" class="border-t border-white/10" aria-labelledby="shows-title">
+  <div class="container-x py-12 md:py-16">
+    <div class="mb-6 flex items-end justify-between gap-4 md:mb-8">
+      <div>
+        <p class="eyebrow mb-2">Афиша</p>
+        <h2 id="shows-title" class="h-section">Ближайшие выступления</h2>
+      </div>
+      {showBookingLink && <a href={bookingHref} class="hidden text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400 underline-offset-4 hover:text-white hover:underline md:inline">Букинг →</a>}
     </div>
-    {showBookingLink && <a href={bookingHref} class="hidden text-sm font-semibold uppercase tracking-[0.14em] text-neutral-300 underline-offset-4 hover:underline md:inline">Пригласить на мероприятие →</a>}
+    {shows.length === 0 ? (
+      <div class="card p-6 text-sm text-neutral-300">{emptyText ? emptyText : <>Новые даты скоро появятся. Следите за анонсами или <a class="underline" href={bookingHref}>отправьте заявку на букинг</a>.</>}</div>
+    ) : (
+      <ul class="divide-y divide-white/10 border-y border-white/10">
+        {shows.map((s) => { const p = parts(s.date); return (
+          <li class="grid grid-cols-[58px_1fr] items-center gap-x-4 gap-y-3 py-4 md:grid-cols-[96px_1fr_auto] md:gap-6 md:py-5">
+            <time datetime={s.date} class="tabular-nums flex flex-col leading-none">
+              <span class="text-2xl font-extrabold tracking-tight md:text-3xl">{p.d}</span>
+              <span class="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">{p.m} {p.y}</span>
+            </time>
+            <div class="min-w-0">
+              <p class="text-base font-bold leading-snug tracking-tight text-white md:text-lg">{s.title}</p>
+              <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [s.city, s.venue].filter(Boolean).join(' · ') : [s.city, s.country].filter(Boolean).join(', ')}</p>
+            </div>
+            <div class="col-span-2 md:col-span-1 md:justify-self-end">
+              {s.ticket_url ? (
+                <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">Купить билеты</a>
+              ) : (
+                <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>
+              )}
+            </div>
+          </li>); })}
+      </ul>
+    )}
   </div>
-  {shows.length === 0 ? (
-    <div class="card p-8 text-neutral-300">{emptyText ? emptyText : <>Новые даты скоро появятся. Следите за анонсами или <a class="underline" href={bookingHref}>отправьте заявку на букинг</a>.</>}</div>
-  ) : (
-    <ul class="divide-y divide-white/10 border-y border-white/10">
-      {shows.map((s) => { const p = parts(s.date); return (
-        <li class="grid grid-cols-[64px_1fr] items-center gap-4 py-5 md:grid-cols-[120px_1fr_auto] md:gap-8 md:py-7">
-          <time datetime={s.date} class="flex flex-col leading-none">
-            <span class="text-3xl font-extrabold md:text-5xl">{p.d}</span>
-            <span class="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400 md:text-sm">{p.m} {p.y}</span>
-          </time>
-          <div class="min-w-0">
-            <p class="text-lg font-bold leading-snug md:text-2xl">{s.title}</p>
-            <p class="mt-1 text-sm uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [s.city, s.venue].filter(Boolean).join(' · ') : [s.city, s.country].filter(Boolean).join(', ')}</p>
-          </div>
-          <div class="col-span-2 md:col-span-1 md:justify-self-end">
-            {s.ticket_url ? (
-              <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-11 !px-5 !text-xs">Купить билеты</a>
-            ) : (
-              <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>
-            )}
-          </div>
-        </li>); })}
-    </ul>
-  )}
 </section>

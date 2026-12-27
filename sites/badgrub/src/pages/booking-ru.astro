@@ -4,18 +4,18 @@ import TopBar from '../components/TopBar.astro';
 import BookingForm from '../../../../shared/components/BookingForm.astro';
 import Footer from '../components/Footer.astro';
 import PrivacyBadgrub from '../../../../shared/components/PrivacyBadgrub.astro';
-import { SITE_URL, SITE_NAME, NAV, BOOKING_EMAIL } from '../site';
+import { SITE_URL, SITE_NAME, BOOKING_EMAIL } from '../site';
 // Публичный адрес обработчика формы (Cloudflare Worker pip-booking); .env может переопределить.
 const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking.ebaka-relay.workers.dev';
 ---
 <Base title="Booking | Badgrub" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
   <TopBar slot="header" />
-  <section class="container-x py-12 md:py-20">
-    <div class="mx-auto max-w-2xl">
-      <p class="eyebrow mb-3 text-center text-neutral-400">Badgrub</p>
-      <h1 class="h-section mb-8 text-center md:mb-12">Booking</h1>
+  <section class="container-x py-10 md:py-14">
+    <div class="mx-auto max-w-[640px]">
+      <p class="eyebrow mb-2 text-center text-neutral-400">Badgrub</p>
+      <h1 class="h-section mb-6 text-center md:mb-8">Booking</h1>
       <BookingForm endpoint={endpoint} fallbackEmail={BOOKING_EMAIL} brand="Badgrub" />
-      <p class="mt-6 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="underline" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
+      <p class="mt-5 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
     </div>
   </section>
   <div class="border-t border-white/10"><PrivacyBadgrub /></div>

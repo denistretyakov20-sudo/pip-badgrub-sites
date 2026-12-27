@@ -1,5 +1,5 @@
 ---
-// Карусель релизов: одна горизонтальная строка, 4 карточки на десктопе, prev/next, scroll-snap.
+// Карусель релизов: ~2.55 карточки на мобильном, 3 на планшете, 4 на десктопе, prev/next, scroll-snap.
 // На карточке: кнопка 30-сек превью (если есть preview_url) + компактные иконки Яндекс Музыки и Spotify.
 interface Release {
   itunes_id: number; title: string; artists: string; year: string; kind: string;
@@ -11,57 +11,57 @@ const trackId = `${id}-track`;
 const hasPreview = releases.some((r) => r.preview_url);
 ---
 <section id={id} class="border-t border-white/10" data-releases>
-  <div class="container-x py-16 md:py-24">
-    <div class="mb-8 flex items-end justify-between gap-4 md:mb-12">
+  <div class="container-x py-12 md:py-16">
+    <div class="mb-6 flex items-end justify-between gap-4 md:mb-8">
       <div>
-        <p class="eyebrow mb-3">Музыка</p>
+        <p class="eyebrow mb-2">Музыка</p>
         <h2 class="h-section">Релизы</h2>
       </div>
-      <div class="flex gap-3">
+      <div class="flex gap-2">
         <button type="button" class="rel-nav" data-rel-prev aria-label="Предыдущие релизы" aria-controls={trackId}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
         </button>
         <button type="button" class="rel-nav" data-rel-next aria-label="Следующие релизы" aria-controls={trackId}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
         </button>
       </div>
     </div>
     <ul id={trackId} class="releases-track" tabindex="0" aria-label="Релизы, прокрутка вправо">
       {releases.map((r) => (
-        <li class="card releases-card flex flex-col overflow-hidden">
-          <div class="relative">
+        <li class="card releases-card group flex flex-col overflow-hidden">
+          <div class="relative overflow-hidden bg-neutral-900">
             <picture>
               <source srcset={r.cover_webp} type="image/webp" />
-              <img src={r.cover_jpg} alt={`Обложка: ${r.title} — ${r.artists}`} width="600" height="600" loading="lazy" class="aspect-square w-full object-cover" />
+              <img src={r.cover_jpg} alt={`Обложка: ${r.title} — ${r.artists}`} width="600" height="600" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             </picture>
             {r.preview_url && (
               <button type="button" class="preview-btn" data-preview={r.preview_url} aria-pressed="false"
                       aria-label={`Слушать 30-секундный отрывок: ${r.title}`} title="Слушать отрывок (30 сек)">
-                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
-                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>
                 <span class="preview-ring" aria-hidden="true"></span>
               </button>
             )}
           </div>
-          <div class="release-body flex flex-1 flex-col p-4">
-            <p class="text-base font-extrabold uppercase leading-tight md:text-lg">{r.title}</p>
-            <p class="mt-1 text-sm text-neutral-400">{r.artists}</p>
-            <p class="mt-1 text-xs uppercase tracking-[0.14em] text-neutral-500">{r.kind} · {r.year}</p>
-            <div class="release-platforms mt-4 flex items-center gap-2">
+          <div class="release-body flex flex-1 flex-col p-3 md:p-4">
+            <p class="line-clamp-2 text-xs font-extrabold uppercase leading-snug tracking-tight text-white md:text-sm">{r.title}</p>
+            <p class="mt-1 truncate text-[11px] text-neutral-400 md:text-xs">{r.artists}</p>
+            <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-neutral-500">{r.kind} · {r.year}</p>
+            <div class="release-platforms mt-auto flex items-center gap-1.5 pt-3">
               {r.yandex_url && (
                 <a href={r.yandex_url} target="_blank" rel="noopener" aria-label={`Яндекс Музыка: ${r.title}`} title="Яндекс Музыка"
-                   class="platform-btn"><img src="/icons/yandex.webp" alt="" width="22" height="22" class="h-[22px] w-[22px] rounded-[5px] object-contain" loading="lazy" /></a>
+                   class="platform-btn"><img src="/icons/yandex.webp" alt="" width="18" height="18" class="h-[18px] w-[18px] rounded-[4px] object-contain" loading="lazy" /></a>
               )}
               {r.spotify_url && (
                 <a href={r.spotify_url} target="_blank" rel="noopener" aria-label={`Spotify: ${r.title}`} title="Spotify"
-                   class="platform-btn"><img src="/icons/spotify.svg" alt="" width="22" height="22" class="h-[22px] w-[22px] object-contain" loading="lazy" /></a>
+                   class="platform-btn"><img src="/icons/spotify.svg" alt="" width="18" height="18" class="h-[18px] w-[18px] object-contain" loading="lazy" /></a>
               )}
             </div>
           </div>
         </li>
       ))}
     </ul>
-    {hasPreview && <audio data-preview-audio preload="none" hidden></audio>}
+    {hasPreview && <audio data-preview-audio preload="none" class="hidden"></audio>}
   </div>
 </section>
 
@@ -171,3 +171,4 @@ const hasPreview = releases.some((r) => r.preview_url);
     audio.addEventListener('play', () => setState(active, true));
   });
 </script>
+
