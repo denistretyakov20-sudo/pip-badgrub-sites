@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 // Build-time guard: hide dates that already passed even if JSON wasn't re-synced.
 const shows = showsData.shows.filter((s) => s.date >= today);
 
-const heroSubtitle = 'Первый белорусский электронный проект на Tomorrowland — десятки миллионов прослушиваний по всему миру.';
+const heroSubtitle = 'Белорусский электронный дуэт, ставший лицом белорусского техно на мировой сцене. Первый белорусский электронный проект, выступивший на Tomorrowland, чьи треки прозвучали в голливудском кино и собрали десятки миллионов прослушиваний по всему миру.';
 
 const bio = [
   'Дуэт, ставший лицом белорусского техно на мировой сцене.',
@@ -45,42 +45,40 @@ const jsonLd = {
   metrikaId={METRIKA_ID}
   jsonLd={jsonLd}
 >
-  <!-- HERO: без верхней шапки, один увеличенный логотип, левая колонка выровнена строго по высоте фото справа -->
-  <section class="relative overflow-hidden">
-    <div class="container-x grid gap-6 pb-10 pt-5 md:grid-cols-12 md:items-stretch md:gap-10 md:py-10 lg:py-12">
-      <div class="order-2 flex flex-col justify-between md:order-1 md:col-span-6">
-        <div>
-          <p class="eyebrow mb-3 leading-none">Hard Techno Duo from Belarus</p>
-          <h1 class="sr-only">Police In Paris</h1>
+  <!-- HERO: < md 1) Лого, подпись и текст -> 2) Фото -> 3) Соцсети; md+ — две равные колонки, слева единый отцентрированный блок напротив компактного фото -->
+  <section id="hero" class="relative overflow-hidden">
+    <div class="container-x grid grid-cols-1 items-center gap-y-6 pb-8 pt-5 md:grid-cols-2 md:gap-x-10 md:gap-y-0 md:pb-8 md:pt-7 lg:pb-9 lg:pt-8">
+      <h1 class="sr-only">Police In Paris</h1>
+      <div class="hero-copy contents md:col-start-1 md:row-start-1 md:flex md:flex-col md:items-center md:justify-center md:gap-6 md:text-center">
+        <div class="order-1 flex flex-col items-center gap-3 text-center md:gap-4">
+          <p class="eyebrow leading-none">Hard Techno Duo from Belarus</p>
           <img
             src="/media/pip-logo-web.webp"
             alt="Police in Paris"
             width="600"
             height="800"
             fetchpriority="high"
-            class="h-[140px] w-auto sm:h-[175px] md:h-[clamp(220px,34vh,290px)]"
+            decoding="async"
+            class="h-auto w-[125px] object-contain sm:w-[145px] md:w-[170px] lg:w-[190px]"
           />
-          <p class="mt-5 max-w-[44ch] text-sm leading-relaxed text-neutral-300 md:mt-6 md:text-base">{heroSubtitle}</p>
+          <p class="max-w-[46ch] text-[14px] leading-relaxed text-neutral-300 [text-wrap:balance] md:max-w-[44ch] md:text-[15px] lg:text-base">{heroSubtitle}</p>
         </div>
-        <div class="mt-5 md:mt-6">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="/booking-ru" class="btn btn-primary">Booking</a>
-            <a href="#shows" class="btn btn-dark">Афиша</a>
-          </div>
-          <SocialIcons items={SOCIALS} size="md" class="mt-4" />
+        <div class="order-3 flex justify-center md:order-2">
+          <SocialIcons items={SOCIALS} size="md" class="justify-center gap-3 max-[359px]:gap-2" />
         </div>
       </div>
-      <div class="order-1 flex md:order-2 md:col-span-6">
-        <div class="relative mx-auto aspect-[5/4] max-h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:aspect-auto md:h-full md:max-h-none md:min-h-[510px] md:max-w-[500px]">
-          <picture>
+      <div class="hero-photo order-2 flex justify-center md:col-start-2 md:row-start-1">
+        <div class="relative mx-auto aspect-[4/4.4] w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/10 sm:max-w-[360px] md:max-w-[420px] lg:max-w-[450px]">
+          <picture class="absolute inset-0 block h-full w-full">
             <source srcset="/media/hero.webp" type="image/webp" />
             <img
               src="/media/hero.jpg"
               alt="Police in Paris — фото дуэта"
-              width="1067"
-              height="1600"
-              class="h-full w-full object-cover object-[50%_22%]"
+              width="960"
+              height="1440"
+              class="h-full w-full object-cover object-top"
               fetchpriority="high"
+              decoding="async"
             />
           </picture>
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
