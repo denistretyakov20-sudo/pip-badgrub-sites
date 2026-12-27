@@ -17,7 +17,7 @@ const {
   title, description, path, siteUrl, siteName,
   ogImage = '/og.jpg', noindex = false, metrikaId, theme = 'pip', jsonLd = null,
 } = Astro.props;
-const canonical = path === '/' ? siteUrl : `${siteUrl}${path}`;
+const canonical = path === '/' ? (theme === 'badgrub' ? 'https://badgrub.ru/' : siteUrl) : `${siteUrl}${path}`;
 const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 ---
 <!doctype html>
@@ -27,7 +27,7 @@ const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {noindex ? <meta name="robots" content={theme === 'badgrub' ? 'noindex, nofollow' : 'noindex, follow'} /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />

@@ -100,12 +100,12 @@
   ],
   "docs": [
     {
-      "file": "/epk/docs/badgrub-rider-ru.pdf",
-      "download": "/epk-downloads/docs/badgrub-rider-ru.pdf",
+      "file": "/epk/badgrub-rider-ru.pdf",
+      "download": "/epk/badgrub-rider-ru.pdf",
       "title": "Райдеры Badgrub (RU)",
-      "desc": "Бытовой и технический райдер. PDF, 1 страница.",
-      "bytes": 69358,
-      "cover": "/epk/docs/badgrub-rider-ru-cover.webp"
+      "desc": "Бытовой и технический райдер. PDF, 2 страницы.",
+      "bytes": 129470,
+      "cover": "/epk/docs/badgrub-rider-ru-cover.webp?v=2"
     }
   ],
   "notes": [

@@ -1,4 +1,8 @@
 User-agent: *
+Allow: /
+Allow: /booking-ru
+Disallow: /epk
+Disallow: /press
 Disallow: /thanks
 
-Sitemap: https://badgrub.ru/sitemap.xml
+Sitemap: https://badgrub.ru/sitemap-index.xml

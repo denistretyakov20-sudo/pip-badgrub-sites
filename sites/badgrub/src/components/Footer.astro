@@ -1,5 +1,7 @@
 ---
 import { SOCIALS, BOOKING_EMAIL } from '../site';
+interface Props { hideBooking?: boolean; }
+const { hideBooking = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-white/10 bg-[#050506]">
@@ -8,14 +10,14 @@ const year = new Date().getFullYear();
       <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center transition-opacity hover:opacity-85">
         <img src="/media/badgrub-logo-web.webp" alt="Badgrub" width="640" height="637" class="h-14 w-auto object-contain" loading="lazy" decoding="async" />
       </a>
-      <p class="mt-3 text-sm text-neutral-400">Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
+      {!hideBooking && <p class="mt-3 text-sm text-neutral-400">Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>}
     </div>
     <nav aria-label="Разделы сайта">
       <p class="eyebrow mb-3">Разделы</p>
       <ul class="space-y-2 text-sm text-neutral-300">
         <li><a class="hover:text-white hover:underline" href="/#shows">Афиша</a></li>
         <li><a class="hover:text-white hover:underline" href="/#releases">Релизы</a></li>
-        <li><a class="hover:text-white hover:underline" href="/booking-ru">Букинг</a></li>
+        {!hideBooking && <li><a class="hover:text-white hover:underline" href="/booking-ru">Букинг</a></li>}
         <li><a class="hover:text-white hover:underline" href="/booking-ru#privacy">Персональные данные</a></li>
       </ul>
     </nav>

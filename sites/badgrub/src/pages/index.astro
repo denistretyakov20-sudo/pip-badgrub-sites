@@ -12,12 +12,12 @@ import { SITE_URL, SITE_NAME, SOCIALS } from '../site';
 const today = new Date().toISOString().slice(0, 10);
 const shows = showsData.shows.filter((s) => s.date >= today);
 const galleryPhotos = epk.photos.slice(1);
-const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Badgrub', url: SITE_URL, image: `${SITE_URL}/og.jpg`, sameAs: SOCIALS.map((s) => s.href) };
+const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'BADGRUB', url: 'https://badgrub.ru/', description: 'Официальный сайт музыкального проекта BADGRUB: релизы, афиша ближайших выступлений, биография, фото и букинг.', genre: ['Hard Techno', 'Breakbeat', 'Electronic'], image: `${SITE_URL}/og.jpg`, sameAs: SOCIALS.map((s) => s.href) };
 
 ---
 <Base
-  title="Badgrub — официальный сайт"
-  description="Badgrub: афиша ближайших выступлений, новые релизы, промо-фото и букинг."
+  title="BADGRUB — официальный сайт музыкального проекта"
+  description="Официальный сайт музыкального проекта BADGRUB: релизы, афиша ближайших выступлений, биография, фото и букинг."
   path="/"
   siteUrl={SITE_URL}
   siteName={SITE_NAME}
