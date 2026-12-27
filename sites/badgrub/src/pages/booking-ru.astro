@@ -7,7 +7,7 @@ import { SITE_URL, SITE_NAME, BOOKING_EMAIL, TELEGRAM_MANAGER } from '../site';
 // Публичный адрес обработчика формы (Cloudflare Worker pip-booking); .env может переопределить.
 const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking.ebaka-relay.workers.dev';
 ---
-<Base title="Букинг | Badgrub" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
+<Base title="Позвать Badgrub на мероприятие" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
   <div class="container-x pt-6 md:pt-8">
     <a href="/" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white">
       <span aria-hidden="true">←</span> На главную
@@ -15,8 +15,7 @@ const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking
   </div>
   <section class="container-x py-8 md:py-12">
     <div class="mx-auto max-w-[640px]">
-      <p class="eyebrow mb-2 text-center text-neutral-400">Badgrub</p>
-      <h1 class="h-section mb-6 text-center md:mb-8">Букинг</h1>
+      <h1 class="h-section mb-6 text-center md:mb-8">Позвать Badgrub на мероприятие</h1>
       <BookingForm endpoint={endpoint} fallbackEmail={BOOKING_EMAIL} brand="Badgrub" showFee={false} submitLabel="Отправить заявку" />
       <p class="mt-5 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a> или в <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={TELEGRAM_MANAGER} target="_blank" rel="noopener">Telegram (@Denis_Tretyakov)</a></p>
     </div>

@@ -2,8 +2,8 @@
 interface Social { label: string; href: string; icon: string }
 interface Props { items: Social[]; size?: 'md' | 'lg'; class?: string }
 const { items, size = 'md', class: cls = '' } = Astro.props;
-const box = size === 'lg' ? 'h-10 w-10' : 'h-9 w-9';
-const img = size === 'lg' ? 'h-5 w-5' : 'h-[18px] w-[18px]';
+const box = size === 'lg' ? 'h-12 w-12' : 'h-9 w-9';
+const img = size === 'lg' ? 'h-6 w-6' : 'h-[18px] w-[18px]';
 ---
 <ul class:list={['flex flex-wrap items-center gap-2', cls]} aria-label="Социальные сети и стриминги">
   {items.map((s) => (
