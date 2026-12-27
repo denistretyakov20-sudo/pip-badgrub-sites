@@ -25,34 +25,22 @@ const about: string[] = [];
   theme="badgrub"
   jsonLd={jsonLd}
 >
-  <!-- HERO: без верхней шапки, сбалансированный сплит, помещается в первый экран -->
+  <!-- HERO: мобайл строго 1) Лого -> 2) Фото -> 3) Оставить заявку -> 4) Афиша -> 5) Соцсети; десктоп — 2 колонки -->
   <section class="relative overflow-hidden">
-    <div class="container-x grid items-center gap-6 pb-10 pt-5 md:grid-cols-12 md:gap-10 md:py-10 lg:py-12">
-      <div class="order-2 flex flex-col items-center text-center md:order-1 md:col-span-6 md:items-start md:text-left">
-        <h1 class="sr-only">Badgrub</h1>
+    <div class="container-x grid grid-cols-1 items-center gap-y-5 pb-10 pt-5 md:grid-cols-12 md:gap-x-10 md:gap-y-0 md:py-10 lg:py-12">
+      <h1 class="sr-only">Badgrub</h1>
+      <div class="order-1 flex justify-center md:col-span-6 md:col-start-1 md:row-start-1 md:justify-start md:self-end">
         <img
           src="/epk/logos/badgrub-emblem-text-white.png"
           alt="Badgrub"
           width="2740"
           height="2726"
           fetchpriority="high"
-          class="h-[135px] w-auto sm:h-[165px] md:h-[clamp(200px,31vh,270px)]"
+          class="h-[115px] w-auto sm:h-[145px] md:h-[clamp(200px,31vh,270px)]"
         />
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 md:mt-6 md:justify-start">
-          <a href="/booking-ru" class="btn btn-primary">Booking</a>
-          <a href="#shows" class="btn btn-dark">Афиша</a>
-        </div>
-        <SocialIcons items={SOCIALS} size="md" class="mt-5 justify-center md:mt-6 md:justify-start" />
-        {about.length > 0 ? (
-          <div id="about" class="mt-5 max-w-[44ch] space-y-2 text-sm leading-relaxed text-neutral-300 md:text-base">
-            {about.map((p) => <p>{p}</p>)}
-          </div>
-        ) : (
-          <div id="about" hidden data-bio-slot="short-bio-2-3-sentences"></div>
-        )}
       </div>
-      <div class="order-1 md:order-2 md:col-span-6">
-        <div class="relative mx-auto aspect-[3/4] max-h-[370px] w-full max-w-[278px] overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:max-h-[min(74dvh,560px)] md:max-w-[420px]">
+      <div class="order-2 md:col-span-6 md:col-start-7 md:row-span-3 md:row-start-1">
+        <div class="relative mx-auto aspect-[3/4] max-h-[360px] w-full max-w-[270px] overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:max-h-[min(74dvh,560px)] md:max-w-[420px]">
           <picture>
             <source srcset="/media/hero.webp" type="image/webp" />
             <img
@@ -67,6 +55,20 @@ const about: string[] = [];
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
         </div>
       </div>
+      <div class="order-3 flex flex-col items-center gap-2.5 md:col-span-6 md:col-start-1 md:row-start-2 md:mt-6 md:flex-row md:items-center md:justify-start">
+        <a href="/booking-ru" class="btn btn-primary w-full max-w-[260px] md:w-auto">Оставить заявку</a>
+        <a href="#shows" class="btn btn-dark w-full max-w-[260px] md:w-auto">Афиша</a>
+      </div>
+      <div class="order-4 flex justify-center md:col-span-6 md:col-start-1 md:row-start-3 md:mt-6 md:justify-start md:self-start">
+        <SocialIcons items={SOCIALS} size="md" class="justify-center md:justify-start" />
+      </div>
+      {about.length > 0 ? (
+        <div id="about" class="order-5 mx-auto max-w-[44ch] space-y-2 text-center text-sm leading-relaxed text-neutral-300 md:col-span-6 md:col-start-1 md:mx-0 md:mt-5 md:text-left md:text-base">
+          {about.map((p) => <p>{p}</p>)}
+        </div>
+      ) : (
+        <div id="about" hidden data-bio-slot="short-bio-2-3-sentences"></div>
+      )}
     </div>
   </section>
 
@@ -74,22 +76,19 @@ const about: string[] = [];
 
   <Shows shows={shows} bookingHref="/booking-ru" showBookingLink={false} />
 
-  <!-- BOOKING CTA сразу после Афиши -->
+  <!-- CTA сразу после Афиши -->
   <section class="border-t border-white/10">
     <div class="container-x py-12 md:py-16">
       <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0a0a0c] px-6 py-8 md:px-10 md:py-11">
         <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-          <div>
-            <p class="eyebrow mb-2">Booking</p>
-            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Badgrub Booking</h2>
-          </div>
+          <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Позвать Badgrub на мероприятие</h2>
           <a href="/booking-ru" class="btn btn-primary shrink-0 self-start md:self-center">Оставить заявку</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ФОТО-ГАЛЕРЕЯ С ЛАЙТБОКСОМ -->
+  <!-- ФОТО-ГАЛЕРЕЯ С ПЛАВНЫМ ЛАЙТБОКСОМ -->
   <section id="photos" class="border-t border-white/10">
     <div class="container-x py-12 md:py-16">
       <div class="mb-6 md:mb-8">
@@ -99,11 +98,13 @@ const about: string[] = [];
       <ul class="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-3.5">
         {epk.photos.map((p, idx) => (
           <li class="overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
-            <a
-              href={p.web}
+            <button
+              type="button"
               data-bg-lightbox
-              data-idx={idx}
-              class="group block overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              data-src={p.large}
+              data-fallback={p.large_jpg}
+              data-alt={`Badgrub — промо-фото ${idx + 1}`}
+              class="group block w-full cursor-zoom-in overflow-hidden border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label={`Открыть фото ${idx + 1} из ${epk.photos.length}`}
             >
               <picture>
@@ -117,55 +118,102 @@ const about: string[] = [];
                   class="aspect-[3/4] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </picture>
-            </a>
+            </button>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <dialog id="bg-lightbox" class="fixed inset-0 m-auto h-full max-h-none w-full max-w-none bg-black/95 p-0 text-white backdrop:bg-black/90">
-    <div class="flex h-full w-full flex-col">
-      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3 md:px-6">
-        <span id="bg-lb-counter" class="tabular-nums text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400"></span>
-        <button type="button" id="bg-lb-close" class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 text-lg text-white transition hover:border-white hover:bg-white/10" aria-label="Закрыть">✕</button>
-      </div>
-      <div id="bg-lb-stage" class="relative flex flex-1 items-center justify-center overflow-hidden p-4 md:p-8">
-        <button type="button" id="bg-lb-prev" class="absolute left-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white transition hover:border-white hover:bg-white/15 md:left-6" aria-label="Предыдущее фото">‹</button>
-        <img id="bg-lb-img" src="" alt="" class="max-h-full max-w-full rounded-lg object-contain shadow-2xl" />
-        <button type="button" id="bg-lb-next" class="absolute right-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/60 text-2xl text-white transition hover:border-white hover:bg-white/15 md:right-6" aria-label="Следующее фото">›</button>
-      </div>
-    </div>
-  </dialog>
+  <div
+    id="bg-lightbox"
+    class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] md:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Просмотр фото"
+  >
+    <span id="bg-lb-counter" class="tabular-nums fixed left-4 top-4 z-20 rounded-full border border-white/15 bg-black/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-300 md:left-6 md:top-6"></span>
+    <button
+      type="button"
+      id="bg-lb-close"
+      class="fixed right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-lg text-white transition hover:border-white hover:bg-white/15 md:right-6 md:top-6"
+      aria-label="Закрыть"
+    >✕</button>
+    <button
+      type="button"
+      id="bg-lb-prev"
+      class="fixed left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-2xl text-white transition hover:border-white hover:bg-white/15 md:left-6"
+      aria-label="Предыдущее фото"
+    >‹</button>
+    <img
+      id="bg-lb-img"
+      src=""
+      alt=""
+      class="h-auto max-h-[85vh] w-auto max-w-[90vw] scale-95 rounded-lg object-contain opacity-0 shadow-2xl transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    />
+    <button
+      type="button"
+      id="bg-lb-next"
+      class="fixed right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-2xl text-white transition hover:border-white hover:bg-white/15 md:right-6"
+      aria-label="Следующее фото"
+    >›</button>
+  </div>
 
   <script>
-    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-bg-lightbox]'));
-    const dlg = document.getElementById('bg-lightbox') as HTMLDialogElement | null;
-    if (dlg && links.length) {
-      const img = document.getElementById('bg-lb-img') as HTMLImageElement;
-      const counter = document.getElementById('bg-lb-counter')!;
-      const stage = document.getElementById('bg-lb-stage')!;
+    const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-bg-lightbox]'));
+    const lb = document.getElementById('bg-lightbox');
+    const img = document.getElementById('bg-lb-img') as HTMLImageElement | null;
+    const counter = document.getElementById('bg-lb-counter');
+    if (lb && img && counter && triggers.length) {
       let idx = 0;
-      const render = (i: number) => {
-        idx = (i + links.length) % links.length;
-        const a = links[idx];
-        img.src = a.getAttribute('href') || '';
-        img.alt = a.querySelector('img')?.alt || '';
-        counter.textContent = `${idx + 1} / ${links.length}`;
+      let isOpen = false;
+      const showPhoto = (i: number) => {
+        idx = (i + triggers.length) % triggers.length;
+        const btn = triggers[idx];
+        const primary = btn.dataset.src || '';
+        const fallback = btn.dataset.fallback || '';
+        img.onerror = () => {
+          if (fallback && img.src !== fallback) {
+            img.onerror = null;
+            img.src = fallback;
+          }
+        };
+        img.src = primary;
+        img.alt = btn.dataset.alt || '';
+        counter.textContent = `${idx + 1} / ${triggers.length}`;
       };
-      links.forEach((a, i) => a.addEventListener('click', (e) => {
-        e.preventDefault();
-        render(i);
-        dlg.showModal();
-      }));
-      document.getElementById('bg-lb-close')!.addEventListener('click', () => dlg.close());
-      document.getElementById('bg-lb-prev')!.addEventListener('click', () => render(idx - 1));
-      document.getElementById('bg-lb-next')!.addEventListener('click', () => render(idx + 1));
-      stage.addEventListener('click', (e) => { if (e.target === stage) dlg.close(); });
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-      dlg.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') render(idx - 1);
-        if (e.key === 'ArrowRight') render(idx + 1);
+      const open = (i: number) => {
+        showPhoto(i);
+        lb.classList.remove('opacity-0', 'pointer-events-none');
+        lb.classList.add('opacity-100', 'pointer-events-auto');
+        lb.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          img.classList.remove('scale-95', 'opacity-0');
+          img.classList.add('scale-100', 'opacity-100');
+        });
+        document.body.style.overflow = 'hidden';
+        isOpen = true;
+      };
+      const close = () => {
+        lb.classList.remove('opacity-100', 'pointer-events-auto');
+        lb.classList.add('opacity-0', 'pointer-events-none');
+        lb.setAttribute('aria-hidden', 'true');
+        img.classList.remove('scale-100', 'opacity-100');
+        img.classList.add('scale-95', 'opacity-0');
+        document.body.style.overflow = '';
+        isOpen = false;
+      };
+      triggers.forEach((btn, i) => btn.addEventListener('click', () => open(i)));
+      document.getElementById('bg-lb-close')?.addEventListener('click', close);
+      document.getElementById('bg-lb-prev')?.addEventListener('click', () => showPhoto(idx - 1));
+      document.getElementById('bg-lb-next')?.addEventListener('click', () => showPhoto(idx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!isOpen) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') showPhoto(idx - 1);
+        if (e.key === 'ArrowRight') showPhoto(idx + 1);
       });
     }
   </script>

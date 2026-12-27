@@ -17,7 +17,7 @@ const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); r
     {shows.length === 0 ? (
       <div class="card p-6 text-sm text-neutral-300">{emptyText ? emptyText : <>Новые даты скоро появятся. Следите за анонсами или <a class="underline" href={bookingHref}>отправьте заявку на букинг</a>.</>}</div>
     ) : (
-      <ul class="divide-y divide-white/10 border-y border-white/10">
+      <ul class="divide-y divide-white/10 border-t border-white/10">
         {shows.map((s) => { const p = parts(s.date); return (
           <li class="grid grid-cols-[58px_1fr] items-center gap-x-4 gap-y-3 py-4 md:grid-cols-[96px_1fr_auto] md:gap-6 md:py-5">
             <time datetime={s.date} class="tabular-nums flex flex-col leading-none">
