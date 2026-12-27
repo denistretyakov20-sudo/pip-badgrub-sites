@@ -43,7 +43,7 @@ const en = lang === 'en';
   </div>
   <div class="field md:col-span-2">
     <label class="flex cursor-pointer items-start gap-3 !font-normal" for="f-consent">
-      <input id="f-consent" name="Checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-white" />
+      <input id="f-consent" checked name="Checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-white" />
       <span class="text-xs leading-relaxed text-neutral-300 md:text-sm">{en ? "I consent to the processing of my personal data and accept the " : "Я даю согласие на обработку персональных данных и принимаю "}<a href="#privacy" class="border-b border-neutral-400 text-neutral-100 hover:border-white" data-open-privacy>{en ? "Privacy Policy" : "Политику обработки персональных данных"}</a></span>
     </label>
     <p class="err" data-err-for="f-consent"></p>
@@ -76,12 +76,15 @@ const en = lang === 'en';
       if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     };
 
-    const validDate = (v: string) => {
+    // 'format' = wrong pattern or impossible calendar day/month; 'range' = valid date but year outside 2026..2035
+    const checkDate = (v: string): 'ok' | 'format' | 'range' => {
       const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(v);
-      if (!m) return false;
+      if (!m) return 'format';
       const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
       const dt = new Date(Date.UTC(y, mo - 1, d));
-      return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d && y >= 2020 && y <= 2100;
+      if (!(dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d)) return 'format';
+      if (y < 2026 || y > 2035) return 'range';
+      return 'ok';
     };
 
     const validate = () => {
@@ -92,7 +95,9 @@ const en = lang === 'en';
       setErr('f-name', ''); setErr('f-contact', ''); setErr('f-date', ''); setErr('f-consent', '');
       if (!name.value.trim()) { setErr('f-name', (en ? "Please enter your name" : 'Укажите ваше имя')); ok = false; }
       if (!contact.value.trim()) { setErr('f-contact', (en ? "Please enter your Telegram or WhatsApp contact" : 'Укажите Telegram или WhatsApp для связи')); ok = false; }
-      if (!validDate(dateInput.value.trim())) { setErr('f-date', (en ? "Please enter the date as DD-MM-YYYY" : 'Укажите дату в формате ДД-ММ-ГГГГ')); ok = false; }
+      const dateState = checkDate(dateInput.value.trim());
+      if (dateState === 'format') { setErr('f-date', (en ? "Enter the date as DD-MM-YYYY" : 'Укажите дату в формате ДД-ММ-ГГГГ')); ok = false; }
+      else if (dateState === 'range') { setErr('f-date', (en ? "Please enter an upcoming event date" : 'Укажите актуальную дату мероприятия')); ok = false; }
       if (!consent.checked) { setErr('f-consent', (en ? "Please consent to the processing of your personal data" : 'Нужно согласие на обработку персональных данных')); ok = false; }
       return ok;
     };
