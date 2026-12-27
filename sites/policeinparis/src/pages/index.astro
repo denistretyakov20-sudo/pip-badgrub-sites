@@ -10,7 +10,7 @@ import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../site';
 
 const today = new Date().toISOString().slice(0, 10);
 // Build-time guard: hide dates that already passed even if JSON wasn't re-synced.
-const shows = showsData.shows.filter((s) => s.date >= today);
+const shows = showsData.shows.filter((s) => (s.redactDay ? `${s.date.slice(0, 7)}-31` : s.date) >= today);
 
 const heroSubtitle = 'Белорусский электронный дуэт, ставший лицом белорусского техно на мировой сцене. Первый белорусский электронный проект, выступивший на Tomorrowland, чьи треки прозвучали в голливудском кино и собрали десятки миллионов прослушиваний по всему миру.';
 
