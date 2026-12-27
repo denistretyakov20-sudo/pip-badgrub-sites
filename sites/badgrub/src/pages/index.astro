@@ -11,6 +11,7 @@ import { SITE_URL, SITE_NAME, SOCIALS } from '../site';
 
 const today = new Date().toISOString().slice(0, 10);
 const shows = showsData.shows.filter((s) => s.date >= today);
+const galleryPhotos = epk.photos.slice(1);
 const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Badgrub', url: SITE_URL, image: `${SITE_URL}/og.jpg`, sameAs: SOCIALS.map((s) => s.href) };
 
 // Короткое описание (2–3 предложения). Текст от Badgrub пока не передан — блок скрыт, пока массив пуст.
@@ -91,8 +92,8 @@ const about: string[] = [];
         <p class="eyebrow mb-2">Галерея</p>
         <h2 class="h-section">Фото</h2>
       </div>
-      <ul class="grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-3.5">
-        {epk.photos.map((p, idx) => (
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {galleryPhotos.map((p, idx) => (
           <li class="overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
             <button
               type="button"
@@ -101,7 +102,7 @@ const about: string[] = [];
               data-fallback={p.large_jpg}
               data-alt={`Badgrub — промо-фото ${idx + 1}`}
               class="group block w-full cursor-zoom-in overflow-hidden border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              aria-label={`Открыть фото ${idx + 1} из ${epk.photos.length}`}
+              aria-label={`Открыть фото ${idx + 1} из ${galleryPhotos.length}`}
             >
               <picture>
                 <source srcset={p.thumb} type="image/webp" />
