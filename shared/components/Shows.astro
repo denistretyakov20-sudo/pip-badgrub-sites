@@ -1,5 +1,5 @@
 ---
-interface Show { date: string; date_display: string; title: string; city: string; country?: string; status: string; ticket_url?: string; venue?: string }
+interface Show { date: string; date_display: string; title: string; city: string; country?: string; status: string; ticket_url?: string; venue?: string; tba?: boolean }
 interface Props { shows: Show[]; bookingHref: string; generatedAt?: string; showBookingLink?: boolean; emptyText?: string; lang?: 'ru' | 'en' }
 const { shows, bookingHref, showBookingLink = true, emptyText, lang = 'ru' } = Astro.props;
 const en = lang === 'en';
@@ -55,10 +55,12 @@ const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); r
             </time>
             <div class="min-w-0">
               <p class="text-base font-bold leading-snug tracking-tight text-white md:text-lg">{loc(s.title)}</p>
-              <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [loc(s.city), loc(s.venue)].filter(Boolean).join(' · ') : [loc(s.city), loc(s.country)].filter(Boolean).join(', ')}</p>
+              <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [loc(s.city), loc(s.venue)].filter(Boolean).join(' · ') : [loc(s.city), loc(s.country)].filter(Boolean).join(', ')}{s.tba && <><span class="mx-2 text-neutral-600">·</span><span aria-hidden="true" class="inline-block select-none pointer-events-none text-neutral-200 opacity-70 blur-[4px] tracking-[0.22em]">▓▓▓▓▓▓ ▓▓▓</span></>}</p>
             </div>
             <div class="col-span-2 md:col-span-1 md:justify-self-end">
-              {s.ticket_url ? (
+              {s.tba ? (
+                <span class="btn btn-ghost !min-h-10 !px-5 !text-xs pointer-events-none cursor-default select-none !border-white/15 !text-neutral-500" aria-disabled="true">{en ? "Soon" : "Скоро"}</span>
+              ) : s.ticket_url ? (
                 <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">{en ? "Tickets" : "Купить билеты"}</a>
               ) : (
                 <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>

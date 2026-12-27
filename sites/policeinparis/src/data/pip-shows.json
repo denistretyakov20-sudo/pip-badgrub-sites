@@ -32,6 +32,26 @@
       "ticket_url": "https://wondermaker.us/police-in-paris-banana-beach-phuket-thailand-january-2027?utm_source=pip-website",
       "status": "Подтверждено",
       "venue": "Banana Beach Club by Sollis 2.0"
+    },
+    {
+      "date": "2027-02-13",
+      "date_display": "13.02.2027",
+      "title": "POLICE IN PARIS",
+      "city": "Бали",
+      "country": "",
+      "ticket_url": "",
+      "status": "Подтверждено",
+      "tba": true
+    },
+    {
+      "date": "2027-04-24",
+      "date_display": "24.04.2027",
+      "title": "POLICE IN PARIS",
+      "city": "Самара",
+      "country": "",
+      "ticket_url": "",
+      "status": "Подтверждено",
+      "tba": true
     }
   ]
 }
