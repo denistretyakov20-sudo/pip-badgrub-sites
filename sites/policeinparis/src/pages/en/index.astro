@@ -1,0 +1,159 @@
+---
+import Base from '../../../../../shared/components/Base.astro';
+import Shows from '../../../../../shared/components/Shows.astro';
+import Footer from '../../components/Footer.astro';
+import SocialIcons from '../../../../../shared/components/SocialIcons.astro';
+import ReleasesCarousel from '../../../../../shared/components/ReleasesCarousel.astro';
+import releasesData from '../../data/pip-releases.json';
+import showsData from '../../data/pip-shows.json';
+import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../../site';
+
+const today = new Date().toISOString().slice(0, 10);
+const shows = showsData.shows.filter((s) => (s.redactDay ? `${s.date.slice(0, 7)}-31` : s.date) >= today);
+
+const heroSubtitle = 'Belarusian electronic duo who became the face of Belarusian techno on the global stage. The first Belarusian electronic act to perform at Tomorrowland, with tracks featured in Hollywood cinema and tens of millions of streams worldwide.';
+
+const bio = [
+  'From European raves and Asian tours to the biggest festivals on the planet, Police in Paris are shaping a new sound in modern hard techno.',
+  'Their music is supported by I Hate Models, Maddix, Dyen, Fantasm and other leading artists on the global scene.',
+  'Their discography includes collaborations with top artists and viral hits “Astro (Remix)”, “Transgender” and “Katyusha”, while the soundtrack to the A24 film “Babygirl”, starring Nicole Kidman and Antonio Banderas, has made the duo one of the most prominent electronic acts in the CIS.',
+  'Today the duo keeps developing its own sound at the intersection of hard techno, rave aesthetics and modern club electronics. In 2026 Police in Paris released several hit tracks with artists from very different genres.',
+  'Among them is “BIZI” with Ida Galich, which reached No. 15 on the Yandex Music chart and passed 5 million streams.',
+  'Other standout recent releases include “Vologda” with rapper MAYOT — an unexpected reworking of the song of the same name by the legendary ensemble Pesnyary — and “Op Davai Davai” with GORILLA GLU and LIL NAKU, artists who turned the aesthetics of the Russian countryside into a distinctive Russian trap.',
+  'For Police in Paris, these collaborations continue a bigger idea: to popularize hard techno by bringing in artists and sounds from other genres.',
+];
+
+const socials = SOCIALS.map((s) => s.label === 'Яндекс Музыка' ? { ...s, label: 'Yandex Music' } : s);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'Police in Paris',
+  url: `${SITE_URL}/en/`,
+  image: `${SITE_URL}/media/og-logo.png`,
+  genre: ['Hard Techno', 'Techno'],
+  sameAs: SOCIALS.map((s) => s.href),
+};
+---
+<Base
+  title="Police In Paris"
+  description="Police in Paris is a Belarusian hard techno duo: upcoming shows, new releases, music and DJ sets."
+  path="/en/"
+  siteUrl={SITE_URL}
+  siteName={SITE_NAME}
+  metrikaId={METRIKA_ID}
+  jsonLd={jsonLd}
+  lang="en"
+  alternates={{ ru: 'https://policeinparis.com/', en: 'https://policeinparis.com/en/' }}
+  ogImage="/media/og-logo.png"
+  twitterCard="summary"
+  ogImageWidth={600}
+  ogImageHeight={600}
+>
+  <section id="hero" class="relative overflow-hidden">
+    <div class="container-x grid grid-cols-1 items-center gap-y-6 pb-8 pt-5 md:grid-cols-2 md:gap-x-10 md:gap-y-0 md:pb-8 md:pt-7 lg:pb-9 lg:pt-8">
+      <h1 class="sr-only">Police In Paris</h1>
+      <div class="hero-copy contents md:col-start-1 md:row-start-1 md:flex md:flex-col md:items-center md:justify-center md:gap-6 md:text-center">
+        <div class="order-1 flex flex-col items-center gap-3 text-center md:gap-4">
+          <p class="eyebrow leading-none">Hard Techno Duo from Belarus</p>
+          <img
+            src="/media/pip-logo-web.webp"
+            alt="Police in Paris"
+            width="600"
+            height="800"
+            fetchpriority="high"
+            decoding="async"
+            class="h-auto w-[125px] object-contain sm:w-[145px] md:w-[170px] lg:w-[190px]"
+          />
+          <p class="max-w-[46ch] text-[14px] leading-relaxed text-neutral-300 [text-wrap:balance] md:max-w-[44ch] md:text-[15px] lg:text-base">{heroSubtitle}</p>
+        </div>
+        <div class="order-3 flex justify-center md:order-2">
+          <SocialIcons items={socials} size="md" class="justify-center gap-3 max-[359px]:gap-2" />
+        </div>
+      </div>
+      <div class="hero-photo order-2 flex justify-center md:col-start-2 md:row-start-1">
+        <div class="relative mx-auto aspect-[4/4.4] w-full max-w-[320px] overflow-hidden rounded-2xl border border-white/10 sm:max-w-[360px] md:max-w-[420px] lg:max-w-[450px]">
+          <picture class="absolute inset-0 block h-full w-full">
+            <source srcset="/media/hero.webp" type="image/webp" />
+            <img
+              src="/media/hero.jpg"
+              alt="Police in Paris — duo photo"
+              width="960"
+              height="1440"
+              class="h-full w-full object-cover object-top"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Shows shows={shows} bookingHref="/en/booking/" showBookingLink={false} emptyText="New dates coming soon" lang="en" ticketLabel="Buy Tickets" />
+
+  <ReleasesCarousel releases={releasesData.releases} lang="en" />
+
+  <section id="about" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="grid items-start gap-8 md:grid-cols-[320px_1fr] lg:grid-cols-[370px_1fr] lg:gap-14">
+        <div class="md:sticky md:top-10">
+          <p class="eyebrow mb-2">About</p>
+          <h2 class="h-section mb-5">Police in Paris</h2>
+          <div class="relative aspect-[4/5] w-full max-w-[370px] overflow-hidden rounded-2xl border border-white/10">
+            <picture>
+              <source srcset="/media/about.webp" type="image/webp" />
+              <img src="/media/about.jpg" alt="Police in Paris — duo photo" width="1200" height="1500" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_25%]" />
+            </picture>
+          </div>
+        </div>
+        <div class="max-w-[60ch] space-y-3.5 text-[15px] leading-relaxed text-neutral-300 md:pt-8 md:text-base">
+          {bio.map((p, i) => <p class:list={[i === 0 ? 'text-base font-semibold leading-snug text-white md:text-lg' : '']}>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0a0a0c] px-6 py-8 md:px-10 md:py-11">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div>
+            <p class="eyebrow mb-2">Booking</p>
+            <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Book a show</h2>
+            <p class="mt-2 max-w-[46ch] text-sm text-neutral-400">Clubs, festivals, private and international shows — we reply quickly.</p>
+          </div>
+          <a href="/en/booking/" class="btn btn-primary shrink-0 self-start md:self-center">Send an inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch" class="border-t border-white/10 bg-[#08080a]">
+    <div class="container-x py-12 md:py-16">
+      <div class="mb-6 flex flex-col gap-2 md:mb-8 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-2">Merch</p>
+          <h2 class="h-section">Merch</h2>
+        </div>
+        <p class="text-sm text-neutral-400">Official Police in Paris merch is coming soon.</p>
+      </div>
+      <ul class="grid grid-cols-3 gap-3 md:gap-5">
+        {['T-shirt', 'Hoodie', 'Accessory'].map((name) => (
+          <li class="card flex flex-col overflow-hidden">
+            <div class="flex aspect-[4/3] items-center justify-center bg-white/[0.025]">
+              <img src="/media/pip-logo-web.webp" alt="" width="600" height="800" loading="lazy" decoding="async" class="h-1/2 w-auto opacity-25" />
+            </div>
+            <div class="flex flex-1 flex-col p-3 md:p-4">
+              <p class="text-sm font-bold md:text-base">{name}</p>
+              <p class="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-neutral-500">Soon</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" lang="en" />
+</Base>

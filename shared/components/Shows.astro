@@ -1,13 +1,13 @@
 ---
 interface Show { date: string; date_display: string; title: string; city: string; country?: string; status: string; ticket_url?: string; venue?: string; tba?: boolean; redactDay?: boolean; month_label?: string }
-interface Props { shows: Show[]; bookingHref: string; generatedAt?: string; showBookingLink?: boolean; emptyText?: string; lang?: 'ru' | 'en' }
-const { shows, bookingHref, showBookingLink = true, emptyText, lang = 'ru' } = Astro.props;
+interface Props { shows: Show[]; bookingHref: string; generatedAt?: string; showBookingLink?: boolean; emptyText?: string; lang?: 'ru' | 'en'; ticketLabel?: string }
+const { shows, bookingHref, showBookingLink = true, emptyText, lang = 'ru', ticketLabel } = Astro.props;
 const en = lang === 'en';
 const months = en
   ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   : ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
 const placesEn: Record<string, string> = {
-  'Москва': 'Moscow', 'Санкт-Петербург': 'Saint Petersburg', 'СПб': 'Saint Petersburg',
+  'Москва': 'Moscow', 'Пхукет': 'Phuket', 'Бали': 'Bali', 'Санкт-Петербург': 'Saint Petersburg', 'СПб': 'Saint Petersburg',
   'Минск': 'Minsk', 'Казань': 'Kazan', 'Екатеринбург': 'Yekaterinburg', 'Новосибирск': 'Novosibirsk',
   'Нижний Новгород': 'Nizhny Novgorod', 'Самара': 'Samara', 'Краснодар': 'Krasnodar', 'Сочи': 'Sochi',
   'Ростов-на-Дону': 'Rostov-on-Don', 'Уфа': 'Ufa', 'Пермь': 'Perm', 'Воронеж': 'Voronezh',
@@ -65,7 +65,7 @@ const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); r
               {s.tba ? (
                 <span class="btn btn-ghost !min-h-10 !px-5 !text-xs pointer-events-none cursor-default select-none !border-white/15 !text-neutral-500" aria-disabled="true">{en ? "Soon" : "Скоро"}</span>
               ) : s.ticket_url ? (
-                <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">{en ? "Tickets" : "Купить билеты"}</a>
+                <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">{en ? (ticketLabel ?? "Tickets") : "Купить билеты"}</a>
               ) : (
                 <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>
               )}

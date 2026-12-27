@@ -46,7 +46,7 @@ const ogAbs = ogImageSrc.startsWith('http') ? ogImageSrc : `${siteUrl}${ogImageS
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content={theme === 'badgrub' ? 'noindex, nofollow' : 'noindex, follow'} /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    {noindex ? <meta name="robots" content={'noindex, nofollow'} /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
     {alternates && (
       <>
