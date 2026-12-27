@@ -8,6 +8,12 @@ interface Props {
   siteUrl: string;
   siteName: string;
   ogImage?: string;        // absolute or root-relative
+  ogTitle?: string;        // Open Graph / Twitter title (default: title)
+  ogDescription?: string;  // Open Graph / Twitter description (default: description)
+  ogSiteName?: string | null; // og:site_name (default: siteName; null = omit tag)
+  twitterCard?: 'summary' | 'summary_large_image';
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   noindex?: boolean;
   metrikaId?: string;
   theme?: 'pip' | 'badgrub';
@@ -15,10 +21,19 @@ interface Props {
 }
 const {
   title, description, path, siteUrl, siteName,
-  ogImage = '/og.jpg', noindex = false, metrikaId, theme = 'pip', jsonLd = null,
+  ogImage, noindex = false, metrikaId, theme = 'pip', jsonLd = null,
+  ogTitle, ogDescription, ogSiteName, twitterCard, ogImageWidth, ogImageHeight,
 } = Astro.props;
+const isBg = theme === 'badgrub';
+const ogImageSrc = ogImage ?? (isBg ? '/media/og-logo.png' : '/og.jpg');
+const ogTitleOut = ogTitle ?? title;
+const ogDescOut = ogDescription ?? description;
+const ogSiteNameOut = ogSiteName === undefined ? siteName : ogSiteName;
+const twitterCardOut = twitterCard ?? (isBg ? 'summary' : 'summary_large_image');
+const ogW = ogImageWidth ?? (isBg && ogImageSrc === '/media/og-logo.png' ? 600 : undefined);
+const ogH = ogImageHeight ?? (isBg && ogImageSrc === '/media/og-logo.png' ? 600 : undefined);
 const canonical = path === '/' ? (theme === 'badgrub' ? 'https://badgrub.ru/' : siteUrl) : `${siteUrl}${path}`;
-const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const ogAbs = ogImageSrc.startsWith('http') ? ogImageSrc : `${siteUrl}${ogImageSrc}`;
 ---
 <!doctype html>
 <html lang="ru" data-theme={theme}>
@@ -30,15 +45,17 @@ const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
     {noindex ? <meta name="robots" content={theme === 'badgrub' ? 'noindex, nofollow' : 'noindex, follow'} /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={siteName} />
+    {ogSiteNameOut !== null && <meta property="og:site_name" content={ogSiteNameOut} />}
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitleOut} />
+    <meta property="og:description" content={ogDescOut} />
     <meta property="og:image" content={ogAbs} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    {ogW && <meta property="og:image:width" content={String(ogW)} />}
+    {ogH && <meta property="og:image:height" content={String(ogH)} />}
+    <meta name="twitter:card" content={twitterCardOut} />
+    <meta name="twitter:title" content={ogTitleOut} />
+    <meta name="twitter:description" content={ogDescOut} />
     <meta name="twitter:image" content={ogAbs} />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#050505" />
