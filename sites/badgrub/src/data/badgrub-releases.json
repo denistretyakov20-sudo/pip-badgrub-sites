@@ -4,7 +4,7 @@
   "sources": {
     "itunes_artist": 1805874589,
     "spotify": "open.spotify.com search + oEmbed",
-    "yandex": "music.yandex.ru недоступна с бокса (регион), ссылки только подтверждённые"
+    "yandex": "verified via official t.me/badgrubs BandLink pages (artist 23813521 + album URLs)"
   },
   "known_ids": [
     1808698678,
@@ -30,7 +30,7 @@
       "cover_webp": "/releases/badgrub-6847590587.webp",
       "cover_jpg": "/releases/badgrub-6847590587.jpg",
       "spotify_url": "https://open.spotify.com/album/5ghihKduyGVouMRu7xNIID",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/album/45531331",
       "apple_url": "https://music.apple.com/ru/album/%D0%BD%D0%B0%D0%BA%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8-single/6847590587",
       "preview_url": "/releases/badgrub-6847590587-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/cf/71/a0cf7175-367b-62b1-d0c2-3bb9a54c5d1d/mzaf_5966330117177452953.plus.aac.p.m4a"
@@ -45,7 +45,7 @@
       "cover_webp": "/releases/badgrub-6836788259.webp",
       "cover_jpg": "/releases/badgrub-6836788259.jpg",
       "spotify_url": "https://open.spotify.com/album/1WH7900UVEjvA9G3LFe6vg",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/album/45049235",
       "apple_url": "https://music.apple.com/ru/album/kaifavai-single/6836788259",
       "preview_url": "/releases/badgrub-6836788259-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e9/4a/f1/e94af11b-f6d5-10b7-a49c-dc6ec20b85b0/mzaf_5640110309151442438.plus.aac.p.m4a"
@@ -60,7 +60,7 @@
       "cover_webp": "/releases/badgrub-6808282909.webp",
       "cover_jpg": "/releases/badgrub-6808282909.jpg",
       "spotify_url": "https://open.spotify.com/album/7lMIuEYAiWcikIHsKjI3qF",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/album/43880645",
       "apple_url": "https://music.apple.com/ru/album/%D1%82%D0%BE%D0%BD%D0%BD%D0%B5%D0%BB%D1%8C-single/6808282909",
       "preview_url": "/releases/badgrub-6808282909-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/0d/64/a80d64f9-4bea-1298-e785-a51d76f83c47/mzaf_11420946431938363944.plus.aac.p.m4a"
@@ -75,7 +75,7 @@
       "cover_webp": "/releases/badgrub-6778876130.webp",
       "cover_jpg": "/releases/badgrub-6778876130.jpg",
       "spotify_url": "https://open.spotify.com/album/6Uy4jedBeDbCh8wL7cQeZo",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/album/42575373",
       "apple_url": "https://music.apple.com/ru/album/antoshka-ep/6778876130",
       "preview_url": "/releases/badgrub-6778876130-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/c7/ac/f8c7ac20-8cda-7cf5-319d-98a177dc292b/mzaf_17772352314257323222.plus.aac.p.m4a"
@@ -90,7 +90,7 @@
       "cover_webp": "/releases/badgrub-1879046993.webp",
       "cover_jpg": "/releases/badgrub-1879046993.jpg",
       "spotify_url": "https://open.spotify.com/album/1wmmGxbPC2VYWq1Q7AWQ51",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/artist/23813521",
       "apple_url": "https://music.apple.com/ru/album/kalinka-ep/1879046993",
       "preview_url": "/releases/badgrub-1879046993-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/15/e7/9b15e713-94aa-5584-2889-2a2aa71d9e2b/mzaf_541009071373983786.plus.aac.p.m4a"
@@ -105,7 +105,7 @@
       "cover_webp": "/releases/badgrub-1845422584.webp",
       "cover_jpg": "/releases/badgrub-1845422584.jpg",
       "spotify_url": "https://open.spotify.com/album/5DBPHLHwGME4qesf0aP5gy",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/artist/23813521",
       "apple_url": "https://music.apple.com/ru/album/%D0%B3%D0%B4%D0%B5-%D1%82%D1%8B-single/1845422584",
       "preview_url": "/releases/badgrub-1845422584-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/74/d5/ad74d580-2141-e4e1-c7c9-5ed886195197/mzaf_2336558779632229850.plus.aac.p.m4a"
@@ -120,7 +120,7 @@
       "cover_webp": "/releases/badgrub-1838013546.webp",
       "cover_jpg": "/releases/badgrub-1838013546.jpg",
       "spotify_url": "https://open.spotify.com/album/57rkgRVIA4aIVCRAdhBVkT",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/artist/23813521",
       "apple_url": "https://music.apple.com/ru/album/%D0%BF%D0%B0%D1%86%D1%8B%D0%BA-single/1838013546",
       "preview_url": "/releases/badgrub-1838013546-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/ea/2e/1dea2e21-d6ce-2a82-5e7b-588a7e0d5f67/mzaf_12036395841932272906.plus.aac.p.m4a"
@@ -135,7 +135,7 @@
       "cover_webp": "/releases/badgrub-1830302366.webp",
       "cover_jpg": "/releases/badgrub-1830302366.jpg",
       "spotify_url": "https://open.spotify.com/album/77XvtB2maRCcnetVkx5P2T",
-      "yandex_url": null,
+      "yandex_url": "https://music.yandex.ru/artist/23813521",
       "apple_url": "https://music.apple.com/ru/album/%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D1%82%D0%B5%D0%BA%D0%B0-%D0%B2%D0%B5%D0%BA%D0%B0-single/1830302366",
       "preview_url": "/releases/badgrub-1830302366-preview.m4a",
       "preview_source": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/57/a6/0357a6b6-c766-e501-75de-94c6044e3f28/mzaf_9226140711370939298.plus.aac.p.m4a"

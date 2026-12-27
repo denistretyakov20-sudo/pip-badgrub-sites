@@ -1,6 +1,5 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
-import TopBar from '../components/TopBar.astro';
 import BookingForm from '../../../../shared/components/BookingForm.astro';
 import Footer from '../components/Footer.astro';
 import PrivacyBadgrub from '../../../../shared/components/PrivacyBadgrub.astro';
@@ -9,12 +8,16 @@ import { SITE_URL, SITE_NAME, BOOKING_EMAIL } from '../site';
 const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking.ebaka-relay.workers.dev';
 ---
 <Base title="Booking | Badgrub" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
-  <TopBar slot="header" />
-  <section class="container-x py-10 md:py-14">
+  <div class="container-x pt-6 md:pt-8">
+    <a href="/" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white">
+      <span aria-hidden="true">←</span> На главную
+    </a>
+  </div>
+  <section class="container-x py-8 md:py-12">
     <div class="mx-auto max-w-[640px]">
       <p class="eyebrow mb-2 text-center text-neutral-400">Badgrub</p>
       <h1 class="h-section mb-6 text-center md:mb-8">Booking</h1>
-      <BookingForm endpoint={endpoint} fallbackEmail={BOOKING_EMAIL} brand="Badgrub" />
+      <BookingForm endpoint={endpoint} fallbackEmail={BOOKING_EMAIL} brand="Badgrub" showFee={false} />
       <p class="mt-5 text-center text-sm text-neutral-400">Или напишите напрямую: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>
     </div>
   </section>

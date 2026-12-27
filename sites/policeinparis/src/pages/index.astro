@@ -1,20 +1,27 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
-import Header from '../../../../shared/components/Header.astro';
 import Shows from '../../../../shared/components/Shows.astro';
 import Footer from '../components/Footer.astro';
 import SocialIcons from '../../../../shared/components/SocialIcons.astro';
 import ReleasesCarousel from '../../../../shared/components/ReleasesCarousel.astro';
 import releasesData from '../data/pip-releases.json';
 import showsData from '../data/pip-shows.json';
-import { SITE_URL, SITE_NAME, METRIKA_ID, NAV, SOCIALS } from '../site';
+import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../site';
 
 const today = new Date().toISOString().slice(0, 10);
 // Build-time guard: hide dates that already passed even if JSON wasn't re-synced.
 const shows = showsData.shows.filter((s) => s.date >= today);
 
-const bio = [
+// Точный текст из Telegram Дениса (msg 3409, 27.12.2026: «это краткое описание для сайта»)
+const heroLead = [
   'POLICE IN PARIS — дуэт, ставший лицом белорусского техно на мировой сцене.',
+  'Первый белорусский электронный проект, выступивший на Tomorrowland, чьи треки прозвучали в голливудском кино и собрали десятки миллионов прослушиваний по всему миру. В 2026 году Police in Paris представили несколько хитовых композиций с артистами самых разных жанров.',
+  'В их числе «БИЗИ» в сотрудничестве с Идой Галич, который поднялся на 15 строчку чарта «Яндекс Музыки» и собрал более 5 миллионов прослушиваний.',
+  'Также среди ярких свежих работ «Вологда» с рэпером MAYOT — неожиданное переосмысление одноименной песни легендарного ансамбля «Песняры» — и «Оп Давай Давай» с GORILLA GLU и LIL NAKU — артистами, превратившими эстетику русской деревни в узнаваемый и самобытный Russian Trap.',
+];
+
+const bio = [
+  'Дуэт, ставший лицом белорусского техно на мировой сцене.',
   'Первый белорусский электронный проект, выступивший на Tomorrowland, чьи треки прозвучали в голливудском кино и собрали десятки миллионов прослушиваний по всему миру.',
   'От европейских рейвов и азиатских туров до крупнейших фестивалей планеты — Police in Paris формируют новое звучание современного хард-техно.',
   'Их музыку поддерживают I Hate Models, Maddix, Dyen, Fantasm и другие ведущие артисты мировой сцены.',
@@ -44,33 +51,35 @@ const jsonLd = {
   metrikaId={METRIKA_ID}
   jsonLd={jsonLd}
 >
-  <Header slot="header" brand="Police in Paris" nav={NAV} cta={{ href: '/booking-ru', label: 'Booking' }} />
-
-  <!-- HERO: balanced editorial split, fits cleanly above the fold on 1440x900, 1280x800, and 390x844 -->
+  <!-- HERO: без верхней шапки, один увеличенный логотип, левая колонка выровнена строго по высоте фото справа -->
   <section class="relative overflow-hidden">
-    <div class="container-x grid items-center gap-6 pb-10 pt-5 md:grid-cols-12 md:gap-10 md:py-10 lg:py-12">
-      <div class="order-2 md:order-1 md:col-span-6 lg:col-span-6">
-        <p class="eyebrow mb-3">Hard Techno Duo from Belarus</p>
-        <h1 class="sr-only">Police In Paris</h1>
-        <img
-          src="/epk/logos/pip-logo-main-white.png"
-          alt="Police in Paris"
-          width="1600"
-          height="2133"
-          fetchpriority="high"
-          class="h-[118px] w-auto sm:h-[145px] md:h-[clamp(165px,26vh,225px)]"
-        />
-        <p class="mt-4 max-w-[44ch] text-sm leading-relaxed text-neutral-300 md:mt-5 md:text-[15px]">
-          Дуэт, ставший лицом белорусского техно на мировой сцене. Tomorrowland, саундтрек A24 «Babygirl», десятки миллионов прослушиваний.
-        </p>
-        <div class="mt-5 flex flex-wrap items-center gap-2.5 md:mt-6">
-          <a href="/booking-ru" class="btn btn-primary">Booking</a>
-          <a href="#shows" class="btn btn-dark">Афиша</a>
+    <div class="container-x grid gap-6 pb-10 pt-5 md:grid-cols-12 md:items-stretch md:gap-10 md:py-10 lg:py-12">
+      <div class="order-2 flex flex-col justify-between md:order-1 md:col-span-6">
+        <div>
+          <p class="eyebrow mb-3 leading-none">Hard Techno Duo from Belarus</p>
+          <h1 class="sr-only">Police In Paris</h1>
+          <img
+            src="/epk/logos/pip-logo-main-white.png"
+            alt="Police in Paris"
+            width="1600"
+            height="2133"
+            fetchpriority="high"
+            class="h-[132px] w-auto sm:h-[160px] md:h-[clamp(190px,28vh,245px)]"
+          />
+          <div class="mt-4 max-w-[54ch] space-y-2 text-[13px] leading-[1.46] text-neutral-300 md:mt-5 md:text-[13.5px]">
+            {heroLead.map((p, i) => <p class:list={[i === 0 ? 'font-semibold text-white' : '']}>{p}</p>)}
+          </div>
         </div>
-        <SocialIcons items={SOCIALS} size="md" class="mt-5 md:mt-6" />
+        <div class="mt-5 md:mt-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="/booking-ru" class="btn btn-primary">Booking</a>
+            <a href="#shows" class="btn btn-dark">Афиша</a>
+          </div>
+          <SocialIcons items={SOCIALS} size="md" class="mt-4" />
+        </div>
       </div>
-      <div class="order-1 md:order-2 md:col-span-6 lg:col-span-6">
-        <div class="relative mx-auto aspect-[5/4] max-h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:aspect-[4/5] md:max-h-[min(68dvh,540px)] md:max-w-[430px]">
+      <div class="order-1 flex md:order-2 md:col-span-6">
+        <div class="relative mx-auto aspect-[5/4] max-h-[320px] w-full overflow-hidden rounded-2xl border border-white/10 md:ml-auto md:mr-0 md:aspect-auto md:h-full md:max-h-none md:min-h-[560px] md:max-w-[500px]">
           <picture>
             <source srcset="/media/hero.webp" type="image/webp" />
             <img
@@ -78,7 +87,7 @@ const jsonLd = {
               alt="Police in Paris — фото дуэта"
               width="1067"
               height="1600"
-              class="h-full w-full object-cover object-[50%_24%]"
+              class="h-full w-full object-cover object-[50%_22%]"
               fetchpriority="high"
             />
           </picture>
@@ -96,7 +105,7 @@ const jsonLd = {
   <section id="about" class="border-t border-white/10">
     <div class="container-x py-12 md:py-16">
       <div class="grid items-start gap-8 md:grid-cols-[320px_1fr] lg:grid-cols-[370px_1fr] lg:gap-14">
-        <div class="md:sticky md:top-24">
+        <div class="md:sticky md:top-10">
           <p class="eyebrow mb-2">О дуэте</p>
           <h2 class="h-section mb-5">Police in Paris</h2>
           <div class="relative aspect-[4/5] w-full max-w-[370px] overflow-hidden rounded-2xl border border-white/10">

@@ -1,6 +1,6 @@
 ---
-interface Props { endpoint?: string; thanksPath?: string; fallbackEmail: string; brand: string }
-const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.props;
+interface Props { endpoint?: string; thanksPath?: string; fallbackEmail: string; brand: string; showFee?: boolean }
+const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = true } = Astro.props;
 ---
 <form id="booking-form" class="card grid gap-4 p-5 md:grid-cols-2 md:gap-5 md:p-8" novalidate
       data-endpoint={endpoint} data-thanks={thanksPath} data-brand={brand} data-email={fallbackEmail}>
@@ -28,11 +28,13 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand } = Astro.pr
     <input class="input" id="f-social" name="Социальные сети мероприятия" type="text" inputmode="url" maxlength="300" />
     <span class="hint">Если есть</span>
   </div>
-  <div class="field md:col-span-2">
-    <label for="f-fee">Предлагаемый гонорар</label>
-    <input class="input" id="f-fee" name="Предлагаемый гонорар" type="text" maxlength="120" />
-    <span class="hint">Дополнительно оплачиваются: перелёт, проживание, технический и бытовой райдер.</span>
-  </div>
+  {showFee && (
+    <div class="field md:col-span-2">
+      <label for="f-fee">Предлагаемый гонорар</label>
+      <input class="input" id="f-fee" name="Предлагаемый гонорар" type="text" maxlength="120" />
+      <span class="hint">Дополнительно оплачиваются: перелёт, проживание, технический и бытовой райдер.</span>
+    </div>
+  )}
   <!-- honeypot -->
   <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
     <label for="f-company">Компания</label>
