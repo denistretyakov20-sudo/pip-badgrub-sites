@@ -31,14 +31,17 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
       <div class="hero-copy contents lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-7 lg:text-center">
         <div class="order-1 flex flex-col items-center gap-4 text-center lg:gap-6">
           <img
-            src="/media/badgrub-logo-web.webp"
-            alt="Badgrub"
-            width="640"
-            height="637"
+            src="/epk/logos/badgrub-emblem-white-web.webp"
+            alt="BADGRUB"
+            width="766"
+            height="800"
             fetchpriority="high"
-            class="h-auto w-[150px] object-contain sm:w-[180px] lg:w-[310px]"
+            class="h-auto w-[130px] object-contain sm:w-[150px] lg:w-[230px]"
           />
-          <p class="max-w-[360px] text-center text-[14px] font-normal leading-relaxed text-white/70 [text-wrap:balance] lg:text-[15px]">Новый русский рейв, где мы преображаем музыку, под которую выросли.</p>
+          <div class="flex max-w-[400px] flex-col items-center gap-2 text-center">
+            <p class="text-[15px] font-medium leading-snug text-white/85 lg:text-[16px]">Новый русский рейв.</p>
+            <p class="text-[14px] font-normal leading-relaxed text-white/70 [text-wrap:balance] lg:text-[15px]">Создавая свой уникальный стиль и звук, BADGRUB завернули веселье и кураж в мощный звук.</p>
+          </div>
         </div>
         <div class="order-3 flex justify-center lg:order-2">
           <SocialIcons items={SOCIALS} size="lg" class="justify-center gap-3 max-[359px]:gap-2" />
