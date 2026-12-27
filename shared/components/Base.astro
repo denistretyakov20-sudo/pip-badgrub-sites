@@ -42,8 +42,11 @@ const ogAbs = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
     <meta name="twitter:image" content={ogAbs} />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#050505" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {metrikaId && (
       <script is:inline define:vars={{ metrikaId }}>
