@@ -38,7 +38,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
             fetchpriority="high"
             class="h-[130px] w-auto object-contain sm:h-[160px] md:h-[clamp(220px,34vh,300px)] md:-mt-[calc(clamp(220px,34vh,300px)*0.05)] md:-ml-[calc(clamp(220px,34vh,300px)*0.049)]"
           />
-          <p class="mt-5 max-w-[28ch] text-lg font-semibold leading-snug tracking-tight text-neutral-200 [text-wrap:balance] sm:text-xl md:mt-7 md:max-w-[26ch] md:text-[clamp(22px,2.3vw,32px)] md:leading-[1.2]">BADGRUB — новый русский рейв, который звучит далеко за пределами России</p>
+          <p class="mt-4 max-w-[34ch] text-[14px] font-normal leading-relaxed text-neutral-400 [text-wrap:balance] md:mt-5 md:max-w-[32ch] md:text-[15px]">Новый русский рейв, где мы преображаем музыку, под которую выросли.</p>
         </div>
         <div class="order-3 flex justify-center md:order-2 md:mt-8 md:justify-start">
           <SocialIcons items={SOCIALS} size="lg" class="justify-center gap-3 max-[359px]:gap-2 md:justify-start" />
@@ -82,12 +82,21 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
   <!-- О ПРОЕКТЕ -->
   <section id="about" class="border-t border-white/10">
     <div class="container-x py-12 md:py-16">
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-        <div class="md:col-span-4">
-          <p class="eyebrow mb-2">О проекте</p>
-          <h2 class="h-section">BADGRUB</h2>
+      <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+        <div class="md:col-span-5">
+          <div class="mx-auto aspect-[914/1280] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/10 md:mx-0 md:max-w-[420px]">
+            <img
+              src="/media/about.webp"
+              alt="BADGRUB"
+              width="914"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
         </div>
-        <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 [text-wrap:pretty] md:col-span-8 md:text-base">
+        <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 [text-wrap:pretty] md:col-span-7 md:text-base">
           <p>
             BADGRUB — музыкальный проект, который уже в первый год существования громко заявил о себе благодаря коллаборациям с такими артистами, как «Акула», «Инфинити», «Фактор-2» и «Бутырка». Ремикс на культовый хит «Слезы на морозе» группы «Акула» возглавил чарты VK Музыки и Яндекс Музыки, став одним из самых заметных релизов новой волны. Композиция удерживалась в чартах на протяжении четырех месяцев, а суммарное количество прослушиваний на стриминговых платформах превысило 100 миллионов.
           </p>
