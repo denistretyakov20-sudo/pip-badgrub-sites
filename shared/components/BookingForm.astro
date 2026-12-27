@@ -1,56 +1,57 @@
 ---
-interface Props { endpoint?: string; thanksPath?: string; fallbackEmail: string; brand: string; showFee?: boolean; submitLabel?: string }
-const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = true, submitLabel = 'BOOKING' } = Astro.props;
+interface Props { endpoint?: string; thanksPath?: string; fallbackEmail: string; brand: string; showFee?: boolean; submitLabel?: string; lang?: 'ru' | 'en' }
+const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = true, submitLabel = 'BOOKING', lang = 'ru' } = Astro.props;
+const en = lang === 'en';
 ---
 <form id="booking-form" class="card grid gap-4 p-5 md:grid-cols-2 md:gap-5 md:p-8" novalidate
       data-endpoint={endpoint} data-thanks={thanksPath} data-brand={brand} data-email={fallbackEmail}>
   <div class="field">
-    <label for="f-name">Ваше имя <span aria-hidden="true">*</span></label>
+    <label for="f-name">{en ? "Your name" : "Ваше имя"} <span aria-hidden="true">*</span></label>
     <input class="input" id="f-name" name="Name" type="text" autocomplete="name" required maxlength="120" />
     <p class="err" data-err-for="f-name"></p>
   </div>
   <div class="field">
-    <label for="f-contact">Телеграмм/Вацап <span aria-hidden="true">*</span></label>
-    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder="@username или телефон" required maxlength="160" />
+    <label for="f-contact">{en ? "Telegram / WhatsApp" : "Телеграмм/Вацап"} <span aria-hidden="true">*</span></label>
+    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder={en ? "@username or phone number" : "@username или телефон"} required maxlength="160" />
     <p class="err" data-err-for="f-contact"></p>
   </div>
   <div class="field">
-    <label for="f-event">Название мероприятия</label>
+    <label for="f-event">{en ? "Event name" : "Название мероприятия"}</label>
     <input class="input" id="f-event" name="Название мероприятия" type="text" maxlength="200" />
   </div>
   <div class="field">
-    <label for="f-date">Дата мероприятия <span aria-hidden="true">*</span></label>
-    <input class="input" id="f-date" name="Дата мероприятия" type="text" inputmode="numeric" placeholder="ДД-ММ-ГГГГ" pattern="\d{2}-\d{2}-\d{4}" required maxlength="10" />
+    <label for="f-date">{en ? "Event date" : "Дата мероприятия"} <span aria-hidden="true">*</span></label>
+    <input class="input" id="f-date" name="Дата мероприятия" type="text" inputmode="numeric" placeholder={en ? "DD-MM-YYYY" : "ДД-ММ-ГГГГ"} pattern="\d{2}-\d{2}-\d{4}" required maxlength="10" />
     <p class="err" data-err-for="f-date"></p>
   </div>
   <div class="field md:col-span-2">
-    <label for="f-social">Социальные сети мероприятия</label>
+    <label for="f-social">{en ? "Event social media" : "Социальные сети мероприятия"}</label>
     <input class="input" id="f-social" name="Социальные сети мероприятия" type="text" inputmode="url" maxlength="300" />
-    <span class="hint">Если есть</span>
+    <span class="hint">{en ? "Optional" : "Если есть"}</span>
   </div>
   {showFee && (
     <div class="field md:col-span-2">
-      <label for="f-fee">Предлагаемый гонорар</label>
+      <label for="f-fee">{en ? "Proposed fee" : "Предлагаемый гонорар"}</label>
       <input class="input" id="f-fee" name="Предлагаемый гонорар" type="text" maxlength="120" />
-      <span class="hint">Дополнительно оплачиваются: перелёт, проживание, технический и бытовой райдер.</span>
+      <span class="hint">{en ? "Flights, accommodation, and technical and hospitality riders are covered separately." : "Дополнительно оплачиваются: перелёт, проживание, технический и бытовой райдер."}</span>
     </div>
   )}
   <!-- honeypot -->
   <div class="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-    <label for="f-company">Компания</label>
+    <label for="f-company">{en ? "Company" : "Компания"}</label>
     <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <div class="field md:col-span-2">
     <label class="flex cursor-pointer items-start gap-3 !font-normal" for="f-consent">
       <input id="f-consent" name="Checkbox" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-white" />
-      <span class="text-xs leading-relaxed text-neutral-300 md:text-sm">Я даю согласие на обработку персональных данных и принимаю <a href="#privacy" class="border-b border-neutral-400 text-neutral-100 hover:border-white" data-open-privacy>Политику обработки персональных данных</a></span>
+      <span class="text-xs leading-relaxed text-neutral-300 md:text-sm">{en ? "I consent to the processing of my personal data and accept the " : "Я даю согласие на обработку персональных данных и принимаю "}<a href="#privacy" class="border-b border-neutral-400 text-neutral-100 hover:border-white" data-open-privacy>{en ? "Privacy Policy" : "Политику обработки персональных данных"}</a></span>
     </label>
     <p class="err" data-err-for="f-consent"></p>
   </div>
   <div class="md:col-span-2 flex flex-col items-center gap-2 pt-1">
     <button type="submit" class="btn btn-primary w-full md:w-auto md:!px-14">{submitLabel}</button>
     <p id="form-status" class="text-center text-sm text-neutral-300" role="status" aria-live="polite"></p>
-    <noscript><p class="text-center text-sm text-neutral-300">Для отправки формы включите JavaScript или напишите на <a class="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p></noscript>
+    <noscript><p class="text-center text-sm text-neutral-300">{en ? "To submit the form, enable JavaScript or write to " : "Для отправки формы включите JavaScript или напишите на "}<a class="underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p></noscript>
   </div>
 </form>
 
@@ -58,6 +59,7 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = t
   const form = document.getElementById('booking-form') as HTMLFormElement | null;
   if (form) {
     const status = document.getElementById('form-status')!;
+    const en = document.documentElement.lang === 'en';
     const dateInput = form.querySelector<HTMLInputElement>('#f-date')!;
 
     // mask DD-MM-YYYY
@@ -88,10 +90,10 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = t
       const contact = form.querySelector<HTMLInputElement>('#f-contact')!;
       const consent = form.querySelector<HTMLInputElement>('#f-consent')!;
       setErr('f-name', ''); setErr('f-contact', ''); setErr('f-date', ''); setErr('f-consent', '');
-      if (!name.value.trim()) { setErr('f-name', 'Укажите ваше имя'); ok = false; }
-      if (!contact.value.trim()) { setErr('f-contact', 'Укажите Telegram или WhatsApp для связи'); ok = false; }
-      if (!validDate(dateInput.value.trim())) { setErr('f-date', 'Укажите дату в формате ДД-ММ-ГГГГ'); ok = false; }
-      if (!consent.checked) { setErr('f-consent', 'Нужно согласие на обработку персональных данных'); ok = false; }
+      if (!name.value.trim()) { setErr('f-name', (en ? "Please enter your name" : 'Укажите ваше имя')); ok = false; }
+      if (!contact.value.trim()) { setErr('f-contact', (en ? "Please enter your Telegram or WhatsApp contact" : 'Укажите Telegram или WhatsApp для связи')); ok = false; }
+      if (!validDate(dateInput.value.trim())) { setErr('f-date', (en ? "Please enter the date as DD-MM-YYYY" : 'Укажите дату в формате ДД-ММ-ГГГГ')); ok = false; }
+      if (!consent.checked) { setErr('f-consent', (en ? "Please consent to the processing of your personal data" : 'Нужно согласие на обработку персональных данных')); ok = false; }
       return ok;
     };
 
@@ -121,16 +123,16 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = t
         // Fallback: no webhook configured yet -> open e-mail client with the filled request.
         const lines = Object.entries(payload)
           .filter(([k]) => !['brand', 'page', 'submitted_at'].includes(k))
-          .map(([k, v]) => `${k === 'Checkbox' ? 'Согласие на обработку ПДн' : k}: ${v}`);
+          .map(([k, v]) => `${k === 'Checkbox' ? (en ? "Consent to personal data processing" : 'Согласие на обработку ПДн') : k}: ${v}`);
         const subject = encodeURIComponent(`Booking ${payload.brand}: ${payload['Название мероприятия'] || payload['Дата мероприятия']}`);
         const body = encodeURIComponent(lines.join('\n'));
-        status.innerHTML = `Онлайн-отправка ещё не подключена. Мы открыли письмо на <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a> — отправьте его, и заявка дойдёт до менеджмента.`;
+        status.innerHTML = en ? `Online submission is not available yet. We have opened an email to <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a> — send it to reach our management.` :  `Онлайн-отправка ещё не подключена. Мы открыли письмо на <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a> — отправьте его, и заявка дойдёт до менеджмента.`;
         window.location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
         return;
       }
 
       btn.disabled = true;
-      status.textContent = 'Отправляем заявку…';
+      status.textContent = (en ? "Sending your inquiry\u2026" : 'Отправляем заявку…');
       try {
         const ctrl = new AbortController();
         const t = setTimeout(() => ctrl.abort(), 15000);
@@ -145,7 +147,7 @@ const { endpoint = '', thanksPath = '/thanks', fallbackEmail, brand, showFee = t
         window.location.href = thanks;
       } catch (err) {
         btn.disabled = false;
-        status.innerHTML = `Не удалось отправить заявку. Попробуйте ещё раз или напишите на <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a>.`;
+        status.innerHTML = en ? `Could not send your inquiry. Please try again or write to <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a>.` :  `Не удалось отправить заявку. Попробуйте ещё раз или напишите на <a class="underline" href="mailto:${form.dataset.email}">${form.dataset.email}</a>.`;
       }
     });
   }

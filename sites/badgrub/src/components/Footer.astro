@@ -1,28 +1,44 @@
 ---
 import { SOCIALS, BOOKING_EMAIL } from '../site';
-interface Props { hideBooking?: boolean; }
-const { hideBooking = false } = Astro.props;
+interface Props { hideBooking?: boolean; lang?: 'ru' | 'en'; }
+const { hideBooking = false, lang = 'ru' } = Astro.props;
+const en = lang === 'en';
 const year = new Date().getFullYear();
+const home = en ? '/en/' : '/';
+const booking = en ? '/en/booking/' : '/booking-ru';
+const current = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+const pairs: Record<string, [string, string]> = {
+  '/': ['/', '/en/'],
+  '/en': ['/', '/en/'],
+  '/booking-ru': ['/booking-ru/', '/en/booking/'],
+  '/en/booking': ['/booking-ru/', '/en/booking/'],
+  '/epk': ['/epk/', '/en/epk/'],
+  '/en/epk': ['/epk/', '/en/epk/'],
+  '/thanks': ['/thanks/', '/en/thanks/'],
+  '/en/thanks': ['/thanks/', '/en/thanks/'],
+};
+const [ruHref, enHref] = pairs[current] ?? ['/', '/en/'];
+const socials = en ? SOCIALS.map((s) => s.label === 'Яндекс Музыка' ? { ...s, label: 'Yandex Music' } : s) : SOCIALS;
 ---
 <footer class="border-t border-white/10 bg-[#050506]">
   <div class="container-x grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_1fr] md:py-12">
     <div>
-      <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center transition-opacity hover:opacity-85">
+      <a href={home} aria-label={en ? 'Badgrub — home' : 'Badgrub — на главную'} class="inline-flex items-center transition-opacity hover:opacity-85">
         <img src="/media/badgrub-logo-web.webp" alt="Badgrub" width="640" height="637" class="h-14 w-auto object-contain" loading="lazy" decoding="async" />
       </a>
-      {!hideBooking && <p class="mt-3 text-sm text-neutral-400">Букинг: <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={`mailto:${BOOKING_EMAIL}`}>{BOOKING_EMAIL}</a></p>}
+      {!hideBooking && <p class="mt-3 text-sm text-neutral-400">{en ? 'Booking:' : 'Букинг:'} <a class="text-neutral-200 underline underline-offset-4 hover:text-white" href={'mailto:' + BOOKING_EMAIL}>{BOOKING_EMAIL}</a></p>}
     </div>
-    <nav aria-label="Разделы сайта">
-      <p class="eyebrow mb-3">Разделы</p>
+    <nav aria-label={en ? 'Site sections' : 'Разделы сайта'}>
+      <p class="eyebrow mb-3">{en ? 'Sections' : 'Разделы'}</p>
       <ul class="space-y-2 text-sm text-neutral-300">
-        <li><a class="hover:text-white hover:underline" href="/#shows">Афиша</a></li>
-        <li><a class="hover:text-white hover:underline" href="/#releases">Релизы</a></li>
-        {!hideBooking && <li><a class="hover:text-white hover:underline" href="/booking-ru">Букинг</a></li>}
-        <li><a class="hover:text-white hover:underline" href="/booking-ru#privacy">Персональные данные</a></li>
+        <li><a class="hover:text-white hover:underline" href={home + '#shows'}>{en ? 'Shows' : 'Афиша'}</a></li>
+        <li><a class="hover:text-white hover:underline" href={home + '#releases'}>{en ? 'Releases' : 'Релизы'}</a></li>
+        {!hideBooking && <li><a class="hover:text-white hover:underline" href={booking}>{en ? 'Booking' : 'Букинг'}</a></li>}
+        <li><a class="hover:text-white hover:underline" href={booking + '#privacy'}>{en ? 'Privacy Policy' : 'Персональные данные'}</a></li>
       </ul>
     </nav>
-    <nav aria-label="Социальные сети" class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-neutral-300 md:justify-end">
-      {SOCIALS.map((s, i) => (
+    <nav aria-label={en ? 'Social media' : 'Социальные сети'} class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-neutral-300 md:justify-end">
+      {socials.map((s, i) => (
         <>
           {i > 0 && <span aria-hidden="true" class="text-neutral-600">·</span>}
           <a class="hover:text-white hover:underline" href={s.href} target="_blank" rel="noopener">{s.label}</a>
@@ -30,5 +46,29 @@ const year = new Date().getFullYear();
       ))}
     </nav>
   </div>
-  <div class="border-t border-white/10"><div class="container-x py-4 text-xs text-neutral-500">© {year} Badgrub</div></div>
+  <div class="border-t border-white/10">
+    <div class="container-x flex items-center justify-between gap-4 py-4 text-xs text-neutral-500">
+      <span>© {year} Badgrub</span>
+      <nav aria-label={en ? 'Language' : 'Язык'} class="flex items-center gap-2 tracking-[0.12em]">
+        <a href={ruHref} hreflang="ru" lang="ru" data-lang-switch="ru" aria-current={!en ? 'true' : undefined} class:list={['transition-colors hover:text-white', !en ? 'font-semibold text-white' : 'text-neutral-400']}>RU</a>
+        <span aria-hidden="true" class="text-neutral-600">/</span>
+        <a href={enHref} hreflang="en" lang="en" data-lang-switch="en" aria-current={en ? 'true' : undefined} class:list={['transition-colors hover:text-white', en ? 'font-semibold text-white' : 'text-neutral-400']}>EN</a>
+      </nav>
+    </div>
+  </div>
 </footer>
+
+<script is:inline>
+  document.querySelectorAll('[data-lang-switch]').forEach(function (link) {
+    function save() {
+      var lang = link.getAttribute('data-lang-switch');
+      try { localStorage.setItem('badgrub_lang', lang); } catch (e) {}
+    }
+    link.addEventListener('click', function () {
+      save();
+      var target = link.getAttribute('href').split('#')[0];
+      link.setAttribute('href', target + window.location.hash);
+    });
+    link.addEventListener('auxclick', save);
+  });
+</script>

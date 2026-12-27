@@ -1,12 +1,15 @@
 ---
 // Минималистичная шапка без лишнего меню (решение Дениса 27.12.2026): логотип-ссылка на главную + кнопка Booking.
+interface Props { lang?: 'ru' | 'en'; }
+const { lang = 'ru' } = Astro.props;
+const en = lang === 'en';
 ---
 <header class="sticky top-0 z-40 border-b border-white/10 bg-[#060607]/85 backdrop-blur-md">
   <div class="container-x flex h-14 items-center justify-between gap-4 md:h-16">
-    <a href="/" aria-label="Badgrub — на главную" class="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-85">
+    <a href={en ? "/en/" : "/"} aria-label={en ? "Badgrub — home" : "Badgrub — на главную"} class="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-85">
       <img src="/epk/logos/badgrub-emblem-white.png" alt="" width="36" height="38" class="h-8 w-auto md:h-9" />
       <span class="text-sm font-extrabold uppercase tracking-[0.16em] md:text-base">Badgrub</span>
     </a>
-    <a href="/booking-ru" class="btn btn-primary !min-h-9 !px-5 !text-xs">Booking</a>
+    <a href={en ? "/en/booking/" : "/booking-ru"} class="btn btn-primary !min-h-9 !px-5 !text-xs">Booking</a>
   </div>
 </header>

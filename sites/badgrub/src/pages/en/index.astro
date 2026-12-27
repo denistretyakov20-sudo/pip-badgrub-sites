@@ -1,0 +1,256 @@
+---
+import Base from '../../../../../shared/components/Base.astro';
+import ReleasesCarousel from '../../../../../shared/components/ReleasesCarousel.astro';
+import Shows from '../../../../../shared/components/Shows.astro';
+import SocialIcons from '../../../../../shared/components/SocialIcons.astro';
+import Footer from '../../components/Footer.astro';
+import showsData from '../../data/badgrub-shows.json';
+import releasesData from '../../data/badgrub-releases.json';
+import epk from '../../data/epk.json';
+import { SITE_URL, SITE_NAME, SOCIALS } from '../../site';
+
+const today = new Date().toISOString().slice(0, 10);
+const shows = showsData.shows.filter((s) => s.date >= today);
+const galleryPhotos = epk.photos.slice(1);
+const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'BADGRUB', url: 'https://badgrub.ru/en/', description: 'The official website of the music project BADGRUB: releases, upcoming shows, biography, photos, and booking.', genre: ['Hard Techno', 'Breakbeat', 'Electronic'], image: `${SITE_URL}/og.jpg`, sameAs: SOCIALS.map((s) => s.href) };
+
+---
+<Base
+  title="BADGRUB — Official Website of the Music Project"
+  description="The official website of the music project BADGRUB: releases, upcoming shows, biography, photos, and booking."
+  path="/en/"
+  lang="en"
+  alternates={{ ru: 'https://badgrub.ru/', en: 'https://badgrub.ru/en/' }}
+  ogTitle="BADGRUB"
+  ogDescription="Upcoming shows, latest releases, promo photos, and booking."
+  ogSiteName="badgrub.ru"
+  siteUrl={SITE_URL}
+  siteName={SITE_NAME}
+  theme="badgrub"
+  jsonLd={jsonLd}
+  ogImage="/media/og-logo.png"
+  twitterCard="summary"
+>
+  <!-- HERO: < lg 1) Лого и подпись -> 2) Фото -> 3) Соцсети; lg+ — две равные колонки, слева единый отцентрированный блок -->
+  <section id="hero" class="relative overflow-hidden">
+    <div class="container-x grid grid-cols-1 items-center gap-y-6 pb-10 pt-5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-0 lg:py-12">
+      <h1 class="sr-only">BADGRUB</h1>
+      <div class="hero-copy contents lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-7 lg:text-center">
+        <div class="order-1 flex flex-col items-center gap-4 text-center lg:gap-6">
+          <img
+            src="/epk/logos/badgrub-emblem-white-web.webp"
+            alt="BADGRUB"
+            width="766"
+            height="800"
+            fetchpriority="high"
+            class="h-auto w-[130px] object-contain sm:w-[150px] lg:w-[230px]"
+          />
+          <div class="flex max-w-[400px] flex-col items-center gap-2 text-center">
+            <p class="text-[15px] font-medium leading-snug text-white/85 lg:text-[16px]">New Russian rave.</p>
+            <p class="text-[14px] font-normal leading-relaxed text-white/70 [text-wrap:balance] lg:text-[15px]">Crafting their own signature style and sound, BADGRUB wrap pure fun and euphoria into massive sound.</p>
+          </div>
+        </div>
+        <div class="order-3 flex justify-center lg:order-2">
+          <SocialIcons lang="en" items={SOCIALS.map((s) => s.label === "Яндекс Музыка" ? { ...s, label: "Yandex Music" } : s)} size="lg" class="justify-center gap-3 max-[359px]:gap-2" />
+        </div>
+      </div>
+      <div class="hero-photo order-2 flex justify-center lg:col-start-2 lg:row-start-1">
+        <div class="relative mx-auto aspect-[3/4] max-h-[390px] w-full max-w-[292px] overflow-hidden rounded-2xl border border-white/10 lg:max-h-none lg:max-w-[420px]">
+          <picture class="absolute inset-0 block h-full w-full">
+            <source srcset="/media/hero.webp" type="image/webp" />
+            <img
+              src="/media/hero.jpg"
+              alt="Badgrub — press photo"
+              width="1200"
+              height="1600"
+              class="h-full w-full object-cover object-[50%_22%]"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ReleasesCarousel releases={releasesData.releases} lang="en" />
+
+  <Shows shows={shows} bookingHref="/en/booking/" showBookingLink={false} lang="en" />
+
+  <!-- CTA сразу после Афиши -->
+  <section class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#141418] to-[#0a0a0c] px-6 py-8 md:px-10 md:py-11">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+          <h2 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-white md:text-4xl">Book BADGRUB for Your Event</h2>
+          <a href="/en/booking/" class="btn btn-primary shrink-0 self-start md:self-center">Send Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ПРОЕКТЕ -->
+  <section id="about" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10 lg:gap-14">
+        <div class="md:col-span-5">
+          <div class="mx-auto aspect-[914/1280] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/10 md:mx-0 md:max-w-[420px]">
+            <img
+              src="/media/about.webp"
+              alt="BADGRUB"
+              width="914"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+        </div>
+        <div class="space-y-4 text-[15px] leading-relaxed text-neutral-300 [text-wrap:pretty] md:col-span-7 md:text-base">
+          <p>
+            BADGRUB is a music project that made a big splash in its very first year. Their remix of Akula's iconic hit “Slezy na moroze” (“Tears in the Frost”) topped the VK Music and Yandex Music charts, becoming one of the standout releases of the new wave. The track stayed in the charts for four months and has amassed over 100 million streams across streaming platforms.
+          </p>
+          <p>
+            In December 2025, BADGRUB released a hard techno version of “Katyusha”, which quickly broke out of the local scene, entered European charts, caught the attention of German media, and won over millions of listeners around the world.
+          </p>
+          <p>
+            BADGRUB reimagine familiar music through the lens of today's electronic scene, combining nostalgic hits with the energy of rave culture. In their sets, recognizable pop melodies meet breakbeat, hard techno, and other contemporary electronic genres. This approach turns every performance into a full-scale dance show, bringing together the cultural touchstones of several generations and a powerful club sound.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФОТО-ГАЛЕРЕЯ С ПЛАВНЫМ ЛАЙТБОКСОМ -->
+  <section id="photos" class="border-t border-white/10">
+    <div class="container-x py-12 md:py-16">
+      <div class="mb-6 md:mb-8">
+        <p class="eyebrow mb-2">Gallery</p>
+        <h2 class="h-section">Photos</h2>
+      </div>
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {galleryPhotos.map((p, idx) => (
+          <li class="overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
+            <button
+              type="button"
+              data-bg-lightbox
+              data-src={p.large}
+              data-fallback={p.large_jpg}
+              data-alt={`Badgrub — promo photo ${idx + 1}`}
+              class="group block w-full cursor-zoom-in overflow-hidden border-0 bg-transparent p-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              aria-label={`Open photo ${idx + 1} of ${galleryPhotos.length}`}
+            >
+              <picture>
+                <source srcset={p.thumb} type="image/webp" />
+                <img
+                  src={p.thumb_jpg}
+                  alt={`Badgrub — promo photo ${idx + 1}`}
+                  width="480"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[3/4] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </picture>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div
+    id="bg-lightbox"
+    class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/94 p-4 opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] md:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Photo viewer"
+  >
+    <span id="bg-lb-counter" class="tabular-nums fixed left-4 top-4 z-20 rounded-full border border-white/15 bg-black/70 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-300 md:left-6 md:top-6"></span>
+    <button
+      type="button"
+      id="bg-lb-close"
+      class="fixed right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-lg text-white transition hover:border-white hover:bg-white/15 md:right-6 md:top-6"
+      aria-label="Close"
+    >✕</button>
+    <button
+      type="button"
+      id="bg-lb-prev"
+      class="fixed left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-2xl text-white transition hover:border-white hover:bg-white/15 md:left-6"
+      aria-label="Previous photo"
+    >‹</button>
+    <img
+      id="bg-lb-img"
+      src=""
+      alt=""
+      class="h-auto max-h-[85vh] w-auto max-w-[90vw] scale-95 rounded-lg object-contain opacity-0 shadow-2xl transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+    />
+    <button
+      type="button"
+      id="bg-lb-next"
+      class="fixed right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/70 text-2xl text-white transition hover:border-white hover:bg-white/15 md:right-6"
+      aria-label="Next photo"
+    >›</button>
+  </div>
+
+  <script>
+    const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-bg-lightbox]'));
+    const lb = document.getElementById('bg-lightbox');
+    const img = document.getElementById('bg-lb-img') as HTMLImageElement | null;
+    const counter = document.getElementById('bg-lb-counter');
+    if (lb && img && counter && triggers.length) {
+      let idx = 0;
+      let isOpen = false;
+      const showPhoto = (i: number) => {
+        idx = (i + triggers.length) % triggers.length;
+        const btn = triggers[idx];
+        const primary = btn.dataset.src || '';
+        const fallback = btn.dataset.fallback || '';
+        img.onerror = () => {
+          if (fallback && img.src !== fallback) {
+            img.onerror = null;
+            img.src = fallback;
+          }
+        };
+        img.src = primary;
+        img.alt = btn.dataset.alt || '';
+        counter.textContent = `${idx + 1} / ${triggers.length}`;
+      };
+      const open = (i: number) => {
+        showPhoto(i);
+        lb.classList.remove('opacity-0', 'pointer-events-none');
+        lb.classList.add('opacity-100', 'pointer-events-auto');
+        lb.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          img.classList.remove('scale-95', 'opacity-0');
+          img.classList.add('scale-100', 'opacity-100');
+        });
+        document.body.style.overflow = 'hidden';
+        isOpen = true;
+      };
+      const close = () => {
+        lb.classList.remove('opacity-100', 'pointer-events-auto');
+        lb.classList.add('opacity-0', 'pointer-events-none');
+        lb.setAttribute('aria-hidden', 'true');
+        img.classList.remove('scale-100', 'opacity-100');
+        img.classList.add('scale-95', 'opacity-0');
+        document.body.style.overflow = '';
+        isOpen = false;
+      };
+      triggers.forEach((btn, i) => btn.addEventListener('click', () => open(i)));
+      document.getElementById('bg-lb-close')?.addEventListener('click', close);
+      document.getElementById('bg-lb-prev')?.addEventListener('click', () => showPhoto(idx - 1));
+      document.getElementById('bg-lb-next')?.addEventListener('click', () => showPhoto(idx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!isOpen) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') showPhoto(idx - 1);
+        if (e.key === 'ArrowRight') showPhoto(idx + 1);
+      });
+    }
+  </script>
+
+  <Footer slot="footer" lang="en" />
+</Base>

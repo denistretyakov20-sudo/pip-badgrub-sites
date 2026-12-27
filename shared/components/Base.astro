@@ -18,11 +18,14 @@ interface Props {
   metrikaId?: string;
   theme?: 'pip' | 'badgrub';
   jsonLd?: Record<string, unknown> | null;
+  lang?: 'ru' | 'en';
+  alternates?: { ru: string; en: string };
 }
 const {
   title, description, path, siteUrl, siteName,
   ogImage, noindex = false, metrikaId, theme = 'pip', jsonLd = null,
   ogTitle, ogDescription, ogSiteName, twitterCard, ogImageWidth, ogImageHeight,
+  lang = 'ru', alternates,
 } = Astro.props;
 const isBg = theme === 'badgrub';
 const ogImageSrc = ogImage ?? (isBg ? '/media/og-logo.png' : '/og.jpg');
@@ -36,17 +39,25 @@ const canonical = path === '/' ? (theme === 'badgrub' ? 'https://badgrub.ru/' : 
 const ogAbs = ogImageSrc.startsWith('http') ? ogImageSrc : `${siteUrl}${ogImageSrc}`;
 ---
 <!doctype html>
-<html lang="ru" data-theme={theme}>
+<html lang={lang} data-theme={theme}>
   <head>
     <meta charset="utf-8" />
+    <slot name="head" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content={theme === 'badgrub' ? 'noindex, nofollow' : 'noindex, follow'} /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="ru" href={alternates.ru} />
+        <link rel="alternate" hreflang="en" href={alternates.en} />
+        <link rel="alternate" hreflang="x-default" href={alternates.ru} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     {ogSiteNameOut !== null && <meta property="og:site_name" content={ogSiteNameOut} />}
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ru_RU'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={ogTitleOut} />
     <meta property="og:description" content={ogDescOut} />
@@ -78,7 +89,7 @@ const ogAbs = ogImageSrc.startsWith('http') ? ogImageSrc : `${siteUrl}${ogImageS
     )}
   </head>
   <body class="min-h-screen flex flex-col">
-    <a class="skip" href="#main">Перейти к содержимому</a>
+    <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Перейти к содержимому'}</a>
     {metrikaId && (
       <noscript><div><img src={`https://mc.yandex.ru/watch/${metrikaId}`} style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     )}

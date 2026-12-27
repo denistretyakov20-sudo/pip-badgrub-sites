@@ -1,0 +1,20 @@
+---
+import Base from '../../../../../shared/components/Base.astro';
+import TopBar from '../../components/TopBar.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_URL, SITE_NAME, NAV } from '../../site';
+---
+<Base title="Thank you for your inquiry | Badgrub" description="Thank you for your BADGRUB booking inquiry." path="/en/thanks/" lang="en" ogSiteName="badgrub.ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub" noindex={true}>
+  <TopBar slot="header" lang="en" />
+  <section class="container-x flex min-h-[60vh] items-center justify-center py-16">
+    <div class="card w-full max-w-xl p-8 text-center md:p-14">
+      <h1 class="text-3xl font-extrabold uppercase tracking-tight md:text-4xl">Thank you for your inquiry!</h1>
+      <p class="mt-4 text-neutral-300">We have received your BADGRUB booking inquiry. Our management will be in touch soon.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="https://t.me/badgrubs" target="_blank" rel="noopener" class="btn btn-primary">Telegram</a>
+        <a href="/en/" class="btn btn-ghost">Back to home</a>
+      </div>
+    </div>
+  </section>
+  <Footer slot="footer" lang="en" />
+</Base>

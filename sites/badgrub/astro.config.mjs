@@ -11,6 +11,12 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
+      serialize(item) {
+        if (item.url === 'https://badgrub.ru/en' || item.url === 'https://badgrub.ru/en/booking') {
+          item.url += '/';
+        }
+        return item;
+      },
       filter: (page) => !/\/(epk|press|thanks)(\/|$)/.test(page) && !/\/404\/?$/.test(new URL(page).pathname),
     }),
   ],

@@ -1,11 +1,11 @@
 ---
 interface Social { label: string; href: string; icon: string }
-interface Props { items: Social[]; size?: 'md' | 'lg'; class?: string }
-const { items, size = 'md', class: cls = '' } = Astro.props;
+interface Props { items: Social[]; size?: 'md' | 'lg'; class?: string; lang?: 'ru' | 'en' }
+const { items, size = 'md', class: cls = '', lang = 'ru' } = Astro.props;
 const box = size === 'lg' ? 'h-12 w-12' : 'h-9 w-9';
 const img = size === 'lg' ? 'h-6 w-6' : 'h-[18px] w-[18px]';
 ---
-<ul class:list={['flex flex-wrap items-center gap-2', cls]} aria-label="Социальные сети и стриминги">
+<ul class:list={['flex flex-wrap items-center gap-2', cls]} aria-label={lang === "en" ? "Social media and streaming" : "Социальные сети и стриминги"}>
   {items.map((s) => (
     <li>
       <a href={s.href} target="_blank" rel="noopener" aria-label={s.label} title={s.label}

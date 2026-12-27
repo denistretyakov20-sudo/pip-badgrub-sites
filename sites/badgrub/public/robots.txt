@@ -4,5 +4,7 @@ Allow: /booking-ru
 Disallow: /epk
 Disallow: /press
 Disallow: /thanks
+Disallow: /en/epk
+Disallow: /en/thanks
 
 Sitemap: https://badgrub.ru/sitemap-index.xml

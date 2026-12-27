@@ -19,6 +19,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
   title="BADGRUB — официальный сайт музыкального проекта"
   description="Официальный сайт музыкального проекта BADGRUB: релизы, афиша ближайших выступлений, биография, фото и букинг."
   path="/"
+  alternates={{ ru: 'https://badgrub.ru/', en: 'https://badgrub.ru/en/' }}
   ogTitle="BADGRUB"
   ogDescription="Афиша ближайших выступлений, новые релизы, промо-фото и букинг."
   ogSiteName="badgrub.ru"
@@ -27,6 +28,9 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
   theme="badgrub"
   jsonLd={jsonLd}
 >
+<script is:inline slot="head">
+(function(){var s=null;try{s=localStorage.getItem('badgrub_lang');}catch(e){}if(s==='ru')return;if(s==='en'){window.location.replace('/en/'+window.location.hash);return;}if(/bot|crawl|spider|slurp|yandex|google|bing|duckduck|baidu|telegram|whatsapp|facebook|twitter|vkshare|preview|lighthouse/i.test(navigator.userAgent))return;var l=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];if(!Array.prototype.some.call(l,function(x){return String(x||'').toLowerCase().indexOf('ru')===0;})){window.location.replace('/en/'+window.location.hash);}})();
+</script>
   <!-- HERO: < lg 1) Лого и подпись -> 2) Фото -> 3) Соцсети; lg+ — две равные колонки, слева единый отцентрированный блок -->
   <section id="hero" class="relative overflow-hidden">
     <div class="container-x grid grid-cols-1 items-center gap-y-6 pb-10 pt-5 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-0 lg:py-12">

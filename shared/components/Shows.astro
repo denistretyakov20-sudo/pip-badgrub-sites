@@ -1,21 +1,50 @@
 ---
 interface Show { date: string; date_display: string; title: string; city: string; country?: string; status: string; ticket_url?: string; venue?: string }
-interface Props { shows: Show[]; bookingHref: string; generatedAt?: string; showBookingLink?: boolean; emptyText?: string }
-const { shows, bookingHref, showBookingLink = true, emptyText } = Astro.props;
-const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+interface Props { shows: Show[]; bookingHref: string; generatedAt?: string; showBookingLink?: boolean; emptyText?: string; lang?: 'ru' | 'en' }
+const { shows, bookingHref, showBookingLink = true, emptyText, lang = 'ru' } = Astro.props;
+const en = lang === 'en';
+const months = en
+  ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  : ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const placesEn: Record<string, string> = {
+  'Москва': 'Moscow', 'Санкт-Петербург': 'Saint Petersburg', 'СПб': 'Saint Petersburg',
+  'Минск': 'Minsk', 'Казань': 'Kazan', 'Екатеринбург': 'Yekaterinburg', 'Новосибирск': 'Novosibirsk',
+  'Нижний Новгород': 'Nizhny Novgorod', 'Самара': 'Samara', 'Краснодар': 'Krasnodar', 'Сочи': 'Sochi',
+  'Ростов-на-Дону': 'Rostov-on-Don', 'Уфа': 'Ufa', 'Пермь': 'Perm', 'Воронеж': 'Voronezh',
+  'Тюмень': 'Tyumen', 'Челябинск': 'Chelyabinsk', 'Томск': 'Tomsk', 'Калининград': 'Kaliningrad',
+  'Ереван': 'Yerevan', 'Тбилиси': 'Tbilisi', 'Алматы': 'Almaty', 'Астана': 'Astana', 'Батуми': 'Batumi',
+  'Дубай': 'Dubai', 'Стамбул': 'Istanbul', 'Берлин': 'Berlin', 'Лондон': 'London', 'Париж': 'Paris',
+  'Россия': 'Russia', 'Беларусь': 'Belarus', 'Казахстан': 'Kazakhstan', 'Армения': 'Armenia',
+  'Грузия': 'Georgia', 'Турция': 'Turkey', 'ОАЭ': 'UAE', 'Германия': 'Germany',
+  'ДК «Альфа Кристалл»': 'DK Alpha Crystal',
+};
+const translit: Record<string, string> = {
+  а:'a', б:'b', в:'v', г:'g', д:'d', е:'e', ё:'e', ж:'zh', з:'z', и:'i', й:'y', к:'k', л:'l', м:'m',
+  н:'n', о:'o', п:'p', р:'r', с:'s', т:'t', у:'u', ф:'f', х:'kh', ц:'ts', ч:'ch', ш:'sh', щ:'shch',
+  ъ:'', ы:'y', ь:'', э:'e', ю:'yu', я:'ya',
+};
+const loc = (v?: string): string | undefined => {
+  if (!en || !v) return v;
+  if (placesEn[v]) return placesEn[v];
+  return v.replace(/«([^»]*)»/g, '"$1"').replace(/[А-Яа-яЁё]/g, (ch) => {
+    const lower = ch.toLowerCase();
+    const out = translit[lower] ?? ch;
+    return ch === lower ? out : out.charAt(0).toUpperCase() + out.slice(1);
+  });
+};
 const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return { y, m: months[m - 1], d: String(d).padStart(2, '0') }; };
 ---
 <section id="shows" class="border-t border-white/10" aria-labelledby="shows-title">
   <div class="container-x py-12 md:py-16">
     <div class="mb-6 flex items-end justify-between gap-4 md:mb-8">
       <div>
-        <p class="eyebrow mb-2">Афиша</p>
-        <h2 id="shows-title" class="h-section">Ближайшие выступления</h2>
+        <p class="eyebrow mb-2">{en ? "Live" : "Афиша"}</p>
+        <h2 id="shows-title" class="h-section">{en ? "Upcoming Shows" : "Ближайшие выступления"}</h2>
       </div>
-      {showBookingLink && <a href={bookingHref} class="hidden text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400 underline-offset-4 hover:text-white hover:underline md:inline">Букинг →</a>}
+      {showBookingLink && <a href={bookingHref} class="hidden text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400 underline-offset-4 hover:text-white hover:underline md:inline">{en ? "Booking →" : "Букинг →"}</a>}
     </div>
     {shows.length === 0 ? (
-      <div class="card p-6 text-sm text-neutral-300">{emptyText ? emptyText : <>Новые даты скоро появятся. Следите за анонсами или <a class="underline" href={bookingHref}>отправьте заявку на букинг</a>.</>}</div>
+      <div class="card p-6 text-sm text-neutral-300">{emptyText ? emptyText : <>{en ? <>New dates coming soon. Stay tuned for announcements or <a class="underline" href={bookingHref}>send a booking inquiry</a>.</> : <>Новые даты скоро появятся. Следите за анонсами или <a class="underline" href={bookingHref}>отправьте заявку на букинг</a>.</>}</>}</div>
     ) : (
       <ul class="divide-y divide-white/10 border-t border-white/10">
         {shows.map((s) => { const p = parts(s.date); return (
@@ -25,12 +54,12 @@ const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); r
               <span class="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-400">{p.m} {p.y}</span>
             </time>
             <div class="min-w-0">
-              <p class="text-base font-bold leading-snug tracking-tight text-white md:text-lg">{s.title}</p>
-              <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [s.city, s.venue].filter(Boolean).join(' · ') : [s.city, s.country].filter(Boolean).join(', ')}</p>
+              <p class="text-base font-bold leading-snug tracking-tight text-white md:text-lg">{loc(s.title)}</p>
+              <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [loc(s.city), loc(s.venue)].filter(Boolean).join(' · ') : [loc(s.city), loc(s.country)].filter(Boolean).join(', ')}</p>
             </div>
             <div class="col-span-2 md:col-span-1 md:justify-self-end">
               {s.ticket_url ? (
-                <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">Купить билеты</a>
+                <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">{en ? "Tickets" : "Купить билеты"}</a>
               ) : (
                 <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>
               )}

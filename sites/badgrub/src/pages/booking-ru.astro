@@ -7,7 +7,7 @@ import { SITE_URL, SITE_NAME, BOOKING_EMAIL, TELEGRAM_MANAGER } from '../site';
 // Публичный адрес обработчика формы (Cloudflare Worker pip-booking); .env может переопределить.
 const endpoint = import.meta.env.PUBLIC_BOOKING_ENDPOINT || 'https://pip-booking.ebaka-relay.workers.dev';
 ---
-<Base title="Позвать Badgrub на мероприятие" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
+<Base title="Позвать Badgrub на мероприятие" description="Букинг Badgrub: оставьте заявку на выступление — имя, контакт, дата и детали мероприятия." path="/booking-ru" alternates={{ ru: 'https://badgrub.ru/booking-ru/', en: 'https://badgrub.ru/en/booking/' }} siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub">
   <div class="container-x pt-6 md:pt-8">
     <a href="/" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400 transition-colors hover:text-white">
       <span aria-hidden="true">←</span> На главную
