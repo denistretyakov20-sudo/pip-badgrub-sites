@@ -76,8 +76,6 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
 
   <ReleasesCarousel releases={releasesData.releases} lang="en" />
 
-  <Merch lang="en" />
-
   <Shows shows={shows} bookingHref="/en/booking/" showBookingLink={false} lang="en" />
 
   <!-- CTA сразу после Афиши -->
@@ -91,6 +89,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
       </div>
     </div>
   </section>
+
+  <Merch lang="en" />
 
   <!-- О ПРОЕКТЕ -->
   <section id="about" class="border-t border-white/10">
