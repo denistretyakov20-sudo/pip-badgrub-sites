@@ -1,0 +1,165 @@
+---
+// Блок «Мерч»: та же карусель, что у релизов (releases-track / releases-card / rel-nav):
+// ~2.55 карточки на мобильном, 3 на планшете, 4 на десктопе, prev/next, scroll-snap, drag мышью.
+// Данные и фото — из магазина shop.discoklub.com (фото лежат локально в /media/merch/, CSP 'self').
+interface Props { lang?: 'ru' | 'en'; id?: string }
+const { lang = 'ru', id = 'merch' } = Astro.props;
+const en = lang === 'en';
+const trackId = `${id}-track`;
+const items = [
+  {
+    ru: "Футболка BADGRUB 'БЕС' молочная",
+    en: "BADGRUB Bes T-Shirt — Cream",
+    price: "4\u00a0990\u00a0₽",
+    img: "/media/merch/badgrub-bes-tshirt-cream.webp",
+    url: "https://shop.discoklub.com/product/futbolka-badgrub-molochnaya",
+  },
+  {
+    ru: "Футболка BADGRUB 'БЕС' черная",
+    en: "BADGRUB Bes T-Shirt — Black",
+    price: "4\u00a0990\u00a0₽",
+    img: "/media/merch/badgrub-bes-tshirt-black.webp",
+    url: "https://shop.discoklub.com/product/futbolka-badgrub-bes-chernaya",
+  },
+  {
+    ru: "Футболка BADGRUB 'БЕС' серая с эффектом варки",
+    en: "BADGRUB Bes T-Shirt — Grey, Acid Wash",
+    price: "6\u00a0990\u00a0₽",
+    img: "/media/merch/badgrub-bes-tshirt-grey.webp",
+    url: "https://shop.discoklub.com/product/futbolka-badgrub-bes-seraya",
+  },
+  {
+    ru: "Худи BADGRUB 'БЕС' черная с эффектом варки",
+    en: "BADGRUB Bes Hoodie — Black, Acid Wash",
+    price: "12\u00a0990\u00a0₽",
+    img: "/media/merch/badgrub-bes-hoodie-black.webp",
+    url: "https://shop.discoklub.com/product/hudi-badgrub-bes-chernaya",
+  },
+];
+---
+<section id={id} class="border-t border-white/10" data-merch>
+  <div class="container-x py-12 md:py-16">
+    <div class="mb-6 flex items-end justify-between gap-4 md:mb-8">
+      <div>
+        <p class="eyebrow mb-2">{en ? "Shop" : "Магазин"}</p>
+        <h2 class="h-section">{en ? "Merch" : "Мерч"}</h2>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="rel-nav" data-merch-prev aria-label={en ? "Previous merch" : "Предыдущий мерч"} aria-controls={trackId}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+        <button type="button" class="rel-nav" data-merch-next aria-label={en ? "Next merch" : "Следующий мерч"} aria-controls={trackId}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+      </div>
+    </div>
+    <ul id={trackId} class="releases-track merch-track" tabindex="0" aria-label={en ? "Merch, scroll right" : "Мерч, прокрутка вправо"}>
+      {items.map((m) => {
+        const name = en ? m.en : m.ru;
+        return (
+          <li class="card merch-card group flex flex-col overflow-hidden">
+            <a href={m.url} target="_blank" rel="noopener noreferrer" class="merch-photo block overflow-hidden" tabindex="-1" aria-hidden="true">
+              <img src={m.img} alt={name} width="800" height="800" loading="lazy" decoding="async" class="aspect-square w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+            </a>
+            <div class="flex flex-1 flex-col p-3 md:p-4">
+              <p class="text-xs font-extrabold uppercase leading-snug tracking-tight text-white md:text-sm">{name}</p>
+              <p class="merch-price mt-1.5 text-sm font-bold text-white md:text-base">{m.price}</p>
+              <div class="mt-auto pt-3">
+                <a href={m.url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost merch-buy w-full" aria-label={(en ? `Buy: ${name}` : `Купить: ${name}`)}>{en ? "Buy" : "Купить"}</a>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Размеры как у карточек релизов (.releases-card), но свой класс — чтобы не смешивать с релизами */
+  .merch-card {
+    flex: 0 0 calc((100% - 20px) / 2.55);
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .merch-card { flex-basis: calc((100% - 32px) / 3); }
+  }
+  @media (min-width: 1024px) {
+    .merch-card { flex-basis: calc((100% - 54px) / 4); }
+  }
+  .merch-photo { background: #fff; }
+  .merch-price { font-variant-numeric: tabular-nums; }
+  .merch-buy { min-height: 40px; padding: 0 14px; font-size: 13px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-merch]').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('.releases-track');
+    const prev = section.querySelector<HTMLButtonElement>('[data-merch-prev]');
+    const next = section.querySelector<HTMLButtonElement>('[data-merch-next]');
+    if (!track) return;
+    if (prev && next) {
+      const step = () => {
+        const card = track.querySelector<HTMLElement>('.merch-card');
+        const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
+        return card ? (card.offsetWidth + gap) * 2 : track.clientWidth * 0.8;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        const fits = max <= 0;
+        prev.disabled = fits || track.scrollLeft <= 2;
+        next.disabled = fits || track.scrollLeft >= max;
+        // если все карточки помещаются (десктоп) — стрелки не нужны
+        const nav = prev.parentElement;
+        if (nav) nav.style.visibility = fits ? 'hidden' : '';
+      };
+      prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    // Drag-to-scroll мышью на десктопе. Тач остаётся нативным свайпом.
+    let down = false, moved = false, startX = 0, startLeft = 0, pid = -1;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; pid = e.pointerId;
+      startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!down || e.pointerId !== pid) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(pid); } catch {}
+      }
+      if (moved) { e.preventDefault(); track.scrollLeft = startLeft - dx; }
+    });
+    const end = (e: PointerEvent) => {
+      if (!down || (pid !== -1 && e.pointerId !== pid)) return;
+      down = false;
+      if (moved) {
+        track.classList.remove('is-dragging');
+        const swallow = (ev: Event) => { ev.stopPropagation(); ev.preventDefault(); };
+        track.addEventListener('click', swallow, { capture: true, once: true });
+        setTimeout(() => track.removeEventListener('click', swallow, { capture: true } as EventListenerOptions), 0);
+        const cards = Array.from(track.querySelectorAll<HTMLElement>('.merch-card'));
+        const base = track.getBoundingClientRect().left;
+        let best = track.scrollLeft, dist = Infinity;
+        for (const c of cards) {
+          const target = c.getBoundingClientRect().left - base + track.scrollLeft;
+          const d = Math.abs(target - track.scrollLeft);
+          if (d < dist) { dist = d; best = target; }
+        }
+        const max = track.scrollWidth - track.clientWidth;
+        track.scrollTo({ left: Math.max(0, Math.min(max, best)), behavior: 'smooth' });
+      }
+      moved = false; pid = -1;
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+</script>

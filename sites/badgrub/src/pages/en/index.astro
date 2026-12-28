@@ -4,6 +4,7 @@ import ReleasesCarousel from '../../../../../shared/components/ReleasesCarousel.
 import Shows from '../../../../../shared/components/Shows.astro';
 import SocialIcons from '../../../../../shared/components/SocialIcons.astro';
 import Footer from '../../components/Footer.astro';
+import Merch from '../../components/Merch.astro';
 import showsData from '../../data/badgrub-shows.json';
 import releasesData from '../../data/badgrub-releases.json';
 import epk from '../../data/epk.json';
@@ -74,6 +75,8 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'MusicGroup', name: 
   </section>
 
   <ReleasesCarousel releases={releasesData.releases} lang="en" />
+
+  <Merch lang="en" />
 
   <Shows shows={shows} bookingHref="/en/booking/" showBookingLink={false} lang="en" />
 
