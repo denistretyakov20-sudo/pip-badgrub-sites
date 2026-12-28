@@ -1,6 +1,7 @@
 ---
 import Base from '../../../../shared/components/Base.astro';
 import EpkGallery from '../../../../shared/components/EpkGallery.astro';
+import EpkVisuals from '../components/EpkVisuals.astro';
 import Footer from '../components/Footer.astro';
 import epk from '../data/epk.json';
 import { SITE_URL, SITE_NAME, METRIKA_ID } from '../site';
@@ -49,6 +50,9 @@ const shortBio = 'Police in Paris — белорусский хард-техно
   <div class="border-t border-white/10">
     <EpkGallery photos={epk.photos} brand="Police in Paris" zipHref={epkS3("police-in-paris-press-photos.zip")} />
   </div>
+
+  <!-- VISUALS -->
+  <EpkVisuals lang="ru" />
 
   <!-- LOGOS -->
   <section id="logos" class="border-t border-white/10 bg-neutral-950">

@@ -1,0 +1,69 @@
+---
+import { epkS3 } from '../../../../shared/epk-s3';
+
+interface Props {
+  lang?: 'ru' | 'en';
+}
+const { lang = 'ru' } = Astro.props;
+const en = lang === 'en';
+const visuals = [
+  { slug: 'pip-visual-01-logo-intro', ru: 'Интро с логотипом', en: 'Logo intro' },
+  { slug: 'pip-visual-02-speakers', ru: 'Колонки', en: 'Speakers' },
+  { slug: 'pip-visual-03-wheel', ru: 'Хромированное колесо', en: 'Chrome wheel' },
+  { slug: 'pip-visual-04-siren', ru: 'Мигалки', en: 'Police lights' },
+];
+const t = en
+  ? {
+      title: 'Visuals',
+      desc: 'Stage visuals for LED screens: loops for the front, side and top screens, intros and logo animations. Preview — 4 fragments.',
+      btn: 'Download all visuals (ZIP, 6.6 GB)',
+      meta: 'ZIP · 32 videos · DXV / ProRes / H.264',
+    }
+  : {
+      title: 'Визуалы',
+      desc: 'Сценические визуалы для LED-экранов: лупы для фронтального, боковых и верхнего экранов, интро и анимации логотипа. В превью — 4 фрагмента.',
+      btn: 'Скачать все визуалы (ZIP, 6,6 ГБ)',
+      meta: 'ZIP · 32 видео · DXV / ProRes / H.264',
+    };
+---
+<section id="visuals" class="border-t border-white/10" aria-labelledby="visuals-title">
+  <div class="container-x py-10 md:py-14">
+    <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow mb-3">Visuals</p>
+        <h2 id="visuals-title" class="h-section">{t.title}</h2>
+        <p class="mt-3 max-w-2xl text-neutral-400">{t.desc}</p>
+      </div>
+      <a href={epkS3('police-in-paris-visuals-4.0.zip')} download class="btn btn-ghost !min-h-11 !text-xs max-w-full text-center">{t.btn}</a>
+    </div>
+    <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+      {visuals.map((v) => (
+        <li class="group relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-black">
+          <video
+            class="block h-full w-full object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={`/epk/visuals/${v.slug}.webp`}
+            width="400"
+            height="400"
+            aria-label={en ? `Police in Paris visual — ${v.en}` : `Визуал Police in Paris — ${v.ru}`}
+          >
+            <source src={`/epk/visuals/${v.slug}.mp4`} type="video/mp4" />
+          </video>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-xs uppercase tracking-[0.1em] text-neutral-500">{t.meta}</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLVideoElement>('#visuals video').forEach((v) => {
+    v.muted = true;
+    const p = v.play();
+    if (p) p.catch(() => {});
+  });
+</script>
