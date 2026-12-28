@@ -11,8 +11,9 @@ const en = lang === 'en';
     <p class="err" data-err-for="f-name"></p>
   </div>
   <div class="field">
-    <label for="f-contact">{en ? "Telegram / WhatsApp" : "Телеграмм/Вацап"} <span aria-hidden="true">*</span></label>
-    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder={en ? "@username or phone number" : "@username или телефон"} required maxlength="160" />
+    <label for="f-contact">{en ? "Contact details" : "Контакт для связи"} <span aria-hidden="true">*</span></label>
+    <input class="input" id="f-contact" name="Телеграмм/Вацап" type="text" placeholder={en ? "@telegram, WhatsApp, +1 ... or email" : "@telegram, WhatsApp, +7 ... или email"} required maxlength="160" />
+    <span class="hint">{en ? "Telegram, WhatsApp, email, or phone number" : "Telegram, WhatsApp, почта или номер телефона"}</span>
     <p class="err" data-err-for="f-contact"></p>
   </div>
   <div class="field">
@@ -94,7 +95,7 @@ const en = lang === 'en';
       const consent = form.querySelector<HTMLInputElement>('#f-consent')!;
       setErr('f-name', ''); setErr('f-contact', ''); setErr('f-date', ''); setErr('f-consent', '');
       if (!name.value.trim()) { setErr('f-name', (en ? "Please enter your name" : 'Укажите ваше имя')); ok = false; }
-      if (!contact.value.trim()) { setErr('f-contact', (en ? "Please enter your Telegram or WhatsApp contact" : 'Укажите Telegram или WhatsApp для связи')); ok = false; }
+      if (!contact.value.trim()) { setErr('f-contact', (en ? "Please enter a contact: Telegram, WhatsApp, email, or phone number" : 'Укажите контакт для связи: Telegram, WhatsApp, почту или номер телефона')); ok = false; }
       const dateState = checkDate(dateInput.value.trim());
       if (dateState === 'format') { setErr('f-date', (en ? "Enter the date as DD-MM-YYYY" : 'Укажите дату в формате ДД-ММ-ГГГГ')); ok = false; }
       else if (dateState === 'range') { setErr('f-date', (en ? "Please enter an upcoming event date" : 'Укажите актуальную дату мероприятия')); ok = false; }
