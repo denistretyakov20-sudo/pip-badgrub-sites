@@ -9,6 +9,10 @@ import showsData from '../../data/pip-shows.json';
 import { SITE_URL, SITE_NAME, METRIKA_ID, SOCIALS } from '../../site';
 
 const today = new Date().toISOString().slice(0, 10);
+// EN only (Denis, 28.12.2026): hide the Pyaterochka track, BIZI and Vologda (with MAYOT). RU keeps the full list.
+const EN_HIDDEN_RELEASE_IDS = new Set([6826264814, 6781004118, 6821011121]);
+const releases = releasesData.releases.filter((r) => !EN_HIDDEN_RELEASE_IDS.has(r.itunes_id));
+
 const shows = showsData.shows.filter((s) => (s.redactDay ? `${s.date.slice(0, 7)}-31` : s.date) >= today);
 
 const heroSubtitle = 'Belarusian electronic duo who became the face of Belarusian techno on the global stage. The first Belarusian electronic act to perform at Tomorrowland, with tracks featured in Hollywood cinema and tens of millions of streams worldwide.';
@@ -18,9 +22,8 @@ const bio = [
   'Their music is supported by I Hate Models, Maddix, Dyen, Fantasm and other leading artists on the global scene.',
   'Their discography includes collaborations with top artists and viral hits “Astro (Remix)”, “Transgender” and “Katyusha”, while the soundtrack to the A24 film “Babygirl”, starring Nicole Kidman and Antonio Banderas, has made the duo one of the most prominent electronic acts in the CIS.',
   'Today the duo keeps developing its own sound at the intersection of hard techno, rave aesthetics and modern club electronics. In 2026 Police in Paris released several hit tracks with artists from very different genres.',
-  'Among them is “BIZI” with Ida Galich, which reached No. 15 on the Yandex Music chart and passed 5 million streams.',
-  'Other standout recent releases include “Vologda” with rapper MAYOT — an unexpected reworking of the song of the same name by the legendary ensemble Pesnyary — and “Op Davai Davai” with GORILLA GLU and LIL NAKU, artists who turned the aesthetics of the Russian countryside into a distinctive Russian trap.',
-  'For Police in Paris, these collaborations continue a bigger idea: to popularize hard techno by bringing in artists and sounds from other genres.',
+  'One standout recent release is “Op Davai Davai” with GORILLA GLU and LIL NAKU, artists who turned the aesthetics of the Russian countryside into a distinctive Russian trap.',
+  'For Police in Paris, this collaboration continues a bigger idea: to popularize hard techno by bringing in artists and sounds from other genres.',
 ];
 
 const socials = SOCIALS.map((s) => s.label === 'Яндекс Музыка' ? { ...s, label: 'Yandex Music' } : s);
@@ -139,7 +142,7 @@ const jsonLd = {
 
   <Shows shows={shows} bookingHref="/en/booking/" showBookingLink={false} emptyText="New dates coming soon" lang="en" ticketLabel="Buy Tickets" />
 
-  <ReleasesCarousel releases={releasesData.releases} lang="en" />
+  <ReleasesCarousel releases={releases} lang="en" />
 
   <section id="about" class="border-t border-white/10">
     <div class="container-x py-12 md:py-16">
