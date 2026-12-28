@@ -150,6 +150,7 @@ const en = lang === 'en';
         });
         clearTimeout(t);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        try { document.dispatchEvent(new Event('booking:success')); } catch {}
         window.location.href = thanks;
       } catch (err) {
         btn.disabled = false;
