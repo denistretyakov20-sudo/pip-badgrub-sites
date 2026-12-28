@@ -26,7 +26,7 @@ const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
         <div>
           <p class="eyebrow mb-3">Logos</p>
           <h2 class="h-section">Логотипы</h2>
-          <p class="mt-3 text-neutral-400">Белая версия — для тёмного фона, чёрная — для светлого. PNG с прозрачным фоном.</p>
+          <p class="mt-3 text-neutral-400">Белая версия — для тёмного фона, чёрная — для светлого. Прозрачные PNG и готовые версии на чёрном фоне.</p>
         </div>
         <a href={epkS3("badgrub-logos.zip")} download class="btn btn-ghost !min-h-11 !text-xs">Все логотипы (ZIP, {mb(epk.packs['badgrub-logos.zip'])} МБ)</a>
       </div>
@@ -43,10 +43,11 @@ const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
             </div>
             <div class="p-5">
               <p class="font-bold">{l.title}</p>
-              <p class="mt-1 text-xs text-neutral-500">PNG {l.size[0]}×{l.size[1]}, прозрачный фон</p>
+              <p class="mt-1 text-xs text-neutral-500">Белый и чёрный PNG {l.size[0]}×{l.size[1]} — прозрачный фон</p>
               <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
                 <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.white_png)} download>Белый PNG</a>
                 <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.black_png)} download>Чёрный PNG</a>
+                <a class="col-span-2 rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.on_black_png)} download>На чёрном PNG</a>
               </div>
             </div>
           </li>

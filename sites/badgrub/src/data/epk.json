@@ -80,7 +80,9 @@
       "white_png": "/epk-downloads/logos/white/badgrub-emblem-text-white.png",
       "black_png": "/epk-downloads/logos/black/badgrub-emblem-text-black.png",
       "white_bytes": 255253,
-      "black_bytes": 232778
+      "black_bytes": 232778,
+      "on_black_png": "/epk-downloads/logos/on-black/badgrub-emblem-text-on-black.png",
+      "on_black_bytes": 309835
     },
     {
       "slug": "badgrub-emblem",
@@ -95,7 +97,9 @@
       "white_png": "/epk-downloads/logos/white/badgrub-emblem-white.png",
       "black_png": "/epk-downloads/logos/black/badgrub-emblem-black.png",
       "white_bytes": 137115,
-      "black_bytes": 131495
+      "black_bytes": 131495,
+      "on_black_png": "/epk-downloads/logos/on-black/badgrub-emblem-on-black.png",
+      "on_black_bytes": 178042
     }
   ],
   "docs": [
@@ -113,8 +117,8 @@
   ],
   "packs": {
     "badgrub-press-photos.zip": 64356380,
-    "badgrub-epk-full.zip": 65776404,
-    "badgrub-logos.zip": 1357274
+    "badgrub-epk-full.zip": 66215526,
+    "badgrub-logos.zip": 1796396
   },
   "logo_video": {
     "title": "Анимированный логотип BADGRUB (видео)",

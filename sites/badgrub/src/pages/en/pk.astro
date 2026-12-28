@@ -30,7 +30,7 @@ const logoTitles: Record<string, string> = {
         <div>
           <p class="eyebrow mb-3">Branding</p>
           <h2 class="h-section">Logos</h2>
-          <p class="mt-3 text-neutral-400">White version for dark backgrounds, black version for light backgrounds. PNG with a transparent background.</p>
+          <p class="mt-3 text-neutral-400">White version for dark backgrounds, black version for light backgrounds. Transparent PNGs and ready-to-use versions on a black background.</p>
         </div>
         <a href={epkS3("badgrub-logos.zip")} download class="btn btn-ghost !min-h-11 !text-xs">All logos (ZIP, {mb(epk.packs['badgrub-logos.zip'])} MB)</a>
       </div>
@@ -47,10 +47,11 @@ const logoTitles: Record<string, string> = {
             </div>
             <div class="p-5">
               <p class="font-bold">{logoTitles[l.slug] ?? l.title}</p>
-              <p class="mt-1 text-xs text-neutral-500">PNG {l.size[0]}×{l.size[1]}, transparent background</p>
+              <p class="mt-1 text-xs text-neutral-500">White and black PNG {l.size[0]}×{l.size[1]} — transparent background</p>
               <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
                 <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.white_png)} download>White PNG</a>
                 <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.black_png)} download>Black PNG</a>
+                <a class="col-span-2 rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.on_black_png)} download>On black PNG</a>
               </div>
             </div>
           </li>
