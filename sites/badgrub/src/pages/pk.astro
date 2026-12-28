@@ -1,0 +1,108 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import EpkGallery from '../../../../shared/components/EpkGallery.astro';
+import Footer from '../components/Footer.astro';
+import epk from '../data/epk.json';
+import { SITE_URL, SITE_NAME } from '../site';
+import { epkS3 } from '../../../../shared/epk-s3';
+const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
+---
+<Base title="PRESS KIT | Badgrub" description="PRESS KIT Badgrub: промо-фото и логотипы в полном разрешении, райдер. Материалы для промоутеров и прессы." path="/pk" ogTitle="BADGRUB — PRESS KIT" ogDescription="Промо-фото и логотипы в полном разрешении, райдер. Материалы для промоутеров и прессы." siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub" noindex={true}>
+  <section class="container-x py-10 md:py-14">
+    <h1 class="h-section">PRESS KIT Badgrub</h1>
+    <p class="mt-6 max-w-xl text-neutral-300 md:text-lg">Промо-фото и логотипы в полном разрешении, райдер Badgrub для промоутеров и площадок.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={epkS3("badgrub-epk-full.zip")} download class="btn btn-primary">Скачать весь PRESS KIT (ZIP, {mb(epk.packs['badgrub-epk-full.zip'])} МБ)</a>
+    </div>
+  </section>
+
+  <div class="border-t border-white/10">
+    <EpkGallery photos={epk.photos} brand="Badgrub" zipHref={epkS3("badgrub-press-photos.zip")} />
+  </div>
+
+  <section id="logos" class="border-t border-white/10">
+    <div class="container-x py-10 md:py-14">
+      <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-3">Logos</p>
+          <h2 class="h-section">Логотипы</h2>
+          <p class="mt-3 text-neutral-400">Белая версия — для тёмного фона, чёрная — для светлого. PNG с прозрачным фоном.</p>
+        </div>
+        <a href={epkS3("badgrub-logos.zip")} download class="btn btn-ghost !min-h-11 !text-xs">Все логотипы (ZIP, {mb(epk.packs['badgrub-logos.zip'])} МБ)</a>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {epk.logos.map((l) => (
+          <li class="card overflow-hidden">
+            <div class="grid grid-cols-2">
+              <div class="flex aspect-square items-center justify-center bg-black p-6">
+                <img src={l.white_preview} alt={`${l.title} — белый`} width={l.size[0]} height={l.size[1]} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+              <div class="flex aspect-square items-center justify-center bg-white p-6">
+                <img src={l.black_preview} alt={`${l.title} — чёрный`} width={l.size[0]} height={l.size[1]} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">{l.title}</p>
+              <p class="mt-1 text-xs text-neutral-500">PNG {l.size[0]}×{l.size[1]}, прозрачный фон</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.white_png)} download>Белый PNG</a>
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.black_png)} download>Чёрный PNG</a>
+              </div>
+            </div>
+          </li>
+        ))}
+        {epk.logo_video && (
+          <li class="card overflow-hidden">
+            <div class="flex aspect-square items-center justify-center bg-black p-4">
+              <video class="w-full" controls muted loop playsinline preload="none" poster={epk.logo_video.poster} width={epk.logo_video.width} height={epk.logo_video.height}>
+                <source src={epk.logo_video.src} type="video/mp4" />
+              </video>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">{epk.logo_video.title}</p>
+              <p class="mt-1 text-xs text-neutral-500">MP4 {epk.logo_video.width}×{epk.logo_video.height}, {(epk.logo_video.bytes / 1024).toFixed(0)} КБ</p>
+              <div class="mt-3 grid grid-cols-1 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(epk.logo_video.download)} download>Скачать MP4</a>
+              </div>
+            </div>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <section id="riders" class="border-t border-white/10">
+    <div class="container-x py-10 md:py-14">
+      <p class="eyebrow mb-3">Riders</p>
+      <h2 class="h-section mb-8">Райдер</h2>
+      <ul class="grid max-w-4xl gap-5">
+        {epk.docs.map((d) => (
+          <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <a href="/epk/badgrub-rider-ru.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src={d.cover} alt={`Обложка: ${d.title}`} class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+            <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+              <p class="text-lg font-bold">{d.title}</p>
+              <p class="mt-2 flex-1 text-sm text-neutral-400">{d.desc}</p>
+              <div class="mt-4 flex gap-2">
+                <a href="/epk/badgrub-rider-ru.pdf" download="badgrub-rider-ru.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF</a>
+                <a href="/epk/badgrub-rider-ru.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+              </div>
+            </div>
+          </li>
+        ))}
+        <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <a href="/epk/requisites-ru.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src="/epk/docs/requisites-ru-cover.webp" alt="Карточка организации (РФ) — ООО «СИСТЕМА 108»" class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+          <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+            <p class="text-lg font-bold">Карточка организации (РФ)</p>
+            <p class="mt-2 flex-1 text-sm text-neutral-400">ООО «СИСТЕМА 108» · PDF</p>
+            <div class="mt-4 flex gap-2">
+              <a href="/epk/requisites-ru.pdf" download="Карточка_организации_РФ_ООО_СИСТЕМА_108.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF</a>
+              <a href="/epk/requisites-ru.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" hideBooking={true} />
+</Base>

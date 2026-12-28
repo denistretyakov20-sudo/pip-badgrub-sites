@@ -1,0 +1,136 @@
+---
+import Base from '../../../../shared/components/Base.astro';
+import EpkGallery from '../../../../shared/components/EpkGallery.astro';
+import Footer from '../components/Footer.astro';
+import epk from '../data/epk.json';
+import { SITE_URL, SITE_NAME, METRIKA_ID } from '../site';
+import { epkS3 } from '../../../../shared/epk-s3';
+
+const logoTitles: Record<string, string> = {
+  'pip-logo-main': 'Основной логотип',
+  'pip-logo-main-simple': 'Основной логотип (simple)',
+  'pip-logo-tower': 'Башня',
+  'pip-logo-tower-thick': 'Башня (thick)',
+  'pip-logo-handwritten': 'Рукописный логотип',
+  'pip-logo-star-box': 'Star box',
+};
+const mb = (b: number) => (b / 1024 / 1024).toFixed(1).replace('.', ',');
+const shortBio = 'Police in Paris — белорусский хард-техно дуэт, первый белорусский электронный проект на Tomorrowland. Треки дуэта звучат в фильме A24 «Babygirl», среди хитов — «Astro (Remix)», «Transgender», «Катюша», «БИЗИ» с Идой Галич, «Танцуем у Пятёрки» и «Оп Давай Давай».';
+---
+<Base
+  title="PRESS KIT | Police in Paris"
+  description="PRESS KIT Police in Paris: пресс-фото в полном разрешении, логотипы (чёрные и белые), райдер RU. Материалы для промоутеров и прессы."
+  path="/pk"
+  siteUrl={SITE_URL}
+  siteName={SITE_NAME}
+  metrikaId={METRIKA_ID}
+  noindex={true}
+  lang="ru"
+  alternates={{ ru: 'https://policeinparis.com/pk/', en: 'https://policeinparis.com/en/pk/' }}
+  ogImage="/media/og-logo.png"
+  twitterCard="summary"
+  ogImageWidth={600}
+  ogImageHeight={600}
+>
+
+  <section class="container-x py-10 md:py-14">
+    <div class="grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h1 class="h-section">PRESS KIT<br />Police in Paris</h1>
+        <p class="mt-6 max-w-xl text-neutral-300 md:text-lg">{shortBio}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={epkS3("police-in-paris-epk-full.zip")} download class="btn btn-primary">Скачать весь PRESS KIT (ZIP, {mb(epk.packs['police-in-paris-epk-full.zip'])} МБ)</a>
+        </div>
+      </div>
+      <img src="/epk/logos/pip-logo-main-white.png" alt="Police in Paris" class="mx-auto h-36 w-auto md:h-48" width="1600" height="2133" />
+    </div>
+  </section>
+
+  <div class="border-t border-white/10">
+    <EpkGallery photos={epk.photos} brand="Police in Paris" zipHref={epkS3("police-in-paris-press-photos.zip")} />
+  </div>
+
+  <!-- LOGOS -->
+  <section id="logos" class="border-t border-white/10 bg-neutral-950">
+    <div class="container-x py-10 md:py-14">
+      <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-3">Logos</p>
+          <h2 class="h-section">Логотипы</h2>
+          <p class="mt-3 text-neutral-400">Чёрная версия — для светлого фона, белая — для тёмного. SVG (вектор) и PNG с прозрачностью.</p>
+        </div>
+        <a href={epkS3("police-in-paris-logos-black-white.zip")} download class="btn btn-ghost !min-h-11 !text-xs">Все логотипы (ZIP)</a>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {epk.logos.map((l) => (
+          <li class="card overflow-hidden">
+            <div class="grid grid-cols-2">
+              <div class="flex aspect-square items-center justify-center bg-white p-6">
+                <img src={l.black_preview} alt={`${logoTitles[l.slug] ?? l.slug} — чёрный`} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+              <div class="flex aspect-square items-center justify-center bg-black p-6">
+                <img src={l.white_preview} alt={`${logoTitles[l.slug] ?? l.slug} — белый`} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">{logoTitles[l.slug] ?? l.slug}</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                {l.formats.includes('svg') && <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-black.svg`)} download>Чёрный SVG</a>}
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-black.png`)} download>Чёрный PNG</a>
+                {l.formats.includes('svg') && <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-white.svg`)} download>Белый SVG</a>}
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(`${l.slug}-white.png`)} download>Белый PNG</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- DOCS -->
+  <section id="riders" class="border-t border-white/10">
+    <div class="container-x py-10 md:py-14">
+      <p class="eyebrow mb-3">Rider</p>
+      <h2 class="h-section mb-8">Райдер</h2>
+      <ul class="grid max-w-4xl gap-5">
+        {epk.docs.filter((d) => d.file.endsWith('rider-ru.pdf')).map((d) => (
+          <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <a href="/epk/rider-ru.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src={d.cover} alt={`Обложка: ${d.title}`} class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+            <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+              <p class="text-lg font-bold">{d.title}</p>
+              <p class="mt-2 flex-1 text-sm text-neutral-400">{d.desc}</p>
+              <div class="mt-4 flex gap-2">
+                <a href="/epk/rider-ru.pdf" download="police-in-paris-rider-ru.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF · {mb(d.bytes)} МБ</a>
+                <a href="/epk/rider-ru.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+              </div>
+            </div>
+          </li>
+        ))}
+        <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <a href="/epk/requisites-ru.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src="/epk/docs/requisites-ru-cover.webp" alt="Карточка организации (РФ) — ООО «СИСТЕМА 108»" class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+          <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+            <p class="text-lg font-bold">Карточка организации (РФ)</p>
+            <p class="mt-2 flex-1 text-sm text-neutral-400">ООО «СИСТЕМА 108» · PDF</p>
+            <div class="mt-4 flex gap-2">
+              <a href="/epk/requisites-ru.pdf" download="Карточка_организации_РФ_ООО_СИСТЕМА_108.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF</a>
+              <a href="/epk/requisites-ru.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+            </div>
+          </div>
+        </li>
+        <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <a href="/epk/requisites-by.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src="/epk/docs/requisites-by-cover.webp" alt="Карточка организации (Беларусь) — ООО «Полис ин Пэрис»" class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+          <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+            <p class="text-lg font-bold">Карточка организации (Беларусь)</p>
+            <p class="mt-2 flex-1 text-sm text-neutral-400">ООО «Полис ин Пэрис» · PDF</p>
+            <div class="mt-4 flex gap-2">
+              <a href="/epk/requisites-by.pdf" download="Карточка_организации_РБ_ООО_Полис_ин_Пэрис.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Скачать PDF</a>
+              <a href="/epk/requisites-by.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Открыть</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" hideBooking={true} />
+</Base>

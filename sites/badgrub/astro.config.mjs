@@ -17,7 +17,7 @@ export default defineConfig({
         }
         return item;
       },
-      filter: (page) => !/\/(epk|press|thanks)(\/|$)/.test(page) && !/\/404\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(pk|epk|press|thanks)(\/|$)/.test(page) && !/\/404\/?$/.test(new URL(page).pathname),
     }),
   ],
   vite: { plugins: [tailwindcss()], resolve: { alias: { '@site': fileURLToPath(new URL('./src', import.meta.url)) } } },

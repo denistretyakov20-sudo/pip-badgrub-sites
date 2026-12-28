@@ -13,11 +13,11 @@ const pairs: Record<string, [string, string]> = {
   '/en': ['/', '/en/'],
   '/booking-ru': ['/booking-ru', '/en/booking/'],
   '/en/booking': ['/booking-ru', '/en/booking/'],
-  '/epk': ['/epk/', '/en/epk/'],
-  '/en/epk': ['/epk/', '/en/epk/'],
+  '/pk': ['/pk/', '/en/pk/'],
+  '/en/pk': ['/pk/', '/en/pk/'],
   '/thanks': ['/thanks/', '/en/thanks/'],
   '/en/thanks': ['/thanks/', '/en/thanks/'],
-  '/press': ['/epk/', '/en/epk/'],
+  '/press': ['/pk/', '/en/pk/'],
 };
 const [ruHref, enHref] = pairs[current] ?? ['/', '/en/'];
 const socials = en ? SOCIALS.map((s) => s.label === 'Яндекс Музыка' ? { ...s, label: 'Yandex Music' } : s) : SOCIALS;

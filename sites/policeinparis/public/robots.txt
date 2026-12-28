@@ -1,9 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /epk
+Disallow: /pk
 Disallow: /press
 Disallow: /thanks
 Disallow: /en/epk
+Disallow: /en/pk
 Disallow: /en/thanks
 Disallow: /tilda/form*
 Disallow: /tilda/rec*

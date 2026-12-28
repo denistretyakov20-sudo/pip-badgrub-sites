@@ -10,11 +10,11 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'directory' },
   redirects: {
-    '/press': '/epk',
+    '/press': '/pk',
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(thanks|404|epk|press)(\/|$)/.test(new URL(page).pathname),
+      filter: (page) => !/\/(thanks|404|pk|epk|press)(\/|$)/.test(new URL(page).pathname),
       serialize(item) {
         if (new URL(item.url).pathname === '/') item.url = 'https://policeinparis.com';
         return item;

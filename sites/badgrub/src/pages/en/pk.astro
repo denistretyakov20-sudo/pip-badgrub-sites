@@ -1,0 +1,101 @@
+---
+import Base from '../../../../../shared/components/Base.astro';
+import EpkGallery from '../../../../../shared/components/EpkGallery.astro';
+import Footer from '../../components/Footer.astro';
+import epk from '../../data/epk.json';
+import { SITE_URL, SITE_NAME } from '../../site';
+import { epkS3 } from '../../../../../shared/epk-s3';
+const mb = (b: number) => (b / 1024 / 1024).toFixed(1);
+const logoTitles: Record<string, string> = {
+  'badgrub-emblem-text': 'Emblem with BADGRUB wordmark',
+  'badgrub-emblem': 'Emblem (boar with a knife)',
+};
+---
+<Base title="PRESS KIT | Badgrub" description="High-res promo photos, logos, and technical rider for promoters and press." path="/en/pk/" lang="en" ogSiteName="badgrub.ru" ogImage="https://badgrub.ru/media/og-logo.png" twitterCard="summary" ogTitle="BADGRUB — PRESS KIT" ogDescription="High-res promo photos, logos, and technical rider for promoters and press." siteUrl={SITE_URL} siteName={SITE_NAME} theme="badgrub" noindex={true}>
+  <section class="container-x py-10 md:py-14">
+    <h1 class="h-section">PRESS KIT Badgrub</h1>
+    <p class="mt-6 max-w-xl text-neutral-300 md:text-lg">Full-resolution promo photos, logos, and the Badgrub rider for promoters and venues.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={epkS3("badgrub-epk-full.zip")} download class="btn btn-primary">Download full PRESS KIT (ZIP, {mb(epk.packs['badgrub-epk-full.zip'])} MB)</a>
+    </div>
+  </section>
+
+  <div class="border-t border-white/10">
+    <EpkGallery photos={epk.photos} brand="Badgrub" zipHref={epkS3("badgrub-press-photos.zip")} lang="en" />
+  </div>
+
+  <section id="logos" class="border-t border-white/10">
+    <div class="container-x py-10 md:py-14">
+      <div class="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow mb-3">Branding</p>
+          <h2 class="h-section">Logos</h2>
+          <p class="mt-3 text-neutral-400">White version for dark backgrounds, black version for light backgrounds. PNG with a transparent background.</p>
+        </div>
+        <a href={epkS3("badgrub-logos.zip")} download class="btn btn-ghost !min-h-11 !text-xs">All logos (ZIP, {mb(epk.packs['badgrub-logos.zip'])} MB)</a>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {epk.logos.map((l) => (
+          <li class="card overflow-hidden">
+            <div class="grid grid-cols-2">
+              <div class="flex aspect-square items-center justify-center bg-black p-6">
+                <img src={l.white_preview} alt={`${logoTitles[l.slug] ?? l.title} — white`} width={l.size[0]} height={l.size[1]} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+              <div class="flex aspect-square items-center justify-center bg-white p-6">
+                <img src={l.black_preview} alt={`${logoTitles[l.slug] ?? l.title} — black`} width={l.size[0]} height={l.size[1]} class="max-h-full max-w-full object-contain" loading="lazy" />
+              </div>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">{logoTitles[l.slug] ?? l.title}</p>
+              <p class="mt-1 text-xs text-neutral-500">PNG {l.size[0]}×{l.size[1]}, transparent background</p>
+              <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.white_png)} download>White PNG</a>
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(l.black_png)} download>Black PNG</a>
+              </div>
+            </div>
+          </li>
+        ))}
+        {epk.logo_video && (
+          <li class="card overflow-hidden">
+            <div class="flex aspect-square items-center justify-center bg-black p-4">
+              <video class="w-full" controls muted loop playsinline preload="none" poster={epk.logo_video.poster} width={epk.logo_video.width} height={epk.logo_video.height}>
+                <source src={epk.logo_video.src} type="video/mp4" />
+              </video>
+            </div>
+            <div class="p-5">
+              <p class="font-bold">Animated BADGRUB logo (video)</p>
+              <p class="mt-1 text-xs text-neutral-500">MP4 {epk.logo_video.width}×{epk.logo_video.height}, {(epk.logo_video.bytes / 1024).toFixed(0)} KB</p>
+              <div class="mt-3 grid grid-cols-1 gap-2 text-xs font-semibold uppercase tracking-[0.1em]">
+                <a class="rounded-lg border border-white/20 px-3 py-2 text-center hover:bg-white/5" href={epkS3(epk.logo_video.download)} download>Download MP4</a>
+              </div>
+            </div>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <section id="riders" class="border-t border-white/10">
+    <div class="container-x py-10 md:py-14">
+      <p class="eyebrow mb-3">Riders</p>
+      <h2 class="h-section mb-8">Rider</h2>
+      <ul class="grid max-w-4xl gap-5">
+        {epk.docs.map((d) => (
+          <li class="card grid overflow-hidden sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <a href="/epk/badgrub-rider-en.pdf" target="_blank" rel="noopener" class="flex items-center justify-center bg-[#060608] p-6"><img src="/epk/docs/badgrub-rider-en-cover.webp?v=1" alt="Cover: Badgrub Riders (EN)" class="mx-auto max-h-80 w-auto rounded border border-white/10" loading="lazy" /></a>
+            <div class="flex flex-1 flex-col justify-center p-6 md:p-8">
+              <p class="text-lg font-bold">Badgrub Riders (EN)</p>
+              <p class="mt-2 flex-1 text-sm text-neutral-400">Hospitality and technical rider. PDF, 2 pages.</p>
+              <div class="mt-4 flex gap-2">
+                <a href="/epk/badgrub-rider-en.pdf" download="badgrub-rider-en.pdf" class="btn btn-primary !min-h-11 flex-1 !px-4 !text-xs">Download PDF</a>
+                <a href="/epk/badgrub-rider-en.pdf" target="_blank" rel="noopener" class="btn btn-ghost !min-h-11 !px-4 !text-xs">Open</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Footer slot="footer" hideBooking={true} lang="en" />
+</Base>
