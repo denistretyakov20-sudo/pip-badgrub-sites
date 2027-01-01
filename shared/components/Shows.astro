@@ -62,10 +62,10 @@ const parts = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); r
               <p class="mt-0.5 text-xs uppercase tracking-[0.12em] text-neutral-400">{s.venue ? [loc(s.city), loc(s.venue)].filter(Boolean).join(' · ') : [loc(s.city), loc(s.country)].filter(Boolean).join(', ')}{s.tba && <><span class="mx-2 text-neutral-600">·</span><span aria-hidden="true" class="inline-block select-none pointer-events-none text-neutral-200 opacity-70 blur-[4px] tracking-[0.22em]">▓▓▓▓▓▓ ▓▓▓</span></>}</p>
             </div>
             <div class="col-span-2 md:col-span-1 md:justify-self-end">
-              {s.tba ? (
-                <span class="btn btn-ghost !min-h-10 !px-5 !text-xs pointer-events-none cursor-default select-none !border-white/15 !text-neutral-500" aria-disabled="true">{en ? "Soon" : "Скоро"}</span>
-              ) : s.ticket_url ? (
+              {s.ticket_url ? (
                 <a href={s.ticket_url} target="_blank" rel="noopener noreferrer" class="btn btn-ghost !min-h-10 !px-5 !text-xs">{en ? (ticketLabel ?? "Tickets") : "Купить билеты"}</a>
+              ) : s.tba ? (
+                <span class="btn btn-ghost !min-h-10 !px-5 !text-xs pointer-events-none cursor-default select-none !border-white/15 !text-neutral-500" aria-disabled="true">{en ? "Soon" : "Скоро"}</span>
               ) : (
                 <span class="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">{s.date_display}</span>
               )}
